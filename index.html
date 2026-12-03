@@ -1952,8 +1952,10 @@ css.textContent = `
 #lg .cord.pull{animation:lgPull .35s ease}
 @keyframes lgPull{0%{transform:translateY(0)}40%{transform:translateY(12px)}100%{transform:translateY(0)}}
 #lg .hint{margin-top:6px;font-size:12px;color:#7d86a3}
-#lg .bx{width:100%;max-width:360px;background:rgba(18,24,42,.88);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 24px;transition:opacity .6s,box-shadow .6s,border-color .6s;opacity:.38}
-#lg.on .bx{opacity:1;border-color:rgba(var(--rgb),.35);box-shadow:0 0 44px rgba(var(--rgb),.16)}
+#lg .bx{width:100%;max-width:360px;background:rgba(18,24,42,.88);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 24px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .5s,box-shadow .6s,border-color .6s,visibility 0s .5s}
+@media(max-width:759px){#lg:not(.on) .bx{display:none}}
+@keyframes lgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#lg.on .bx{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s,box-shadow .6s,border-color .6s,visibility 0s;animation:lgIn .5s ease;border-color:rgba(var(--rgb),.35);box-shadow:0 0 44px rgba(var(--rgb),.16)}
 #lg .logo{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);margin-bottom:12px}
 #lg h2{margin:0 0 4px;font-size:24px}#lg p{margin:0 0 18px;color:#8a91aa;font-size:13px}
 #lg label{display:block;font-size:12px;color:#aab1c8;margin:0 0 6px}
@@ -1974,12 +1976,12 @@ document.head.appendChild(css);
 
 const WARNA = [["Ungu","167,139,250"],["Cyan","34,211,238"],["Pink","244,63,142"],["Hijau","163,230,53"],["Putih","255,240,214"]];
 const lg = document.createElement("div");
-lg.id = "lg"; lg.className = "on";
+lg.id = "lg"; lg.className = "";
 lg.innerHTML = `<canvas id="lgDust"></canvas>
 <div class="dots">${WARNA.map(w=>`<button type="button" aria-label="Warna lampu ${w[0]}" data-c="${w[1]}" style="background:rgb(${w[1]})"></button>`).join("")}</div>
 <div class="st">
 <div class="lampbox">
-<svg id="lgLamp" viewBox="0 0 260 380" role="button" tabindex="0" aria-label="Nyalakan atau matikan lampu" aria-pressed="true">
+<svg id="lgLamp" viewBox="0 0 260 380" role="button" tabindex="0" aria-label="Nyalakan atau matikan lampu" aria-pressed="false">
 <defs>
 <linearGradient id="lgCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--rgb));stop-opacity:.55"/><stop offset="1" style="stop-color:rgb(var(--rgb));stop-opacity:.02"/></linearGradient>
 <linearGradient id="lgShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3345"/><stop offset="1" stop-color="#0d1019"/></linearGradient>
@@ -1998,7 +2000,7 @@ lg.innerHTML = `<canvas id="lgDust"></canvas>
 <g class="cord"><line x1="172" y1="114" x2="172" y2="176" stroke="#8a91aa" stroke-width="2"/><circle class="bead" cx="172" cy="183" r="8"/></g>
 <rect x="60" y="30" width="160" height="190" fill="transparent"/>
 </svg>
-<div class="hint">Tap lampu untuk nyalakan / matikan</div>
+<div class="hint" id="lgHint">Tap lampu untuk menyalakan</div>
 </div>
 <div class="bx"><div class="logo">N</div><h2>Office Noval</h2><p>Masuk dengan akun kamu</p>
 <label for="lgE">Email</label>
@@ -2015,6 +2017,7 @@ const lamp = lg.querySelector("#lgLamp"), cord = lg.querySelector(".cord");
 function lampu(){
   const on = lg.classList.toggle("on");
   lamp.setAttribute("aria-pressed", on);
+  lg.querySelector("#lgHint").textContent = on ? "Tap lampu untuk mematikan" : "Tap lampu untuk menyalakan";
   cord.classList.remove("pull"); void cord.getBoundingClientRect(); cord.classList.add("pull");
 }
 lamp.addEventListener("click", lampu);
