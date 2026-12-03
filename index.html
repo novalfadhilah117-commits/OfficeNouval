@@ -861,8 +861,8 @@ main.ld{pointer-events:none}main.ld>.view.on{opacity:.45;transition:opacity .15s
 @media(max-width:999px){.dgrid{margin-top:12px}}
 @media(max-width:700px){#v-dashboard .uang .top{flex-wrap:wrap!important}#v-dashboard .uang .top>div:last-child{gap:24px!important}.uang .big,#v-dashboard .uang .big{font-size:28px!important}}
 /* ===== tema bersih: Malam (hitam) & Siang (putih), tanpa warna ramai ===== */
-:root[data-theme="noval"][data-grad="polos"]{--bg:#0b0b0c;--side:#0f0f11;--card:#161618;--line:#2a2a2e;--text:#f2f2f2;--mute:#8e8e95;--accent:#f2f2f2;--ink:#0b0b0c;--ok:#7fd1a0;--bad:#ff8f8f;--glow:transparent;--bgimg:#0b0b0c;color-scheme:dark}
-:root[data-theme="light"][data-grad="polos"]{--bg:#f2f2f3;--side:#ffffff;--card:#ffffff;--line:#e0e0e3;--text:#111113;--mute:#6b6b73;--accent:#111113;--ink:#ffffff;--ok:#1d8a56;--bad:#c9302c;--glow:transparent;--bgimg:#f2f2f3;color-scheme:light}
+:root[data-theme="noval"][data-grad="polos"]{--bg:#000000;--side:#000000;--card:#0a0a0a;--line:#222225;--text:#f2f2f2;--mute:#8e8e95;--accent:#f2f2f2;--ink:#000000;--ok:#7fd1a0;--bad:#ff8f8f;--glow:transparent;--bgimg:#000000;color-scheme:dark}
+:root[data-theme="light"][data-grad="polos"]{--bg:#ffffff;--side:#ffffff;--card:#ffffff;--line:#e4e4e7;--text:#111113;--mute:#6b6b73;--accent:#111113;--ink:#ffffff;--ok:#1d8a56;--bad:#c9302c;--glow:transparent;--bgimg:#ffffff;color-scheme:light}
 :root[data-theme="noval"][data-grad="polos"] body,:root[data-theme="light"][data-grad="polos"] body{background:var(--bgimg);background-attachment:fixed}
 :root[data-theme="noval"][data-grad="polos"] .card,:root[data-theme="light"][data-grad="polos"] .card{background:var(--card)}
 :root[data-theme="noval"][data-grad="polos"] .nav.on{background:#fff;color:#111;box-shadow:none}
@@ -931,9 +931,13 @@ const KEY="officedika_kasir_v2";
 let S={platform:PLATFORM[0],saldo:{...SALDO_AWAL},trx:[],laporan:[],modal:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 if(!S.temaV){S.tema="noval";S.temaV=2}
-if(S.gradV!==3||!S.grad||typeof S.grad!=="object"){S.grad={noval:"biru",light:"biru"};S.gradV=3}
+if(S.gradV!==4||!S.grad||typeof S.grad!=="object"){S.grad={noval:"polos",light:"polos"};S.gradV=4}
 if(S.tema!=="noval"&&S.tema!=="light")S.tema=["light","korporat","zamrud","marun","gading","slate"].includes(S.tema)?"light":"noval";
-document.documentElement.dataset.theme=S.tema;document.documentElement.dataset.grad=S.grad[S.tema]||"biru";
+document.documentElement.dataset.theme=S.tema;document.documentElement.dataset.grad="polos";
+const IKON=[["Ungu","167,139,250","109,40,217"],["Cyan","34,211,238","8,145,178"],["Pink","244,63,142","219,39,119"],["Hijau","163,230,53","77,124,15"],["Polos","255,240,214","24,24,27"]];
+function terapIkon(){let c="167,139,250";try{c=localStorage.getItem("lgWarna")||c}catch(e){}const p=IKON.find(x=>x[1]===c)||IKON[0],r=document.documentElement,t=S.tema==="light";r.style.setProperty("--ikon",t?p[2]:p[1]);r.style.setProperty("--ikon-glow",t?"0":".55")}
+function setIkon(c){try{localStorage.setItem("lgWarna",c)}catch(e){}terapIkon();pilihTema()}
+terapIkon();
 const save=()=>{try{auditCek()}catch(e){console.error(e)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.fbPush)window.fbPush()};
 const $=id=>document.getElementById(id);
 const rp=n=>(n<0?"-":"")+"Rp "+Math.abs(Number(n)||0).toLocaleString("id-ID");
@@ -992,14 +996,16 @@ var TEMA_TERANG=["light"];
 function ikonTema(){const t=TEMA_TERANG.includes(S.tema||"noval"),e=$("pbTema");if(e)e.textContent=t?"☀":"☾";const g=$("temaTog");if(g)g.innerHTML="<span>"+(t?MOON_SVG:SUN_SVG)+"</span><b>"+(t?"Malam":"Siang")+"</b>"}
 var SUN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',MOON_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 $("temaTog").onclick=()=>setTema(TEMA_TERANG.includes(S.tema||"noval")?"noval":"light");
-function setTema(t,g){S.tema=t;if(g)S.grad[t]=g;document.documentElement.dataset.theme=t;document.documentElement.dataset.grad=S.grad[t]||"biru";save();ikonTema()}
+function setTema(t){S.tema=t;S.grad={noval:"polos",light:"polos"};document.documentElement.dataset.theme=t;document.documentElement.dataset.grad="polos";save();ikonTema();terapIkon()}
 $("pbTema").onclick=()=>setTema(TEMA_TERANG.includes(S.tema||"noval")?"noval":"light");
 function pilihTema(){
   document.body.classList.remove("menu");
-  const G={noval:["Gradasi biru ungu|linear-gradient(160deg,#171d33,#27315a 50%,#4b5681)","Hitam polos|#0b0b0c"],light:["Gradasi putih|linear-gradient(160deg,#fbfcff,#e6ebf6)","Putih polos|#f2f2f3"]};
-  const K=["biru","polos"];
-  const blok=(m,jd)=>`<div style="font-weight:700;margin:14px 0 8px">${jd}</div><div class="tema-grid" style="grid-template-columns:repeat(2,1fr)">${G[m].map((x,i)=>{const [n,bg]=x.split("|");const on=S.tema===m&&(S.grad[m]||"biru")===K[i];return `<button class="tema-opt ${on?"on":""}" style="flex-direction:column;align-items:stretch;gap:8px;text-align:center" onclick="setTema('${m}','${K[i]}');pilihTema()"><span style="display:block;height:42px;border-radius:8px;border:1px solid var(--line);background:${bg}"></span>${n}</button>`}).join("")}</div>`;
-  openMod(`<h3>Tema</h3>${blok("noval","Malam")}${blok("light","Siang")}<div class="actions" style="margin-top:16px"><button class="btn main" onclick="closeMod()">Selesai</button></div>`);
+  const T=[["noval","Malam","#000000"],["light","Siang","#ffffff"]];
+  let cur="167,139,250";try{cur=localStorage.getItem("lgWarna")||cur}catch(e){}
+  const trg=S.tema==="light";
+  const tm=T.map(x=>`<button class="tema-opt ${S.tema===x[0]?"on":""}" style="flex-direction:column;align-items:stretch;gap:8px;text-align:center" onclick="setTema('${x[0]}');pilihTema()"><span style="display:block;height:42px;border-radius:8px;border:1px solid var(--line);background:${x[2]}"></span>${x[1]}</button>`).join("");
+  const wr=IKON.map(x=>`<button aria-label="${x[0]}" title="${x[0]}" onclick="setIkon('${x[1]}')" style="width:38px;height:38px;border-radius:50%;cursor:pointer;background:rgb(${trg?x[2]:x[1]});border:3px solid ${cur===x[1]?"var(--text)":"transparent"}"></button>`).join("");
+  openMod(`<h3>Tema</h3><div class="tema-grid" style="grid-template-columns:repeat(2,1fr)">${tm}</div><div style="font-weight:700;margin:16px 0 10px">Warna ikon</div><div style="display:flex;gap:12px;flex-wrap:wrap">${wr}</div><div class="actions" style="margin-top:16px"><button class="btn main" onclick="closeMod()">Selesai</button></div>`);
 }
 $("tema").onclick=pilihTema;
 $("reset").onclick=()=>ask("Hapus semua data dan kembalikan ke awal?",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
@@ -2214,4 +2220,10 @@ onAuthStateChanged(auth, user => {
 </script>
 
 
+<style>
+/* ikon neon seperti lampu login (warna dipilih di menu Tema) */
+aside .nav span svg{stroke:rgb(var(--ikon,167,139,250))!important;filter:drop-shadow(0 0 4px rgba(var(--ikon,167,139,250),var(--ikon-glow,.55)))}
+aside .nav.on span svg{stroke:currentColor!important;filter:none}
+#pbTema,.burger{color:rgb(var(--ikon,167,139,250))}
+</style>
 </body></html>
