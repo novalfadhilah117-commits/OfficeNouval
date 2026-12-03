@@ -1927,25 +1927,137 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-/* ---------- halaman login ---------- */
+/* ---------- halaman login: Neon Lamp ---------- */
 const css = document.createElement("style");
 css.textContent = `
-#lg{position:fixed;inset:0;z-index:99999;background:#12151f;display:none;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
-#lg .bx{width:100%;max-width:340px;background:#1c2133;border:1px solid #2a3047;border-radius:18px;padding:24px;color:#e8eaf2}
-#lg h2{margin:0 0 4px;font-size:20px}#lg p{margin:0 0 18px;color:#8a91aa;font-size:13px}
-#lg input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid #2a3047;background:#12151f;color:#e8eaf2;font-size:15px;box-sizing:border-box}
-#lg button{width:100%;padding:13px;border:0;border-radius:12px;background:#f3c46b;color:#2b2005;font-size:15px;font-weight:600;cursor:pointer}
-#lg button:disabled{opacity:.5}#lg .er{color:#ff7a7a;font-size:13px;min-height:18px;margin-bottom:10px}
+#lg{--rgb:167,139,250;position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:#0a0f1c;color:#e8eaf2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#lg::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 28%,rgba(var(--rgb),.20),transparent 62%);opacity:0;transition:opacity .6s}
+#lg.on::before{opacity:1}
+@media(min-width:760px){#lg::before{background:radial-gradient(circle at 30% 45%,rgba(var(--rgb),.20),transparent 60%)}}
+#lgDust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#lg .st{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:900px;margin:auto}
+@media(min-width:760px){#lg .st{flex-direction:row;justify-content:center;gap:56px}}
+#lg .lampbox{flex:none;width:min(46vw,190px);text-align:center}
+@media(min-width:760px){#lg .lampbox{width:260px}}
+#lg svg{width:100%;height:auto;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;display:block}
+#lg svg:focus-visible{filter:drop-shadow(0 0 6px #fff)}
+#lg .cone,#lg .floor{opacity:0;transition:opacity .6s}
+#lg.on .cone{opacity:1}#lg.on .floor{opacity:.45}
+#lg .bulb{fill:#2a3043;transition:fill .4s}
+#lg.on .bulb{fill:rgb(var(--rgb));filter:drop-shadow(0 0 8px rgb(var(--rgb)))}
+#lg .bead{fill:#3a4156;transition:fill .4s}
+#lg.on .bead{fill:rgb(var(--rgb))}
+#lg .joint{stroke:#3a4156;transition:stroke .4s}
+#lg.on .joint{stroke:rgb(var(--rgb))}
+#lg .cord.pull{animation:lgPull .35s ease}
+@keyframes lgPull{0%{transform:translateY(0)}40%{transform:translateY(12px)}100%{transform:translateY(0)}}
+#lg .hint{margin-top:6px;font-size:12px;color:#7d86a3}
+#lg .bx{width:100%;max-width:360px;background:rgba(18,24,42,.88);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 24px;transition:opacity .6s,box-shadow .6s,border-color .6s;opacity:.38}
+#lg.on .bx{opacity:1;border-color:rgba(var(--rgb),.35);box-shadow:0 0 44px rgba(var(--rgb),.16)}
+#lg .logo{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);margin-bottom:12px}
+#lg h2{margin:0 0 4px;font-size:24px}#lg p{margin:0 0 18px;color:#8a91aa;font-size:13px}
+#lg label{display:block;font-size:12px;color:#aab1c8;margin:0 0 6px}
+#lg input{width:100%;padding:12px 14px;margin-bottom:14px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(8,12,24,.7);color:#e8eaf2;font-size:15px;box-sizing:border-box;outline:none;transition:border-color .2s,box-shadow .2s}
+#lg input::placeholder{color:#5b6381}
+#lg input:focus{border-color:rgba(var(--rgb),.7);box-shadow:0 0 0 3px rgba(var(--rgb),.18)}
+#lg .pw{position:relative}#lg .pw input{padding-right:44px}
+#lg .eye{position:absolute;right:6px;top:4px;width:36px;height:36px;border:0;background:none;color:#8a91aa;cursor:pointer;font-size:16px;border-radius:8px}
+#lg #lgB{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,rgba(var(--rgb),1),rgba(var(--rgb),.6));color:#0a0f1c;font-size:15px;font-weight:700;cursor:pointer;transition:filter .2s,transform .1s}
+#lg #lgB:active{transform:scale(.98)}
+#lg #lgB:disabled{opacity:.5}
+#lg .er{color:#ff7a7a;font-size:13px;min-height:18px;margin-bottom:10px}
+#lg .dots{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:18px;z-index:3;display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:20px;background:rgba(255,255,255,.06)}
+#lg .dots button{width:18px;height:18px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer}
+#lg .dots button.act{border-color:#fff;transform:scale(1.15)}
 #lgout{position:fixed;right:10px;bottom:10px;z-index:9999;padding:6px 12px;border-radius:8px;border:1px solid #2a3047;background:#1c2133;color:#8a91aa;font-size:12px;cursor:pointer;display:none;opacity:.8}`;
 document.head.appendChild(css);
 
+const WARNA = [["Ungu","167,139,250"],["Cyan","34,211,238"],["Pink","244,63,142"],["Hijau","163,230,53"],["Putih","255,240,214"]];
 const lg = document.createElement("div");
-lg.id = "lg";
-lg.innerHTML = `<div class="bx"><h2>Office Noval</h2><p>Masuk dengan akun kamu</p>
-<input id="lgE" type="email" placeholder="Email" autocomplete="username">
-<input id="lgP" type="password" placeholder="Password" autocomplete="current-password">
-<div class="er" id="lgR"></div><button id="lgB">Masuk</button></div>`;
+lg.id = "lg"; lg.className = "on";
+lg.innerHTML = `<canvas id="lgDust"></canvas>
+<div class="dots">${WARNA.map(w=>`<button type="button" aria-label="Warna lampu ${w[0]}" data-c="${w[1]}" style="background:rgb(${w[1]})"></button>`).join("")}</div>
+<div class="st">
+<div class="lampbox">
+<svg id="lgLamp" viewBox="0 0 260 380" role="button" tabindex="0" aria-label="Nyalakan atau matikan lampu" aria-pressed="true">
+<defs>
+<linearGradient id="lgCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--rgb));stop-opacity:.55"/><stop offset="1" style="stop-color:rgb(var(--rgb));stop-opacity:.02"/></linearGradient>
+<linearGradient id="lgShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3345"/><stop offset="1" stop-color="#0d1019"/></linearGradient>
+<filter id="lgBlur" x="-30%" y="-10%" width="160%" height="125%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<polygon class="cone" points="92,112 192,112 268,356 16,356" fill="url(#lgCone)" filter="url(#lgBlur)" pointer-events="none"/>
+<ellipse class="floor" cx="142" cy="352" rx="120" ry="14" style="fill:rgb(var(--rgb))" filter="url(#lgBlur)" pointer-events="none"/>
+<ellipse cx="112" cy="352" rx="62" ry="10" fill="#070a12"/>
+<rect x="96" y="338" width="32" height="14" rx="4" fill="#161a26"/>
+<line x1="112" y1="342" x2="86" y2="222" stroke="#1b1f2c" stroke-width="9" stroke-linecap="round"/>
+<line x1="109" y1="338" x2="83" y2="222" stroke="#2e3446" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="86" y1="222" x2="140" y2="114" stroke="#1b1f2c" stroke-width="8" stroke-linecap="round"/>
+<circle class="joint" cx="86" cy="222" r="11" fill="#12151f" stroke-width="3"/>
+<path d="M88 112 C88 64 118 42 146 42 C178 42 196 74 196 112 Z" fill="url(#lgShade)"/>
+<ellipse class="bulb" cx="142" cy="112" rx="54" ry="7"/>
+<g class="cord"><line x1="172" y1="114" x2="172" y2="176" stroke="#8a91aa" stroke-width="2"/><circle class="bead" cx="172" cy="183" r="8"/></g>
+<rect x="60" y="30" width="160" height="190" fill="transparent"/>
+</svg>
+<div class="hint">Tap lampu untuk nyalakan / matikan</div>
+</div>
+<div class="bx"><div class="logo">N</div><h2>Office Noval</h2><p>Masuk dengan akun kamu</p>
+<label for="lgE">Email</label>
+<input id="lgE" type="email" placeholder="Masukkan email" autocomplete="username">
+<label for="lgP">Password</label>
+<div class="pw"><input id="lgP" type="password" placeholder="Masukkan password" autocomplete="current-password"><button type="button" class="eye" id="lgEye" aria-label="Lihat password">👁</button></div>
+<div class="er" id="lgR"></div><button id="lgB">Masuk →</button></div>
+</div>`;
 document.body.appendChild(lg);
+
+/* lampu: nyala / mati */
+let rgbNow = "167,139,250";
+const lamp = lg.querySelector("#lgLamp"), cord = lg.querySelector(".cord");
+function lampu(){
+  const on = lg.classList.toggle("on");
+  lamp.setAttribute("aria-pressed", on);
+  cord.classList.remove("pull"); void cord.getBoundingClientRect(); cord.classList.add("pull");
+}
+lamp.addEventListener("click", lampu);
+lamp.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); lampu(); } });
+function pilihWarna(c){
+  rgbNow = c; lg.style.setProperty("--rgb", c);
+  lg.querySelectorAll(".dots button").forEach(b => b.classList.toggle("act", b.dataset.c===c));
+  try{ localStorage.setItem("lgWarna", c); }catch(e){}
+}
+lg.querySelectorAll(".dots button").forEach(b => b.onclick = () => pilihWarna(b.dataset.c));
+let warnaSimpan = null; try{ warnaSimpan = localStorage.getItem("lgWarna"); }catch(e){}
+pilihWarna(WARNA.some(w=>w[1]===warnaSimpan) ? warnaSimpan : WARNA[0][1]);
+lg.querySelector("#lgEye").onclick = () => { const p = lg.querySelector("#lgP"); p.type = p.type==="password" ? "text" : "password"; };
+
+/* debu / bintang */
+(function(){
+  const cv = lg.querySelector("#lgDust"), cx = cv.getContext("2d");
+  const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,P=[];
+  function ukur(){
+    const r = window.devicePixelRatio||1; W = cv.width = innerWidth*r; H = cv.height = innerHeight*r;
+    P = Array.from({length: Math.min(90, Math.round(innerWidth*innerHeight/12000))}, () => ({
+      x:Math.random()*W, y:Math.random()*H, r:(Math.random()*1.3+.4)*r,
+      vx:(Math.random()-.5)*.12*r, vy:-(Math.random()*.2+.04)*r, f:Math.random()*6.28
+    }));
+  }
+  ukur(); addEventListener("resize", ukur);
+  function gambar(t){
+    if(lg.style.display==="none"){ setTimeout(()=>requestAnimationFrame(gambar),400); return; }
+    cx.clearRect(0,0,W,H);
+    const on = lg.classList.contains("on");
+    P.forEach(p => {
+      if(!diam){ p.x+=p.vx; p.y+=p.vy; if(p.y<-5) p.y=H+5; if(p.x<-5) p.x=W+5; if(p.x>W+5) p.x=-5; }
+      const a = (.25+.5*Math.abs(Math.sin(t/1400+p.f))) * (on?1:.35);
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283);
+      cx.fillStyle = on ? "rgba("+rgbNow+","+a+")" : "rgba(255,255,255,"+a*.6+")";
+      cx.fill();
+    });
+    requestAnimationFrame(gambar);
+  }
+  requestAnimationFrame(gambar);
+})();
+
 
 const out = document.createElement("button");
 out.id = "lgout"; out.textContent = "Keluar";
