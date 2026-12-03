@@ -934,9 +934,11 @@ if(S.gradV!==4||!S.grad||typeof S.grad!=="object"){S.grad={noval:"polos",light:"
 if(S.tema!=="noval"&&S.tema!=="light")S.tema=["light","korporat","zamrud","marun","gading","slate"].includes(S.tema)?"light":"noval";
 document.documentElement.dataset.theme=S.tema;document.documentElement.dataset.grad="polos";
 const IKON=[["Ungu","167,139,250","109,40,217"],["Cyan","34,211,238","8,145,178"],["Pink","244,63,142","219,39,119"],["Hijau","163,230,53","77,124,15"],["Polos","255,240,214","24,24,27"]];
-function terapIkon(){let c="167,139,250";try{c=localStorage.getItem("lgWarna")||c}catch(e){}const p=IKON.find(x=>x[1]===c)||IKON[0],r=document.documentElement,t=S.tema==="light";r.style.setProperty("--ikon",t?p[2]:p[1]);r.style.setProperty("--ikon-glow",t?"0":".3");r.style.setProperty("--gk",GRAD_K())}
-function GRAD_K(){let v="0.5";try{v=localStorage.getItem("gradK")||v}catch(e){}return ["0","0.5","1","1.5"].includes(v)?v:"0.5"}
-function setGrad(v){try{localStorage.setItem("gradK",v)}catch(e){}terapIkon();pilihTema()}
+function terapIkon(){let c="167,139,250";try{c=localStorage.getItem("lgWarna")||c}catch(e){}const p=IKON.find(x=>x[1]===c)||IKON[0],r=document.documentElement,t=S.tema==="light";r.style.setProperty("--ikon",t?p[2]:p[1]);r.style.setProperty("--ikon-glow","0");r.style.setProperty("--gk",GRAD_K());r.dataset.kaca=KACA()}
+function KACA(){let v="0";try{v=localStorage.getItem("kaca")||v}catch(e){}return v==="1"?"1":"0"}
+function setKaca(v){try{localStorage.setItem("kaca",v)}catch(e){}terapIkon();pilihTema()}
+function GRAD_K(){let v="0.5";try{v=localStorage.getItem("gradK2")||v}catch(e){}return ["0","0.5","1","1.5"].includes(v)?v:"0.5"}
+function setGrad(v){try{localStorage.setItem("gradK2",v)}catch(e){}terapIkon();pilihTema()}
 function setIkon(c){try{localStorage.setItem("lgWarna",c)}catch(e){}terapIkon();pilihTema()}
 terapIkon();
 const save=()=>{try{auditCek()}catch(e){console.error(e)}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.fbPush)window.fbPush()};
@@ -1007,7 +1009,8 @@ function pilihTema(){
   const tm=T.map(x=>`<button class="tema-opt ${S.tema===x[0]?"on":""}" style="flex-direction:column;align-items:stretch;gap:8px;text-align:center" onclick="setTema('${x[0]}');pilihTema()"><span style="display:block;height:42px;border-radius:8px;border:1px solid var(--line);background:${x[2]}"></span>${x[1]}</button>`).join("");
   const wr=IKON.map(x=>`<button aria-label="${x[0]}" title="${x[0]}" onclick="setIkon('${x[1]}')" style="width:38px;height:38px;border-radius:50%;cursor:pointer;background:rgb(${trg?x[2]:x[1]});border:3px solid ${cur===x[1]?"var(--text)":"transparent"}"></button>`).join("");
   const gk=GRAD_K(),gb=[["Mati","0"],["Halus","0.5"],["Sedang","1"],["Kuat","1.5"]].map(x=>`<button class="sm${gk===x[1]?" act":""}" onclick="setGrad('${x[1]}')">${x[0]}</button>`).join("");
-  openMod(`<h3>Tema</h3><div class="tema-grid" style="grid-template-columns:repeat(2,1fr)">${tm}</div><div style="font-weight:700;margin:16px 0 10px">Warna ikon</div><div style="display:flex;gap:12px;flex-wrap:wrap">${wr}</div><div style="font-weight:700;margin:16px 0 10px">Gradasi</div><div style="display:flex;gap:8px;flex-wrap:wrap">${gb}</div><div class="actions" style="margin-top:16px"><button class="btn main" onclick="closeMod()">Selesai</button></div>`);
+  const kc=KACA(),kb=[["Mati","0"],["Nyala","1"]].map(x=>`<button class="sm${kc===x[1]?" act":""}" onclick="setKaca('${x[1]}')">${x[0]}</button>`).join("");
+  openMod(`<h3>Tema</h3><div class="tema-grid" style="grid-template-columns:repeat(2,1fr)">${tm}</div><div style="font-weight:700;margin:16px 0 10px">Warna ikon</div><div style="display:flex;gap:12px;flex-wrap:wrap">${wr}</div><div style="font-weight:700;margin:16px 0 10px">Gradasi</div><div style="display:flex;gap:8px;flex-wrap:wrap">${gb}</div><div style="font-weight:700;margin:16px 0 4px">Efek blur kaca</div><div class="sub" style="margin-bottom:8px">Mati = lebih ringan untuk laptop lama</div><div style="display:flex;gap:8px">${kb}</div><div class="actions" style="margin-top:16px"><button class="btn main" onclick="closeMod()">Selesai</button></div>`);
 }
 $("tema").onclick=pilihTema;
 $("reset").onclick=()=>ask("Hapus semua data dan kembalikan ke awal?",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
@@ -1696,6 +1699,23 @@ function dBaru(){
   el.innerHTML=`<div class="dsum">${sm("Hari ini",rp(h),pctD(h,k),"vs kemarin")}${sm("7 hari terakhir",rp(w7),pctD(w7,p7),"vs 7 hari lalu")}${sm("Transaksi hari ini",c0,pctD(c0,c1),"vs kemarin")}</div><div class="dgl"><div class="gl dchart"><div class="gh"><b>Grafik nilai transaksi</b><span>${btn}</span></div>${chart}</div><div class="gl"><div class="gh"><b>Target hari ini</b><button class="sm" onclick="setTarget()">Atur</button></div>${ring}</div><div class="gl"><div class="gh"><b>Asal transaksi</b><small>${n} hari</small></div>${asal}</div></div>`;
 }
 const _rD2=rDashboard;rDashboard=function(){_rD2();try{dBaru()}catch(e){console.error(e)}};
+/* ---------- penanda saldo menipis di daftar bank + popup ---------- */
+let _lowSeen={};
+function toastLow(m){const d=document.createElement("div");d.className="toastlow";d.textContent="⚠ "+m;document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}
+function tandaiSaldo(){
+  const keys=Object.keys(S.saldo||{});
+  document.querySelectorAll("#dSaldo .li").forEach(li=>{
+    const nEl=li.querySelector(".n");if(!nEl)return;
+    const k=keys.filter(x=>nEl.textContent.includes(x)).sort((a,b)=>b.length-a.length)[0];
+    if(!k)return;
+    const low=S.saldo[k]<batasSaldo(k);
+    li.classList.toggle("low",low);
+    if(low&&!li.querySelector(".lowb")){const b=document.createElement("em");b.className="lowb";b.textContent="Menipis";nEl.appendChild(b)}
+    if(low&&!_lowSeen[k])toastLow("Saldo "+k+" menipis: "+rp(S.saldo[k]));
+    _lowSeen[k]=low;
+  });
+}
+const _rD3=rDashboard;rDashboard=function(){_rD3();try{tandaiSaldo()}catch(e){console.error(e)}};
 
 function cariTrx(){
   document.body.classList.remove("menu");
@@ -2261,8 +2281,10 @@ aside .nav span svg{stroke:rgb(var(--ikon,167,139,250))!important;filter:drop-sh
 aside .nav.on span svg{stroke:currentColor!important;filter:none}
 #pbTema,.burger{color:rgb(var(--ikon,167,139,250))}
 /* gradasi warna menyebar (ikut warna ikon) di atas dasar hitam / putih */
-:root[data-theme="noval"][data-grad="polos"] body{background:radial-gradient(900px 620px at 100% 0%,rgba(var(--ikon,167,139,250),calc(.26*var(--gk,.5))),transparent 62%),radial-gradient(800px 620px at 0% 100%,rgba(var(--ikon,167,139,250),calc(.20*var(--gk,.5))),transparent 62%),radial-gradient(700px 500px at 55% 45%,rgba(var(--ikon,167,139,250),calc(.07*var(--gk,.5))),transparent 70%),#000;background-attachment:fixed}
-:root[data-theme="light"][data-grad="polos"] body{background:radial-gradient(900px 620px at 100% 0%,rgba(var(--ikon,109,40,217),calc(.16*var(--gk,.5))),transparent 62%),radial-gradient(800px 620px at 0% 100%,rgba(var(--ikon,109,40,217),calc(.12*var(--gk,.5))),transparent 62%),#fff;background-attachment:fixed}
+:root[data-theme="noval"][data-grad="polos"] body{background:#000}
+:root[data-theme="noval"][data-grad="polos"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 100% 0%,rgba(255,255,255,calc(.07*var(--gk,.5))),transparent 62%),radial-gradient(800px 620px at 0% 100%,rgba(var(--ikon,167,139,250),calc(.10*var(--gk,.5))),transparent 62%)}
+:root[data-theme="light"][data-grad="polos"] body{background:#fff}
+:root[data-theme="light"][data-grad="polos"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 100% 0%,rgba(0,0,0,calc(.035*var(--gk,.5))),transparent 62%),radial-gradient(800px 620px at 0% 100%,rgba(var(--ikon,109,40,217),calc(.07*var(--gk,.5))),transparent 62%)}
 :root[data-theme="noval"][data-grad="polos"] .card,:root[data-theme="noval"][data-grad="polos"] .stat{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 :root[data-theme="light"][data-grad="polos"] .card,:root[data-theme="light"][data-grad="polos"] .stat{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 :root[data-theme="noval"][data-grad="polos"] aside{background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -2273,22 +2295,22 @@ aside .nav.on span svg{stroke:currentColor!important;filter:none}
 #dBaru .dgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #dBaru .dchart{grid-column:1/-1}
 @media(max-width:700px){#dBaru .dsum,#dBaru .dgl{grid-template-columns:1fr}}
-.gl{border-radius:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+.gl{border-radius:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
 :root[data-theme="light"] .gl{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.08);box-shadow:0 8px 28px rgba(0,0,0,.06)}
 .gl small{color:var(--mute);display:block}.gl b{font-size:22px;display:block;margin:4px 0}
 .gl span.pos{color:var(--ok);font-size:13px}.gl span.neg{color:var(--bad);font-size:13px}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.gh b{font-size:15px;margin:0}
-.sm.act,.gh .sm.act{background:rgb(var(--ikon,167,139,250));color:#000;border-color:transparent}
+.sm.act,.gh .sm.act{background:rgba(var(--ikon,167,139,250),.16);color:rgb(var(--ikon,167,139,250));border-color:rgba(var(--ikon,167,139,250),.45)}
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 10px}.bar i{display:block}
 .gr{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}.gr u{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
-:root[data-grad="polos"] .card,:root[data-grad="polos"] .stat{border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-:root[data-theme="noval"] #v-dashboard .uang{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 8px 32px rgba(0,0,0,.25)}
-:root[data-theme="light"] #v-dashboard .uang{background:rgba(255,255,255,.65)!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+:root[data-grad="polos"] .card,:root[data-grad="polos"] .stat{border-radius:20px;backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%)}
+:root[data-theme="noval"] #v-dashboard .uang{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px;backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+:root[data-theme="light"] #v-dashboard .uang{background:rgba(255,255,255,.65)!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:20px;backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(110%)}
 #v-dashboard .uang :not(small):not(.sm){color:var(--text)!important}
 #v-dashboard .uang small{color:var(--mute)!important}
 #v-dashboard .uang .sm{color:var(--text)!important;border-color:var(--line)!important}
 /* penyempurnaan kaca: kilau halus, modal lebih terbaca, input jelas */
-:root[data-grad="polos"] .card,:root[data-grad="polos"] .stat,:root[data-grad="polos"] #v-dashboard .uang,.gl{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+:root[data-grad="polos"] .card,:root[data-grad="polos"] .stat,:root[data-grad="polos"] #v-dashboard .uang,.gl{backdrop-filter:blur(12px) saturate(110%);-webkit-backdrop-filter:blur(12px) saturate(110%)}
 :root[data-theme="noval"][data-grad="polos"] .card,:root[data-theme="noval"][data-grad="polos"] .stat,:root[data-theme="noval"] .gl{background-image:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 60%);border-color:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 30px rgba(0,0,0,.35)}
 :root[data-theme="light"][data-grad="polos"] .card,:root[data-theme="light"][data-grad="polos"] .stat,:root[data-theme="light"] .gl{background-image:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.4));border-color:rgba(0,0,0,.07);box-shadow:inset 0 1px 0 #fff,0 10px 30px rgba(20,20,40,.08)}
 :root[data-theme="noval"] .card input,:root[data-theme="noval"] .card select,:root[data-theme="noval"] .card textarea{background:rgba(0,0,0,.35)}
@@ -2301,5 +2323,12 @@ aside .nav.on span svg{stroke:currentColor!important;filter:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
 :root[data-theme="noval"] .card,:root[data-theme="noval"] .stat,:root[data-theme="noval"] .gl,:root[data-theme="noval"] #v-dashboard .uang{background-color:#0d0d10!important}
 :root[data-theme="light"] .card,:root[data-theme="light"] .stat,:root[data-theme="light"] .gl,:root[data-theme="light"] #v-dashboard .uang{background-color:#fff!important}}
+:root:not([data-kaca="1"]) :is(.card,.stat,.gl,aside,#mod,#ov,#v-dashboard .uang){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* saldo menipis */
+#dSaldo .li.low{border-left:3px solid var(--bad);padding-left:10px}
+#dSaldo .li.low>b{color:var(--bad)}
+.lowb{font-style:normal;font-size:11px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:10px;background:rgba(255,122,122,.15);color:var(--bad)}
+.toastlow{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;max-width:90vw;padding:12px 18px;border-radius:14px;background:rgba(20,20,24,.96);color:#fff;border:1px solid var(--bad);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:14px;animation:tlIn .4s ease}
+@keyframes tlIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 </style>
 </body></html>
