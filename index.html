@@ -1962,11 +1962,11 @@ $("pbShift").style.cursor="pointer";$("pbShift").title="Ganti shift";
 $("pbShift").onclick=()=>openMod(`<h3>Pilih shift</h3><div class="tabs">${SHIFTS.map(x=>`<button class="tab ${x.n===shiftNow().n?"on":""}" onclick="pilihShift('${x.n}')">Shift ${x.n} (${x.a}–${x.b})</button>`).join("")}</div><div class="actions"><button class="btn ghost" onclick="closeMod()">Tutup</button></div>`);
 document.querySelectorAll("aside .nav").forEach(b=>{b.title=b.textContent.trim()||b.title});
 let railHover=false,railT=null;
-function railApply(){document.body.classList.toggle("rail",!(S.pin===true||railHover))}
+function railApply(){const pin=S.pin===true;document.body.classList.toggle("rail",!(pin||railHover));document.body.classList.toggle("peek",railHover&&!pin)}
 railApply();ikonTema();
 const asideEl=document.querySelector("aside");
 asideEl.addEventListener("mouseenter",()=>{if(innerWidth<=900)return;clearTimeout(railT);railHover=true;railApply()});
-asideEl.addEventListener("mouseleave",()=>{clearTimeout(railT);railT=setTimeout(()=>{railHover=false;railApply()},140)});
+asideEl.addEventListener("mouseleave",()=>{clearTimeout(railT);railT=setTimeout(()=>{railHover=false;railApply()},220)});
 document.querySelector("aside .brand").title="Klik untuk sematkan menu (selalu lebar)";
 document.querySelector("aside .brand").addEventListener("click",()=>{if(innerWidth<=900)return;S.pin=!S.pin;save();railApply()});
 /* ---------- loading klik (navigasi & tombol aksi) ---------- */
@@ -2528,6 +2528,18 @@ aside .nav.on span svg{stroke:currentColor!important;filter:none}
 :root[data-gaya="vision"][data-theme][data-grad] .toast.err{background:#e31a1a;color:#fff}
 :root[data-gaya="vision"][data-theme][data-grad] .foot{border-top:1px solid var(--v-bd);color:var(--mute)}
 :root[data-gaya="vision"][data-theme][data-grad] ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text) 22%,transparent)}
+
+/* ---------- buka/tutup menu: melebar menimpa isi, isi halaman tidak bergeser ---------- */
+@media(min-width:901px){
+ :root[data-gaya="vision"] body{grid-template-columns:84px 1fr!important;transition:none!important}
+ :root[data-gaya="vision"] body:not(.rail):not(.peek){grid-template-columns:262px 1fr!important}
+ :root[data-gaya="vision"][data-theme][data-grad] aside{justify-self:start;z-index:40;width:68px;will-change:width;
+  transition:width .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,border-color .32s ease}
+ :root[data-gaya="vision"][data-theme][data-grad] body:not(.rail) aside{width:246px}
+ :root[data-gaya="vision"][data-theme="noval"][data-grad] body.peek aside{box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}
+ :root[data-gaya="vision"][data-theme="light"][data-grad] body.peek aside{box-shadow:0 30px 70px -24px rgba(27,37,89,.45)}
+ :root[data-gaya="vision"] aside .nav,:root[data-gaya="vision"] aside .grp,:root[data-gaya="vision"] aside .brand{transition:background .15s,color .15s,height .3s cubic-bezier(.22,1,.36,1),padding .3s,margin .3s}
+}
 </style>
 
 </body></html>
