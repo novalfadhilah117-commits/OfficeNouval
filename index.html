@@ -1700,7 +1700,7 @@ function dBaru(){
   const per={};for(let i=0;i<n;i++)trxHari(hariKey(i)).forEach(t=>{per[t.platform]=(per[t.platform]||0)+(Number(t.nominal)||0)});
   const ent=Object.entries(per).sort((a,b)=>b[1]-a[1]),tot=ent.reduce((a,b)=>a+b[1],0);
   const asal=tot?`<div class="bar">${ent.map(([p,v],i)=>`<i style="width:${v/tot*100}%;background:rgb(${PAL[i%6]})"></i>`).join("")}</div>`+ent.slice(0,5).map(([p,v],i)=>`<div class="gr"><span><u style="background:rgb(${PAL[i%6]})"></u>${esc(p)}</span><span>${Math.round(v/tot*100)}% · ${rp(v)}</span></div>`).join(""):'<div class="sub">Belum ada transaksi di rentang ini</div>';
-  el.innerHTML=`<div class="dsum">${sm("Hari ini",rp(h),pctD(h,k),"vs kemarin")}${sm("7 hari terakhir",rp(w7),pctD(w7,p7),"vs 7 hari lalu")}${sm("Transaksi hari ini",c0,pctD(c0,c1),"vs kemarin")}</div><div class="dgl"><div class="gl dchart"><div class="gh"><b>Grafik nilai transaksi</b><span>${btn}</span></div>${chart}</div><div class="gl"><div class="gh"><b>Target hari ini</b><button class="sm" onclick="setTarget()">Atur</button></div>${ring}</div><div class="gl"><div class="gh"><b>Asal transaksi</b><small>${n} hari</small></div>${asal}</div></div>`;
+  el.innerHTML=`<div class="dsum">${sm("Hari ini",rp(h),pctD(h,k),"vs kemarin")}${sm("7 hari terakhir",rp(w7),pctD(w7,p7),"vs 7 hari lalu")}${sm("Transaksi hari ini",c0,pctD(c0,c1),"vs kemarin")}</div><div class="dgl"><div class="gl dtarget"><div class="gh"><b>Target hari ini</b><button class="sm" onclick="setTarget()">Atur</button></div>${ring}</div><div class="gl dasal"><div class="gh"><b>Asal transaksi</b><small>${n} hari</small></div>${asal}</div></div>`;
 }
 const _rD2=rDashboard;rDashboard=function(){_rD2();try{dBaru()}catch(e){console.error(e)}};
 /* ---------- penanda saldo menipis di daftar bank + popup ---------- */
@@ -2598,6 +2598,46 @@ aside .nav.on span svg{stroke:currentColor!important;filter:none}
 :root[data-gaya="vision"][data-theme][data-grad] #stats .stat:nth-child(6n+4)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V11M12 20V4M19 20v-6'/%3E%3C/svg%3E"),linear-gradient(145deg,#a5a3ff,#5e5ce6)}
 :root[data-gaya="vision"][data-theme][data-grad] #stats .stat:nth-child(6n+5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V11M12 20V4M19 20v-6'/%3E%3C/svg%3E"),linear-gradient(145deg,#ff8fc8,#ff2d92)}
 :root[data-gaya="vision"][data-theme][data-grad] #stats .stat:nth-child(6n+6)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V11M12 20V4M19 20v-6'/%3E%3C/svg%3E"),linear-gradient(145deg,#7be3ee,#32ade6)}
+
+
+/* ====== ukuran pas untuk laptop & PC ====== */
+@media(min-width:901px){
+ :root[data-gaya="vision"][data-theme][data-grad] main{max-width:1680px!important;width:100%;justify-self:center}
+}
+/* statistik: 3 kolom di laptop, 6 kolom di layar lebar */
+@media(min-width:1000px){:root[data-gaya="vision"][data-theme][data-grad] #stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1500px){:root[data-gaya="vision"][data-theme][data-grad] #stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+:root[data-gaya="vision"][data-theme][data-grad] #stats .stat b{font-size:clamp(20px,1.5vw,28px)}
+/* saldo & pengeluaran berdampingan di atas tabel pada laptop; dua kolom di layar lebar */
+@media(min-width:1000px) and (max-width:1359px){
+ :root[data-gaya="vision"][data-theme][data-grad] .dgrid{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ :root[data-gaya="vision"][data-theme][data-grad] .dgrid>.dcol:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+ :root[data-gaya="vision"][data-theme][data-grad] .dgrid>.dcol:first-child>.card{margin-bottom:0}
+}
+@media(min-width:1360px){:root[data-gaya="vision"][data-theme][data-grad] .dgrid{grid-template-columns:minmax(380px,.85fr) minmax(0,1.6fr)!important;gap:16px}}
+/* kartu hero & isi lebih lega */
+:root[data-gaya="vision"][data-theme][data-grad] #v-dashboard .uang .big{font-size:clamp(30px,2.6vw,44px)!important}
+@media(min-width:1280px){
+ :root[data-gaya="vision"][data-theme][data-grad] .card{padding:22px 26px}
+ :root[data-gaya="vision"][data-theme][data-grad] td{padding:13px 14px;font-size:14px}
+ :root[data-gaya="vision"][data-theme][data-grad] th{padding:11px 14px}
+ :root[data-gaya="vision"][data-theme][data-grad] .pagebar{margin-bottom:26px}
+ :root[data-gaya="vision"][data-theme][data-grad] #dBaru .dsum{gap:16px}:root[data-gaya="vision"][data-theme][data-grad] #dBaru .dgl{gap:16px}
+}
+@media(min-width:1600px){
+ :root[data-gaya="vision"][data-theme][data-grad] body{font-size:15px}
+ :root[data-gaya="vision"][data-theme][data-grad] .pagebar h2{font-size:27px}
+ :root[data-gaya="vision"][data-theme][data-grad] .card h3,:root[data-gaya="vision"][data-theme][data-grad] .gh b{font-size:19px}
+ :root[data-gaya="vision"][data-theme][data-grad] aside .nav{font-size:14.5px!important}
+ :root[data-gaya="vision"][data-theme][data-grad] td{font-size:14.5px;padding:15px 16px}
+ :root[data-gaya="vision"][data-theme][data-grad] .btn{font-size:13px}
+}
+@media(min-width:1900px){
+ :root[data-gaya="vision"][data-theme][data-grad] body{font-size:16px}
+ :root[data-gaya="vision"][data-theme][data-grad] main{padding:28px 44px 56px!important}
+ :root[data-gaya="vision"][data-theme][data-grad] .card{padding:26px 30px}
+ :root[data-gaya="vision"][data-theme][data-grad] td{font-size:15px}
+}
 </style>
 
 </body></html>
