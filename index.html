@@ -1412,6 +1412,7 @@ html[data-theme] body #v-riwayat .rb .rl,html[data-theme] body #v-riwayat .rpt{b
 #v-riwayat .rwc b{display:block;font-size:20px;color:var(--text);margin-top:2px}
 #v-riwayat .rwk h4{margin:12px 0 4px;font-size:12px;letter-spacing:.05em}
 #v-riwayat .rwkg{display:flex;justify-content:space-between;align-items:center;gap:12px}#v-riwayat .rwkg>div:first-child{flex:1}
+#v-riwayat .rwok{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#fff;color:#111;align-items:center;justify-content:center;font-weight:800;font-size:20px}#v-riwayat .rwkg>.hsl{text-align:center;min-width:90px;padding-right:20px;font-size:12px}
 #v-riwayat .hsl.pos{color:#2fc77a;font-weight:700}#v-riwayat .hsl.neg{color:var(--bad);font-weight:700}
 #v-riwayat .dft{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid color-mix(in srgb,var(--text) 14%,transparent);color:var(--text);font-weight:700;padding-top:12px;padding-bottom:12px;cursor:pointer;font-size:14px}
 @media(max-width:700px){#v-riwayat .rwcol,#v-riwayat .rwblok .rl,#v-riwayat .rwtot{grid-template-columns:1fr auto auto;gap:8px}}
@@ -2340,7 +2341,7 @@ const demoRnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),demoPick=a=>a[Math.floo
 const DEMO_NAMA=["Budi Santoso","Siti Aminah","Ahmad Fauzi","Dewi Lestari","Rudi Hartono","Wulan Sari","Agus Salim","Nur Hidayah","Eko Prasetyo","Lilis Suryani","Hendra Gunawan","Rina Marlina","Dedi Kurniawan","Fitri Handayani","Yusuf Maulana","Maya Anggraini","Bambang Wijaya","Sri Wahyuni","Tono Saputra","Ani Rahmawati"];
 function demoLap(L){
   const sm=p=>sum(L,p),adm=p=>L.filter(t=>t.platform===p).reduce((a,t)=>a+t.admin,0);
-  const rows=[{k:"Transfer Bank",v:sm(["Transfer Bank"])},{k:"Admin Transfer Bank",v:adm("Transfer Bank")},{k:"Tf Alternatif (masuk ke cabang lain)",v:0},{k:"Multi",v:sm(["Multi"])},{k:"FastPay",v:sm(["FastPay"])},{k:"Qasir",v:sm(["Qasir"])},{k:"Tarik Tunai",v:sm(["Tarik Tunai"])},{k:"Admin Tarik Tunai",v:adm("Tarik Tunai")},{k:"OUT",v:0},{k:"OUT Lainnya",v:0},{k:"UM",v:0}];
+  const rows=[{k:"Transfer Bank",v:sm(["Transfer Bank"])},{k:"Admin Transfer Bank",v:adm("Transfer Bank")},{k:"Tf Alternatif (masuk ke cabang lain)",v:0},{k:"Multi",v:sm(["Multi"])},{k:"FastPay",v:sm(["FastPay"])},{k:"Qasir",v:sm(["Qasir"])},{k:"Tarik Tunai",v:sm(["Tarik Tunai"])},{k:"Admin Tarik Tunai",v:adm("Tarik Tunai")},{k:"OUT",v:sm(["OUT"])},{k:"OUT Lainnya",v:sm(["OUT Lainnya"])},{k:"UM",v:sm(["UM"])}];
   return {rows,total:L.reduce((a,t)=>a+efekKas(t),0),qris:L.filter(t=>t.metode==="QRIS").reduce((a,t)=>a+t.nominal+t.admin,0),cnt:{c_tt:cntOf(L,["Tarik Tunai"]),c_multi:cntOf(L,["Multi"]),c_qasir:qtyOf(L,["Qasir"])}};
 }
 function seedDemo(){
@@ -2359,13 +2360,17 @@ function seedDemo(){
       n=demoRnd(2,4);while(n--){const jn=Math.random()<.7?"Bayar listrik bulanan":demoPick(FASTPAY_JENIS);mk("FastPay",{sumber:"FastPay",tujuan:jn,nama:demoPick(DEMO_NAMA).toUpperCase(),ket:jn==="Bayar listrik bulanan"?"PLN Tagihan":jn,nominal:demoBulat(demoRnd(60000,900000),1000)})}
       n=demoRnd(30,52);while(n--)mk("Multi",{nominal:demoBulat(demoRnd(60000,120000),1000)});
       mk("Qasir",{qty:demoRnd(20,48),nominal:demoBulat(demoRnd(1000000,2000000),10000)});
+      {const q=L.filter(x=>x.platform==="Qasir").reduce((s,x)=>s+(x.qty||1),0),c=p=>L.filter(x=>x.platform===p).length,cf=UM_CFG[sh],pt=Math.floor(q/30)+Math.floor(c("Transfer Bank")/70)+Math.floor(c("Tarik Tunai")/10)+Math.floor(c("Multi")/40);
+      mk("UM",{nominal:cf.awal+pt*cf.nilai,ket:"Uang makan shift "+sh+" ("+pt+" poin)"});
+      if(Math.random()<.7)mk("OUT",{nominal:demoBulat(demoRnd(20000,150000),5000),ket:demoPick(["Beli plastik","Bensin","Beli ATK","Kebersihan","Fotokopi"])});
+      if(Math.random()<.25)mk("OUT Lainnya",{nominal:demoBulat(demoRnd(50000,300000),10000),ket:demoPick(["Kasbon","Setor ke bos"])});}
       L.forEach(t=>{t.admin=ADMIN_PLATFORM.includes(t.platform)?hitungAdmin(t.nominal,t.platform):0});L.sort((a,b)=>a.waktu<b.waktu?-1:1);per[sh]=L;nTrx+=L.length;S.trx.push(...L);
     });
     const tglP=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
     const teks=(sh,r,gab)=>{const x=SHIFTS.find(z=>z.n===sh);let t=`*LAPORAN SHIFT ${sh.toUpperCase()}*\n${tglP}\n${x.a}–${x.b} · Kasir: ${kasir}\n\n`+r.rows.filter(y=>y.k!=="Admin Tarik Tunai").map(y=>`${y.k}: ${rp(y.v)}`).join("\n")+`\n\nJml tarik tunai: ${r.cnt.c_tt}\nJml transaksi Multi: ${r.cnt.c_multi}\nJml produk Qasir: ${r.cnt.c_qasir}\nTotal tunai bersih: ${rp(r.total)}`;if(gab!=null)t+=`\n\n*GABUNGAN PAGI + SORE*\nTotal tunai bersih: ${rp(gab)}`;return t};
     const rp0=demoLap(per.Pagi),rs0=demoLap(per.Sore),gab=rp0.total+rs0.total;
-    S.laporan.push({tgl,shift:"Pagi",kasir,snap:{rows:rp0.rows.map(y=>({k:y.k,v:y.v})),qris:rp0.qris,total:rp0.total,cnt:Object.assign({},rp0.cnt)},total:rp0.total,rows:rp0.rows,cnt:rp0.cnt,ntrx:per.Pagi.length,gabung:null,jam:"14:"+pad(demoRnd(40,58)),teks:teks("Pagi",rp0),demo:true});
-    S.laporan.push({tgl,shift:"Sore",kasir,snap:null,total:rs0.total,rows:rs0.rows,cnt:rs0.cnt,ntrx:per.Sore.length,gabung:gab,jam:"22:"+pad(demoRnd(40,58)),teks:teks("Sore",rs0,gab),demo:true});
+    S.laporan.push({tgl,shift:"Pagi",kasir,snap:{rows:rp0.rows.map(y=>({k:y.k,v:y.v})),qris:rp0.qris,total:rp0.total,cnt:Object.assign({},rp0.cnt)},tunai:rp0.total,sistem:rp0.total,total:rp0.total,rows:rp0.rows,cnt:rp0.cnt,ntrx:per.Pagi.length,gabung:null,jam:"14:"+pad(demoRnd(40,58)),teks:teks("Pagi",rp0),demo:true});
+    S.laporan.push({tgl,shift:"Sore",kasir,snap:null,tunai:gab,sistem:gab,total:rs0.total,rows:rs0.rows,cnt:rs0.cnt,ntrx:per.Sore.length,gabung:gab,jam:"22:"+pad(demoRnd(40,58)),teks:teks("Sore",rs0,gab),demo:true});
   }
   S.trx.sort((a,b)=>a.waktu<b.waktu?1:-1);S.laporan.sort((a,b)=>(a.tgl+a.shift)<(b.tgl+b.shift)?1:-1);
   save();
@@ -2375,7 +2380,7 @@ function seedDemo(){
 function unseedDemo(diam){
   S.trx=S.trx.filter(t=>!t.demo);S.laporan=S.laporan.filter(l=>!l.demo);
   if(S.cekNote)Object.keys(S.cekNote).forEach(k=>{if((S.demoDays||[]).some(d=>k.indexOf(d)===0))delete S.cekNote[k]});
-  S.demoDays=[];S.demoAuto="v4";
+  S.demoDays=[];S.demoAuto="v6";
   if(diam===true)return;
   save();refresh();toast("Data contoh dihapus");
 }
@@ -2385,7 +2390,7 @@ function cekHashDemo(){
   if(h==="#isidatates")ask("Isi DATA CONTOH untuk tes: 10 hari ke belakang, laporan Pagi + Sore. Data ini ikut tersinkron ke perangkat lain. Lanjut?",seedDemo);
   else ask("Hapus semua DATA CONTOH (tes)? Data asli tidak ikut terhapus.",()=>unseedDemo());
 }
-function autoDemo(){if(S.demoAuto==="v4")return;S.demoAuto="v4";seedDemo()}
+function autoDemo(){if(S.demoAuto==="v6")return;S.demoAuto="v6";seedDemo()}
 addEventListener("hashchange",cekHashDemo);
 setTimeout(()=>{if(location.hash==="#isidatates"||location.hash==="#hapusdatates")cekHashDemo();else autoDemo()},1500);
 
@@ -2395,17 +2400,11 @@ function salinTeks(t){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
 }
 const UM_CFG={Pagi:{awal:20000,nilai:5000},Sore:{awal:15000,nilai:3000}},UM_TGT=[["Qasir",30],["Transfer Bank",70],["Tarik Tunai",10],["Multi",40]];
-function umShift(l){
-  const tr=S.trx.filter(x=>x.tgl===l.tgl&&x.shift===l.shift),c=l.cnt||{},cf=UM_CFG[l.shift]||UM_CFG.Sore;
-  const n={"Qasir":c.c_qasir||0,"Transfer Bank":tr.filter(x=>x.platform==="Transfer Bank").length,"Tarik Tunai":c.c_tt||0,"Multi":c.c_multi||0};
-  const it=UM_TGT.map(([k,h])=>({k,h,n:n[k],p:Math.floor(n[k]/h)})),pt=it.reduce((s,x)=>s+x.p,0);
-  return {it,pt,awal:cf.awal,nilai:cf.nilai,um:cf.awal+pt*cf.nilai,shift:l.shift};
-}
 let rwDaf={};
 function rwBlok(t,key,ls){
   const gab=key==="Gab",one=ls[0],sore=ls[ls.length-1],id=t+key;
   const shf=gab?["Pagi","Sore"]:[one.shift],tr=S.trx.filter(x=>x.tgl===t&&shf.includes(x.shift)).sort((a,b)=>a.waktu<b.waktu?-1:1);
-  const keys=[];ls.forEach(l=>(l.rows||[]).forEach(r=>{if(r.k!=="Admin Tarik Tunai"&&!keys.includes(r.k))keys.push(r.k)}));
+  const keys=[];ls.forEach(l=>(l.rows||[]).forEach(r=>{if(r.k!=="Admin Tarik Tunai"&&r.k.indexOf("Tf Alternatif")!==0&&!keys.includes(r.k))keys.push(r.k)}));
   const val=k=>ls.reduce((s,l)=>s+(((l.rows||[]).find(r=>r.k===k))||{v:0}).v,0),cn=k=>ls.reduce((s,l)=>s+((l.cnt||{})[k]||0),0),nb=p=>tr.filter(x=>x.platform===p).length;
   const total=ls.reduce((s,l)=>s+l.total,0),sis=gab?(sore.gabung!=null?sore.gabung:total):(one.sistem!=null?one.sistem:one.total),tn=sore.tunai;
   const dif=tn==null?null:tn-sis,tt=val("Tarik Tunai");
@@ -2419,14 +2418,11 @@ function rwBlok(t,key,ls){
     return x}).join("");
   const cnts=`<div class="rwc"><div>JML TRANSAKSI TARTUN<b>${cn("c_tt")}</b></div><div>JML TRANSAKSI MULTI<b>${cn("c_multi")}</b></div><div>TRX TRANSFER BANK<b>${nb("Transfer Bank")}</b></div><div>JML QASIR<b>${cn("c_qasir")}</b></div><div>JML TRANSAKSI FASTPAY<b>${nb("FastPay")}</b></div></div>`;
   const b=(k,v,c)=>`<div class="rl"><span>${k}</span><b class="${c||""}">${v}</b><span class="rwa"></span></div>`;
-  const cocok=`<div class="rwk"><h4>PENCOCOKAN UANG</h4><div class="rwkg"><div>${b("Uang Total",rp(sis))}${b("Uang Tunai",tn==null?"Belum diisi":rp(tn))}${b("Selisih",dif==null?"-":(dif<0?"":"+")+rp(dif),dif?"neg":"")}${b("Tarik Tunai",rp(tt))}</div><div class="hsl ${dif===0?"pos":dif?"neg":""}">${dif==null?"":dif===0?"✓ Sesuai":dif>0?"Uang lebih":"Uang kurang"}</div></div></div>`;
-  const U=ls.map(umShift),rl=(k,v,c)=>`<div class="rl"><span>${k}</span><b class="${c||""}">${v}</b><span class="rwa"></span></div>`,sn=s=>s==="Pagi"?"Pagi":"Malam";
-  const blokU=u=>(gab?`<div class="rl" style="font-weight:700"><span>Shift ${sn(u.shift)}</span><b></b><span class="rwa"></span></div>`:"")+rl("UM awal",rp(u.awal))+u.it.map(x=>rl(`${x.k} <small style="color:var(--mute)">${x.n} / ${x.h} trx</small>`,x.p+" poin",x.p?"pos":"")).join("")+rl(`Total poin <small style="color:var(--mute)">× ${rp(u.nilai)}</small>`,u.pt+" poin = "+rp(u.pt*u.nilai))+rl("UM "+sn(u.shift),rp(u.um),"pos");
-  const poin=`<div class="rwk"><h4>UANG MAKAN (UM)</h4>${U.map(blokU).join("")}<div class="rl" style="font-weight:800"><span>${gab?"Total UM Hari Ini":"Total UM"}</span><b>${rp(U.reduce((s,u)=>s+u.um,0))}</b><span class="rwa"></span></div></div>`;
+  const cocok=`<div class="rwk"><h4>PENCOCOKAN UANG</h4><div class="rwkg"><div>${b("Uang Total",rp(sis))}${b("Uang Tunai",tn==null?"Belum diisi":rp(tn))}${b("Selisih",dif==null?"-":(dif<0?"":"+")+rp(dif),dif?"neg":"")}${b("Tarik Tunai",rp(tt))}</div><div class="hsl ${dif===0?"pos":dif?"neg":""}">${dif==null?"":dif===0?'<span class="rwok">✓</span><div>Sesuai</div>':dif>0?"Uang lebih":"Uang kurang"}</div></div></div>`;
   const op=rwDaf[id];
   const daf=`<button class="dft" aria-expanded="${!!op}" onclick="event.stopPropagation();rwDaf['${id}']=!rwDaf['${id}'];rRiwayat()"><span>Daftar Transaksi (${tr.length})</span><span>${op?"▴":"▾"}</span></button>`+(op?`<div style="padding:0 16px 8px">`+(tr.map(y=>`<div class="rl"><span>${gab?(y.shift==="Pagi"?"Pagi":"Malam")+" · ":""}${new Date(y.waktu).toTimeString().slice(0,8)} · ${esc(y.platform)}${y.nama?" · "+esc(y.nama):""}</span><b>${rp(y.nominal)}</b><span class="rwa"></span></div>`).join("")||'<div class="empty">Belum ada transaksi</div>')+"</div>":"");
   const salin=!gab&&one.teks?`<div style="padding:8px 16px"><button class="sm" onclick="salinTeks(S.laporan[${S.laporan.indexOf(one)}].teks)">Salin laporan</button></div>`:"";
-  return `<div class="rpt rwblok ${gab?"gab":""}">${head}${keys.length?`<div class="rwcol"><span>Platform</span><span>Nominal</span><span></span></div><div class="rb">${rows}</div><div class="rwtot"><span>Total Uang</span><b>${rp(total)}</b></div>${cnts}`:'<div class="rn" style="padding:12px 16px">Rincian tidak tersimpan untuk laporan lama.</div>'}${cocok}${poin}${daf}${salin}</div>`;
+  return `<div class="rpt rwblok ${gab?"gab":""}">${head}${keys.length?`<div class="rwcol"><span>Platform</span><span>Nominal</span><span></span></div><div class="rb">${rows}</div><div class="rwtot"><span>Total Uang</span><b>${rp(total)}</b></div>${cnts}`:'<div class="rn" style="padding:12px 16px">Rincian tidak tersimpan untuk laporan lama.</div>'}${cocok}${daf}${salin}</div>`;
 }
 const fmtTglPjg=t=>new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 let rwFrom="",rwTo="",rwOpen={},rwDet={};
