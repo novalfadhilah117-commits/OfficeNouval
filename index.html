@@ -474,6 +474,10 @@ aside .grp{padding-top:10px;padding-bottom:3px}}
 .cpt .cb{width:22px;height:22px;padding:0;accent-color:var(--ok);cursor:pointer}
 .cpt .cb.bad{accent-color:var(--bad)}
 .ketl{cursor:pointer;color:var(--mute);border-bottom:1px dashed var(--line)}
+.cpt tr.cpbad td{background:rgba(224,72,91,.09)}
+.cpt tr.cpbad td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.ketl.warn{color:var(--bad);border-bottom-color:var(--bad);font-weight:800;white-space:normal;display:inline-block;min-width:140px;max-width:300px}
+.cpwarn{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(224,72,91,.15);color:var(--bad);font-size:11.5px;font-weight:800;white-space:nowrap}
 .cpf2{padding:18px}
 .cpg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 16px}
 .cpf2 label{font-size:13px;margin-bottom:6px}
@@ -968,7 +972,7 @@ body.nolog #sbToggle{display:none!important}
 
 /* ===== SIDEBAR GESER (hover) + KACA TEMBUS PANDANG ALA iOS ===== */
 @media(min-width:901px){
- html body,html body.sbhide{grid-template-columns:92px minmax(0,1fr)}
+ html body,html body.sbhide{--sw:92px;grid-template-columns:92px minmax(0,1fr)!important}
  #sbToggle{display:none!important}
  html body aside,html body.sbhide aside{
   justify-self:start;width:64px;padding:20px 9px 16px!important;margin:16px 0 16px 16px;
@@ -1804,8 +1808,26 @@ const OUTLET="Office Noval",CEKP=["Transfer Bank","Tarik Tunai","FastPay","Qasir
 let cpA="",cpB="",cpJ="Semua",cpS="Semua",cpOpen={},cpMain=false;
 const cpSt=t=>t.cs||(t.cek===true?"ok":"");
 function cpList(tgl,sec){return S.trx.filter(t=>t.tgl===tgl&&(sec==="Gabungan"||t.shift===sec)&&CEKP.includes(t.platform)).sort((a,b)=>a.waktu<b.waktu?-1:1)}
-function cpTog(id,v){const t=S.trx.find(x=>x.id===id);if(!t)return;const n=cpSt(t)===v?"":v;t.cs=n;t.cek=n==="ok";save();rHistori()}
-function cpSemua(tgl,sec,p,v){cpList(tgl,sec).filter(t=>t.platform===p&&(cpS==="Semua"||(cpS==="Belum"?!cpSt(t):cpSt(t)===cpS))).forEach(t=>{t.cs=v;t.cek=v==="ok"});save();rHistori();toast("Tersimpan")}
+function cpTog(id,v){const t=S.trx.find(x=>x.id===id);if(!t)return;
+  if(v==="bad"&&cpSt(t)!=="bad"){cpWarn([id]);return}
+  const n=cpSt(t)===v?"":v;t.cs=n;t.cek=n==="ok";if(n!=="bad")delete t.cekKet;save();rHistori()}
+function cpWarn(ids){
+  window.cpWarnIds=ids;const one=ids.length===1?S.trx.find(x=>x.id===ids[0]):null;
+  openMod(`<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><span style="width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;background:rgba(224,72,91,.15);color:var(--bad)">⚠</span><div><h3 style="margin:0">Tidak Sesuai</h3><div class="sub" style="margin:2px 0 0">Keterangan (opsional)${ids.length>1?" · "+ids.length+" transaksi":""}</div></div></div><textarea id="cpWarnIn" rows="3" placeholder="Contoh: nominal beda sama mutasi bank" style="width:100%;resize:vertical">${esc(one&&one.cekKet||"")}</textarea><div class="actions" style="margin-top:16px"><button class="btn ghost" onclick="closeMod()">Batal</button><button class="btn main" style="background:var(--bad)!important;color:#fff!important;box-shadow:none!important" onclick="cpWarnOk()">Oke</button></div>`);
+  window.modClose=()=>{window.modClose=null;rHistori()};
+  setTimeout(()=>{const e=$("cpWarnIn");e&&e.focus()},60);
+}
+function cpWarnOk(){
+  const v=$("cpWarnIn").value.trim(),ids=window.cpWarnIds||[];
+  window.modClose=null;closeMod();
+  ids.forEach(id=>{const t=S.trx.find(x=>x.id===id);if(!t)return;t.cs="bad";t.cek=false;if(v)t.cekKet=v;else if(ids.length===1)delete t.cekKet});
+  save();rHistori();toast("Ditandai tidak sesuai",true);
+}
+function cpSemua(tgl,sec,p,v){
+  const L=cpList(tgl,sec).filter(t=>t.platform===p&&(cpS==="Semua"||(cpS==="Belum"?!cpSt(t):cpSt(t)===cpS)));
+  if(!L.length)return;
+  if(v==="bad"){cpWarn(L.map(t=>t.id));return}
+  L.forEach(t=>{t.cs=v;t.cek=v==="ok";delete t.cekKet});save();rHistori();toast("Tersimpan")}
 function cpToggle(k){cpOpen[k]=!cpOpen[k];rHistori()}
 function cpNote(k,v){S.cekNote=S.cekNote||{};S.cekNote[k]=v}
 function cpSimpan(k){save();toast("Keterangan tersimpan")}
@@ -1830,7 +1852,7 @@ function rHistori(){
       Sore:{ico:"🌙",n:"Shift Sore",sis:sis(all.filter(t=>t.shift==="Sore")),tun:lS?lS.total:null},
       Gabungan:{ico:"▤",n:"Gabungan Harian",sis:sis(all),tun:lS&&lS.gabung!=null?lS.gabung:(lP&&lS?lP.total+lS.total:null)}};
     const secs=["Pagi","Sore","Gabungan"].map(sec=>{
-      const I=info[sec],k=tgl+"|"+sec,op=!!cpOpen[k],sel=I.tun===null?null:I.tun-I.sis;
+      const I=info[sec],k=tgl+"|"+sec,op=!!cpOpen[k],sel=I.tun===null?null:I.tun-I.sis,nb=cpList(tgl,sec).filter(t=>cpSt(t)==="bad").length,wb=nb?`<span class="cpwarn">⚠ ${nb} tidak sesuai</span>`:"";
       const stat=`<div class="cps"><div><small>UANG SISTEM</small><b>${rp(I.sis)}</b></div><div><small>UANG TUNAI</small><b>${rpx(I.tun)}</b></div><div><small>SELISIH</small><b class="${sel?"neg":""}">${rpx(sel)}</b></div></div>`;
       let body="";
       if(op){
@@ -1841,17 +1863,71 @@ function rHistori(){
           const lbl=p==="Tarik Tunai"?"Pengirim":p==="Transfer Bank"?"Tujuan":"Keterangan";
           const rows=V.length?V.map(t=>{
             const s=cpSt(t),nm=p==="Tarik Tunai"?(t.sumber||t.nama||t.ket||"-"):p==="Transfer Bank"?((t.tujuan&&t.nama)?t.tujuan+" - "+t.nama:(t.nama||t.tujuan||t.ket||"-")):(t.nama||t.ket||t.tujuan||"-");
-            return `<tr><td>${jam(t.waktu).slice(0,5)}</td><td><span class="tag">${t.shift}</span></td><td>${esc(nm)}</td><td>${rp(t.nominal)}</td><td>${rp(t.admin||0)}</td><td><input type="checkbox" class="cb" ${s==="ok"?"checked":""} onchange="cpTog(${t.id},'ok')"></td><td><input type="checkbox" class="cb bad" ${s==="bad"?"checked":""} onchange="cpTog(${t.id},'bad')"></td><td><a class="ketl" onclick="cpKet(${t.id})">${t.cekKet?esc(t.cekKet):"-"}</a></td></tr>`}).join(""):`<tr><td colspan="8" class="empty">Tidak ada transaksi pada filter ini</td></tr>`;
+            return `<tr class="${s==="bad"?"cpbad":""}"><td>${jam(t.waktu).slice(0,5)}</td><td><span class="tag">${t.shift}</span></td><td>${esc(nm)}</td><td>${rp(t.nominal)}</td><td>${rp(t.admin||0)}</td><td><input type="checkbox" class="cb" ${s==="ok"?"checked":""} onchange="cpTog(${t.id},'ok')"></td><td><input type="checkbox" class="cb bad" ${s==="bad"?"checked":""} onchange="cpTog(${t.id},'bad')"></td><td><a class="ketl ${s==="bad"?"warn":""}" onclick="cpKet(${t.id})">${s==="bad"?"⚠ "+(t.cekKet?esc(t.cekKet):"Tidak sesuai · ketuk untuk isi keterangan"):(t.cekKet?esc(t.cekKet):"-")}</a></td></tr>`}).join(""):`<tr><td colspan="8" class="empty">Tidak ada transaksi pada filter ini</td></tr>`;
           return `<div class="cpgrp"><div class="cpbar"><b>${p.toUpperCase()}</b><span class="cn">${g.length}</span><button class="chip" onclick="cpSemua('${tgl}','${sec}','${p}','ok')">✓ Semua Sesuai</button><button class="chip" onclick="cpSemua('${tgl}','${sec}','${p}','bad')">✕ Semua Tidak</button><button class="chip sv" onclick="cpSimpan('${gk}')">Simpan</button><input class="cpnote" placeholder="+ Keterangan, mis. ada transaksi yang belum diinput…" value="${esc(S.cekNote[gk]||"")}" oninput="cpNote('${gk}',this.value)"></div><div class="wrap"><table class="cpt"><thead><tr><th>Waktu</th><th>Shift</th><th>${lbl}</th><th>Nominal</th><th>Admin</th><th>Sesuai</th><th>Tidak Sesuai</th><th>Keterangan</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}).join("")||'<div class="empty" style="padding:12px">Tidak ada transaksi</div>';
       }
-      return `<div class="cpsec"><div class="cph" onclick="cpToggle('${k}')"><span class="cpi">${I.ico}</span><b>${I.n}</b>${stat}<span class="cpc">${op?"▴":"▾"}</span></div>${body}</div>`}).join("");
+      return `<div class="cpsec"><div class="cph" onclick="cpToggle('${k}')"><span class="cpi">${I.ico}</span><b>${I.n}</b>${wb}${stat}<span class="cpc">${op?"▴":"▾"}</span></div>${body}</div>`}).join("");
     return `<div class="card cpday"><div class="cpt0"><b>${OUTLET}</b><span class="dtl">${new Date(tgl+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span>${tagH("Pagi",lP)}${tagH("Sore",lS)}${tagH("Gabungan",lS&&lS.gabung!=null)}</div>${secs}</div>`}).join("");
   const nD=days.length||1,cnt=sh=>days.filter(d=>lap(d,sh)).length;
   const tg=(n,c)=>{const ok=days.length&&c===nD;return `<span class="tag ${ok?"":"q"}">${n}: ${days.length<=1?(c?"sudah":"belum"):c+"/"+nD}</span>`};
   const gb=days.filter(d=>{const l=lap(d,"Sore");return l&&l.gabung!=null}).length;
-  const outlet=`<div class="cpout"><div class="cpoh" onclick="cpMain=!cpMain;rHistori()"><span class="cpi">🏬</span><b>${OUTLET}</b>${tg("Pagi",cnt("Pagi"))}${tg("Sore",cnt("Sore"))}${tg("Gabungan",gb)}<span class="cpc" style="margin-left:auto">${cpMain?"▴":"▾"}</span></div>${cpMain?`<div class="cpob">${html||'<div class="empty" style="padding:12px">Tidak ada data pada rentang tanggal ini</div>'}</div>`:""}</div>`;
+  const outlet=`<div class="cpout"><div class="cpoh" onclick="cpMain=!cpMain;rHistori()"><span class="cpi">🏬</span><b>${OUTLET}</b>${tg("Pagi",cnt("Pagi"))}${tg("Sore",cnt("Sore"))}${tg("Gabungan",gb)}${(()=>{const n=days.reduce((a,d)=>a+cpList(d,"Gabungan").filter(t=>cpSt(t)==="bad").length,0);return n?`<span class="cpwarn">⚠ ${n} tidak sesuai</span>`:""})()}<span class="cpc" style="margin-left:auto">${cpMain?"▴":"▾"}</span></div>${cpMain?`<div class="cpob">${html||'<div class="empty" style="padding:12px">Tidak ada data pada rentang tanggal ini</div>'}</div>`:""}</div>`;
   $("hBody").innerHTML=filter+outlet;
 }
+
+/* ---------- DATA CONTOH untuk tes pengecekan (buka #isidatates atau #hapusdatates di alamat web) ---------- */
+const demoRnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),demoPick=a=>a[Math.floor(Math.random()*a.length)],demoBulat=(v,k)=>Math.round(v/k)*k;
+const DEMO_NAMA=["Budi Santoso","Siti Aminah","Ahmad Fauzi","Dewi Lestari","Rudi Hartono","Wulan Sari","Agus Salim","Nur Hidayah","Eko Prasetyo","Lilis Suryani","Hendra Gunawan","Rina Marlina","Dedi Kurniawan","Fitri Handayani","Yusuf Maulana","Maya Anggraini","Bambang Wijaya","Sri Wahyuni","Tono Saputra","Ani Rahmawati"];
+function demoLap(L){
+  const sm=p=>sum(L,p),adm=p=>L.filter(t=>t.platform===p).reduce((a,t)=>a+t.admin,0);
+  const rows=[{k:"Transfer Bank",v:sm(["Transfer Bank"])},{k:"Admin Transfer Bank",v:adm("Transfer Bank")},{k:"Tf Alternatif (masuk ke cabang lain)",v:0},{k:"Multi",v:sm(["Multi"])},{k:"FastPay",v:sm(["FastPay"])},{k:"Qasir",v:sm(["Qasir"])},{k:"Tarik Tunai",v:sm(["Tarik Tunai"])},{k:"Admin Tarik Tunai",v:adm("Tarik Tunai")},{k:"OUT",v:0},{k:"OUT Lainnya",v:0},{k:"UM",v:0}];
+  return {rows,total:L.reduce((a,t)=>a+efekKas(t),0),qris:L.filter(t=>t.metode==="QRIS").reduce((a,t)=>a+t.nominal+t.admin,0),cnt:{c_tt:cntOf(L,["Tarik Tunai"]),c_multi:cntOf(L,["Multi"]),c_qasir:qtyOf(L,["Qasir"])}};
+}
+function seedDemo(){
+  unseedDemo(true);
+  const real=new Set(S.trx.map(t=>t.tgl)),kasir=KASIR||"Noval",base=new Date(),TB=["BCA","BRI","BNI","Mandiri","BSI","DANA","GoPay","Seabank","Bank Jago"];
+  let seq=0,hari=0,nTrx=0;S.demoDays=[];
+  for(let k=5;k>=1;k--){
+    const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()-k),tgl=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    if(real.has(tgl))continue;
+    hari++;S.demoDays.push(tgl);const per={};
+    ["Pagi","Sore"].forEach(sh=>{
+      const j0=sh==="Pagi"?7:15,j1=sh==="Pagi"?14:22,L=[];
+      const mk=(platform,o)=>L.push(Object.assign({id:Date.now()+(seq++),waktu:new Date(d.getFullYear(),d.getMonth(),d.getDate(),demoRnd(j0,j1),demoRnd(0,59),demoRnd(0,59)).toISOString(),tgl,shift:sh,kasir,platform,sumber:"",tujuan:"",qty:1,cabang:"",nama:"",ket:"",metode:"Tunai",nominal:0,admin:0,demo:true},o));
+      let n=demoRnd(4,6);while(n--)mk("Transfer Bank",{sumber:demoPick(["Permata","CIMB Niaga"]),tujuan:demoPick(TB),nama:demoPick(DEMO_NAMA),nominal:demoBulat(demoRnd(100000,2500000),10000),admin:demoPick([2500,3000,5000,6500]),metode:Math.random()<.85?"Tunai":"QRIS"});
+      n=demoRnd(2,4);while(n--)mk("Tarik Tunai",{sumber:demoPick(TB),nominal:demoBulat(demoRnd(200000,1500000),50000),admin:demoPick([3000,5000,7500])});
+      n=demoRnd(2,4);while(n--){const jn=Math.random()<.7?"Bayar listrik bulanan":demoPick(FASTPAY_JENIS);mk("FastPay",{sumber:"FastPay",tujuan:jn,nama:demoPick(DEMO_NAMA).toUpperCase(),ket:jn==="Bayar listrik bulanan"?"PLN Tagihan":jn,nominal:demoBulat(demoRnd(60000,900000),1000)})}
+      mk("Multi",{nominal:demoBulat(demoRnd(3000000,4000000),50000)});
+      mk("Qasir",{qty:demoRnd(6,20),nominal:demoBulat(demoRnd(1000000,2000000),10000)});
+      L.sort((a,b)=>a.waktu<b.waktu?-1:1);per[sh]=L;nTrx+=L.length;S.trx.push(...L);
+    });
+    const tglP=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const teks=(sh,r,gab)=>{const x=SHIFTS.find(z=>z.n===sh);let t=`*LAPORAN SHIFT ${sh.toUpperCase()}*\n${tglP}\n${x.a}–${x.b} · Kasir: ${kasir}\n\n`+r.rows.filter(y=>y.k!=="Admin Tarik Tunai").map(y=>`${y.k}: ${rp(y.v)}`).join("\n")+`\n\nJml tarik tunai: ${r.cnt.c_tt}\nJml transaksi Multi: ${r.cnt.c_multi}\nJml produk Qasir: ${r.cnt.c_qasir}\nTotal tunai bersih: ${rp(r.total)}`;if(gab!=null)t+=`\n\n*GABUNGAN PAGI + SORE*\nTotal tunai bersih: ${rp(gab)}`;return t};
+    const rp0=demoLap(per.Pagi),rs0=demoLap(per.Sore),gab=rp0.total+rs0.total;
+    S.laporan.push({tgl,shift:"Pagi",kasir,snap:{rows:rp0.rows.map(y=>({k:y.k,v:y.v})),qris:rp0.qris,total:rp0.total,cnt:Object.assign({},rp0.cnt)},total:rp0.total,rows:rp0.rows,cnt:rp0.cnt,ntrx:per.Pagi.length,gabung:null,jam:"14:"+pad(demoRnd(40,58)),teks:teks("Pagi",rp0),demo:true});
+    S.laporan.push({tgl,shift:"Sore",kasir,snap:null,total:rs0.total,rows:rs0.rows,cnt:rs0.cnt,ntrx:per.Sore.length,gabung:gab,jam:"22:"+pad(demoRnd(40,58)),teks:teks("Sore",rs0,gab),demo:true});
+  }
+  S.trx.sort((a,b)=>a.waktu<b.waktu?1:-1);S.laporan.sort((a,b)=>(a.tgl+a.shift)<(b.tgl+b.shift)?1:-1);
+  try{auditReset()}catch(e){}save();
+  if(!hari)return toast("Tidak ada hari kosong untuk diisi",true);
+  cpA=S.demoDays[0];cpB=S.demoDays[S.demoDays.length-1];cpMain=true;cpJ=cpS="Semua";show("histori");toast("Data contoh terisi: "+hari+" hari, "+nTrx+" transaksi");
+}
+function unseedDemo(diam){
+  S.trx=S.trx.filter(t=>!t.demo);S.laporan=S.laporan.filter(l=>!l.demo);
+  if(S.cekNote)Object.keys(S.cekNote).forEach(k=>{if((S.demoDays||[]).some(d=>k.indexOf(d)===0))delete S.cekNote[k]});
+  S.demoDays=[];S.demoAuto=true;
+  if(diam===true)return;
+  try{auditReset()}catch(e){}save();refresh();toast("Data contoh dihapus");
+}
+function cekHashDemo(){
+  const h=location.hash;if(h!=="#isidatates"&&h!=="#hapusdatates")return;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(h==="#isidatates")ask("Isi DATA CONTOH untuk tes: 5 hari ke belakang, laporan Pagi + Sore. Data ini ikut tersinkron ke perangkat lain. Lanjut?",seedDemo);
+  else ask("Hapus semua DATA CONTOH (tes)? Data asli tidak ikut terhapus.",()=>unseedDemo());
+}
+function autoDemo(){if(S.demoAuto)return;S.demoAuto=true;seedDemo()}
+addEventListener("hashchange",cekHashDemo);
+setTimeout(()=>{if(location.hash==="#isidatates"||location.hash==="#hapusdatates")cekHashDemo();else autoDemo()},1500);
 
 /* ---------- riwayat ---------- */
 function salinTeks(t){
