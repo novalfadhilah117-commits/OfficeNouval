@@ -1757,22 +1757,22 @@ html[data-theme] body #v-input .sum b,html[data-theme] body #v-input .card h3{fo
   <div class="sub"></div>
   <div class="in-grid">
     <div class="card">
-      <label>Platform</label><div class="tabs" id="tabs"></div>
+      <label class="req">Platform</label><div class="tabs" id="tabs"></div>
       <div class="row" id="rBank">
-        <div id="wSumber"><label id="lSumber">Rekening Sumber</label><select id="sumber"></select><input id="sumberManual" placeholder="Ketik nama bank / e-wallet" style="display:none;margin-top:8px"></div>
+        <div id="wSumber"><label id="lSumber" class="req">Rekening Sumber</label><select id="sumber"></select><input id="sumberManual" placeholder="Ketik nama bank / e-wallet" style="display:none;margin-top:8px"></div>
         <div id="wCabang" style="display:none"><label>Cabang Tujuan</label><select id="cabang"></select></div>
-        <div id="wTujuan"><label id="lTujuan">Bank Tujuan</label><select id="tujuan"></select><input id="tujuanManual" placeholder="Ketik nama bank / e-wallet" style="display:none;margin-top:8px"></div>
+        <div id="wTujuan"><label id="lTujuan" class="req">Bank Tujuan</label><select id="tujuan"></select><input id="tujuanManual" placeholder="Ketik nama bank / e-wallet" style="display:none;margin-top:8px"></div>
       </div>
       <div class="row" id="rNama">
-        <div id="wNama"><label>Nama Penerima</label><input id="nama" placeholder="Nama sesuai rekening"></div>
-        <div><label>Metode Pembayaran</label><div class="radios">
-          <label><input type="radio" name="metode" value="Tunai" checked>Tunai</label>
-          <label><input type="radio" name="metode" value="QRIS">QRIS</label></div></div>
+        <div id="wNama"><label class="req">Nama Penerima</label><input id="nama" placeholder="Nama sesuai rekening"></div>
+        <div><label class="req">Metode Pembayaran</label><div class="radios">
+          <label><input type="radio" name="metode" value="Tunai" checked><span class="mi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>Tunai</label>
+          <label><input type="radio" name="metode" value="QRIS"><span class="mi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg></span>QRIS</label></div></div>
       </div>
       <div class="full" id="wQty" style="display:none"><label>Jumlah produk</label><input id="qty" inputmode="numeric" placeholder="1"></div>
       <div class="full"><label>Keterangan <small>(opsional)</small></label><input id="ket" placeholder="No. HP, nomor pelanggan, dll"></div>
       <div class="row">
-        <div><label>Nominal (Rp)</label><input id="nominal" inputmode="numeric" placeholder="Rp 0"></div>
+        <div><label class="req">Nominal (Rp)</label><input id="nominal" inputmode="numeric" placeholder="Rp 0"></div>
         <div id="wAdm"><label>Biaya Admin (Rp) <small id="admHint">(opsional)</small></label><input id="admin" inputmode="numeric" placeholder="Rp 0"></div>
       </div>
       <div class="actions"><button class="btn ghost" id="bKosong">Kosongkan</button><button class="btn main" id="bSimpan">Simpan transaksi</button></div>
@@ -2204,7 +2204,11 @@ function rInput(){
   $("lSumber").textContent=tarik?"Dari (bank/e-wallet)":"Rekening Sumber";
   fillBank($("sumber"),tarik?BANKS:Object.keys(S.saldo),"-- Pilih --");togManual2("sumber");
   $("lTujuan").textContent=p==="FastPay"?"Tujuan":"Bank Tujuan";(p==="FastPay"?fill:fillBank)($("tujuan"),p==="FastPay"?FASTPAY_JENIS:BANKS,p==="FastPay"?"-- Pilih Tujuan --":"-- Pilih Bank --");togManual2("tujuan");
-  const kasir=["Qasir","Multi"].includes(p);$("wQty").style.display="none";const tarikT=p==="Tarik Tunai";$("wNama").style.display=(kasir||tarikT)?"none":"block";if(kasir||tarikT)$("nama").value="";$("wAdm").style.display=(kasir||p==="FastPay")?"none":"block";const alt=p==="Transfer Alternatif",inBank=alt||p==="FastPay";fill($("cabang"),CABANG,"-- Pilih Cabang --");$("wCabang").style.display=alt?"block":"none";(inBank?$("rBank"):$("rNama")).insertBefore($("wNama"),inBank?null:$("rNama").firstChild);$("wNama").style.display=(kasir||tarikT)?"none":"block";$("rNama").style.gridTemplateColumns=(kasir||inBank)?"1fr":"1fr 1fr";$("sPlat").textContent=p;ringkas();
+  const kasir=["Qasir","Multi"].includes(p);$("wQty").style.display="none";const tarikT=p==="Tarik Tunai";$("wNama").style.display=(kasir||tarikT)?"none":"block";if(kasir||tarikT)$("nama").value="";$("wAdm").style.display=(kasir||p==="FastPay")?"none":"block";const alt=p==="Transfer Alternatif",inBank=alt||p==="FastPay";fill($("cabang"),CABANG,"-- Pilih Cabang --");$("wCabang").style.display=alt?"block":"none";(inBank?$("rBank"):$("rNama")).insertBefore($("wNama"),inBank?null:$("rNama").firstChild);$("wNama").style.display=(kasir||tarikT)?"none":"block";$("rNama").style.gridTemplateColumns=(kasir||inBank)?"1fr":"1fr 1fr";// Transfer Bank: Bank Tujuan + Nama Penerima sebaris, Metode + Rekening Sumber di bawahnya
+  if(p==="Transfer Bank"){$("rBank").appendChild($("wNama"));$("rNama").appendChild($("wSumber"));$("rBank").style.gridTemplateColumns="1fr 1fr"}
+  else $("rBank").insertBefore($("wSumber"),$("rBank").firstChild);
+  $("rNama").classList.toggle("dua",p==="Transfer Bank");
+  $("sPlat").textContent=p;ringkas();
   const L=trxShift();
   rSide();rRiwTrx();
 }
@@ -3478,5 +3482,30 @@ html[data-theme] body .prog i{background:linear-gradient(90deg,#6d28d9,#8b5cf6)!
 html[data-theme] body :is(.uang,#stats .stat:first-child) :is(.big,b,small,span,div){color:#fff!important;text-shadow:0 1px 2px rgba(30,10,70,.45)}
 html[data-theme] body :is(.uang,#stats .stat:first-child) small{color:rgba(255,255,255,.88)!important}
 html[data-theme] body #warnaBtn{display:none!important}
+</style>
+<style id="inputBaru">
+/* Input Transaksi: susunan mengikuti tampilan officedika */
+#v-input label.req::after{content:" *";color:#f87171;font-weight:700}
+#v-input .tabs{gap:6px 4px;flex-wrap:wrap;margin:6px 0 14px}
+html[data-theme] body #v-input #tabs .tab{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text)!important;padding:9px 20px!important;border-radius:999px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme] body #v-input #tabs .tab:hover{background:rgba(var(--acr),.14)!important}
+html[data-theme] body #v-input #tabs .tab.on{background:var(--kaca)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px rgba(109,40,217,.9)!important}
+#v-input .row{gap:14px 18px;margin-bottom:12px}
+#v-input .radios{display:flex;gap:22px;align-items:center;min-height:42px}
+html[data-theme] body #v-input .radios label{display:inline-flex!important;align-items:center;gap:8px;border:0!important;background:none!important;padding:0!important;width:auto;min-height:0;font-size:14px!important;font-weight:600!important;cursor:pointer}
+#v-input .radios input{accent-color:var(--ac);width:18px;height:18px;min-height:0!important;padding:0!important}
+#v-input .radios .mi{display:inline-flex;color:var(--mute)}
+#v-input .actions{display:flex;gap:12px;margin-top:14px}
+#v-input .actions #bKosong{flex:none;padding:11px 22px}
+#v-input .actions #bSimpan{flex:1}
+/* kartu Ringkasan: kaca ungu */
+html[data-theme] body #v-input .sum{background:var(--kaca)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 40px -22px rgba(109,40,217,.8)!important}
+html[data-theme] body #v-input .sum :is(span,b){color:#fff!important}
+html[data-theme] body #v-input .sum span{opacity:.85}
+#v-input .sum .tot{border-top:1px dashed rgba(255,255,255,.4)}
+#v-input #rNama.dua{grid-template-columns:1fr 1fr!important;align-items:start}
+html[data-theme] body #v-input .radios label{flex:none!important;justify-content:flex-start!important}
+/* HP: kolom ditumpuk supaya isian tidak sempit */
+@media(max-width:640px){#v-input #rBank,#v-input #rNama.dua{grid-template-columns:1fr!important}}
 </style>
 </body></html>
