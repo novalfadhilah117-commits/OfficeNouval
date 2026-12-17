@@ -3442,24 +3442,41 @@ html[data-theme] body:not(#fk) #v-riwayat .dft{font-size:14px!important}
 html[data-theme] body:not(#fk) #v-riwayat thead th{font-size:12px!important}
 </style>
 <style id="temaUngu">
-/* Tema: dasar malam hitam, satu warna ungu tanpa gradasi */
+/* Tema: dasar malam hitam, satu hue ungu dengan efek kaca dan gradasi ungu */
 html[data-warna=irid][data-theme=dark],html:not([data-warna])[data-theme=dark]{
- --ac:#8b5cf6;--ac2:#8b5cf6;--ac3:#8b5cf6;--acr:139,92,246;--dk:0,0,0;
- --g1:#08080b;--g2:#08080b;--bgfill:#08080b;--bg:#08080b;--tc:#08080b;
+ --ac:#8b5cf6;--ac2:#7c3aed;--ac3:#6d28d9;--acr:139,92,246;--dk:0,0,0;
+ --g1:#08080b;--g2:#08080b;--bg:#08080b;--tc:#08080b;
+ --bgfill:radial-gradient(520px 360px at 8% 4%,rgba(124,58,237,.22),transparent 70%),radial-gradient(560px 400px at 96% 96%,rgba(109,40,217,.20),transparent 70%),#08080b;
  --side:#0d0d11;--pop:#14141a;--card:#101015;--card2:#0c0c10;--inp:#0a0a0e;--btn:#18181f;
  --th:rgba(255,255,255,.05);--chip:rgba(139,92,246,.16);--line:rgba(255,255,255,.09);--gb:rgba(255,255,255,.08);
- --hero:#7c3aed;--btng:#7c3aed;--on:#fff;--text:#ececf2;--mute:#9a9aae}
+ --kaca:linear-gradient(135deg,rgba(91,33,182,.92) 0%,rgba(124,58,237,.78) 55%,rgba(109,40,217,.88) 100%);
+ --hero:var(--kaca);--btng:var(--kaca);--on:#fff;--text:#ececf2;--mute:#9a9aae}
 html[data-warna=irid][data-theme=light],html:not([data-warna])[data-theme=light],html:not([data-warna]):not([data-theme]){
- --ac:#7c3aed;--ac2:#7c3aed;--ac3:#7c3aed;--acr:124,58,237;--dk:20,12,40;
- --g1:#f7f5fc;--g2:#f7f5fc;--bgfill:#f7f5fc;--bg:#f7f5fc;--tc:#f7f5fc;
- --chip:rgba(124,58,237,.12);--hero:#7c3aed;--btng:#7c3aed;--on:#fff}
-html[data-warna=irid]{--btng:var(--ac)}
-/* gradasi yang masih tertulis langsung dijadikan satu warna */
-html[data-theme] body :is(.uang,#v-dashboard #dUang.uang,#stats .stat:first-child){background:var(--ac)!important;box-shadow:none!important;border:0!important}
-html[data-theme] body :is(.btn.main,.btn.main.sm,.tab.on,.pbr .btn.main.sm,.rtabs button.on,#pbInput){background:var(--ac)!important;box-shadow:none!important;border:0!important}
-html[data-theme] body aside#side .nav[data-v=input]{background:var(--ac)!important}
-html[data-theme] body :is(aside#side .uinfo .av,aside#side .brand::before,.login .mod::before){background:var(--ac)!important}
-html[data-theme] body .prog i{background:var(--ac)!important}
+ --ac:#7c3aed;--ac2:#6d28d9;--ac3:#5b21b6;--acr:124,58,237;--dk:20,12,40;
+ --g1:#f7f5fc;--g2:#f7f5fc;--bg:#f7f5fc;--tc:#f7f5fc;
+ --bgfill:radial-gradient(520px 360px at 8% 4%,rgba(124,58,237,.14),transparent 70%),radial-gradient(560px 400px at 96% 96%,rgba(109,40,217,.12),transparent 70%),#f7f5fc;
+ --chip:rgba(124,58,237,.12);
+ --kaca:linear-gradient(135deg,rgba(91,33,182,.96) 0%,rgba(124,58,237,.88) 55%,rgba(109,40,217,.94) 100%);
+ --hero:var(--kaca);--btng:var(--kaca);--on:#fff}
+html[data-warna=irid]{--btng:var(--kaca)}
+
+/* kotak ungu kaca: tembus pandang, blur, tepi terang tipis */
+html[data-theme] body :is(.uang,#v-dashboard #dUang.uang,#stats .stat:first-child){
+ background:var(--kaca)!important;color:#fff!important;
+ -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+ border:1px solid rgba(255,255,255,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 40px -22px rgba(109,40,217,.8)!important}
+html[data-theme] body :is(.btn.main,.btn.main.sm,.tab.on,.pbr .btn.main.sm,.rtabs button.on,#pbInput,aside#side .nav[data-v=input]){
+ background:var(--kaca)!important;color:#fff!important;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ border:1px solid rgba(255,255,255,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px rgba(109,40,217,.9)!important}
+html[data-theme] body :is(aside#side .uinfo .av,aside#side .brand::before,.login .mod::before){
+ background:var(--kaca)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)}
+html[data-theme] body .prog i{background:linear-gradient(90deg,#6d28d9,#8b5cf6)!important}
+/* angka dan tulisan putih di atas ungu: sedikit bayangan supaya tegas */
+html[data-theme] body :is(.uang,#stats .stat:first-child) :is(.big,b,small,span,div){color:#fff!important;text-shadow:0 1px 2px rgba(30,10,70,.45)}
+html[data-theme] body :is(.uang,#stats .stat:first-child) small{color:rgba(255,255,255,.88)!important}
 html[data-theme] body #warnaBtn{display:none!important}
 </style>
 </body></html>
