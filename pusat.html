@@ -101,6 +101,13 @@ html[data-theme=light] .tag{color:var(--ungu3)}
 .row2:first-child{border-top:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:20;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 
+.rail{overflow-y:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail button{flex:none}
+.clk{cursor:pointer}.clk:hover{border-color:var(--ungu)}
+.av{width:34px;height:34px;border-radius:10px;background:var(--kaca);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;object-fit:cover;flex:none}
+.note{font-size:11px;color:var(--warn);margin-top:3px;max-width:190px;white-space:normal;line-height:1.3}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.hr:first-child{border-top:0}
+.ib{background:var(--card2);border:1px solid var(--line);border-radius:8px;width:30px;height:30px;display:inline-grid;place-items:center}
 @media(max-width:800px){
   main{padding:14px 12px 40px}
   .g2{grid-template-columns:1fr}
@@ -130,7 +137,7 @@ html[data-theme=light] .tag{color:var(--ungu3)}
     <div class="top">
       <div><h1 id="judul"></h1><p id="sub"></p></div>
       <div class="aksi">
-        <span class="pill" id="jam"></span>
+        <span class="aksi" id="aksiX"></span><span class="pill" id="jam"></span>
         <span class="pill"><span class="dot" id="dotS"></span><span id="status">Menghubungkan…</span></span>
       </div>
     </div>
@@ -149,7 +156,7 @@ setTimeout(function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, collection, query, where, documentId, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
@@ -188,6 +195,12 @@ const IKON = {
   riwayat: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/>',
   saldo: '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   cabang: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/>',
+  rekap: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>',
+  akun: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/>',
+  transfer: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  bantuan: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  mata: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>',
@@ -246,8 +259,9 @@ const LABEL_ST = { sesuai: "sesuai", selisih: "ada selisih", belum: "belum dikir
 
 /* ====== TAMPILAN ====== */
 const MENU = [
-  ["dashboard", "Monitor"], ["laporan", "Laporan"], ["bulanan", "Laporan Bulanan"],
-  ["riwayat", "Riwayat Transaksi"], ["saldo", "Saldo Bank"], ["cabang", "Cabang"]
+  ["dashboard", "Monitor"], ["laporan", "Laporan"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"],
+  ["riwayat", "Riwayat Transaksi"], ["akun", "Akun & Aktivitas"], ["cabang", "Cabang"], ["saldo", "Saldo Bank"],
+  ["transfer", "Transfer Online"], ["bantuan", "Bantuan"]
 ];
 let layar = "dashboard";
 const F = {   // pilihan filter tiap halaman
@@ -278,10 +292,10 @@ const optCab = (cur, semua) => (semua ? `<option value="Semua">Semua Cabang</opt
 const sel = (cur, arr) => arr.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(n)}</option>`).join("");
 
 function render() {
-  const fn = { dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang }[layar];
+  const fn = { dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang, rekap: vRekap, akun: vAkun, transfer: vTransfer, bantuan: vBantuan }[layar];
   const ae = document.activeElement;
   if (ae && /^(INPUT|SELECT)$/.test(ae.tagName) && layar !== "dashboard") return;   // jangan ganggu saat sedang mengisi filter
-  $("judul").textContent = (MENU.find(m => m[0] === layar) || ["", ""])[1] === "Monitor" ? "Monitor Semua Cabang" : (MENU.find(m => m[0] === layar) || ["", ""])[1];
+  $("judul").textContent = layar === "dashboard" ? "Monitor Semua Cabang" : (MENU.find(m => m[0] === layar) || ["", ""])[1]; $("aksiX").innerHTML = "";
   fn();
 }
 let tmr;
@@ -296,28 +310,35 @@ function vDashboard() {
   const sum = k => R.reduce((s, x) => s + x.r[k], 0);
   const cnt = { sesuai: 0, belum: 0, selisih: 0 };
   R.forEach(x => ["Pagi", "Sore"].forEach(sh => { const s = statusShift(x.c.id, tgl, sh); if (cnt[s] !== undefined) cnt[s]++; }));
-  $("sub").textContent = fmtTglPanjang(tgl) + " · Diperbarui otomatis";
+  $("sub").textContent = fmtTglPanjang(tgl) + " · Diperbarui otomatis tiap 30 detik";
   $("isi").innerHTML = `
   <div class="grid g2">
-    <div class="glass"><div class="mu">Total uang hari ini</div><div class="big">${rp(pem + modal)}</div>
+    <div class="glass clk" data-go="rekap"><div class="mu">Total Pemasukan</div><div class="big">${rp(pem + modal)}</div>
       <div class="mu">Pemasukan ${rp(pem)} · Modal ${rp(modal)}</div>
       <div class="chips"><span class="chip">${cnt.sesuai} laporan sesuai</span><span class="chip">${cnt.belum} belum dikirim</span><span class="chip">${cnt.selisih} ada selisih</span></div></div>
-    <div class="card" style="display:flex;flex-direction:column;justify-content:flex-end"><div class="big">${nTrx.toLocaleString("id-ID")}</div><div class="mu">Total transaksi hari ini</div></div>
+    <div class="card clk" data-go="riwayat" style="display:flex;flex-direction:column;justify-content:flex-end"><div class="big">${nTrx.toLocaleString("id-ID")}</div><div class="mu">Total transaksi hari ini</div></div>
   </div>
   <div class="grid g5" style="margin:12px 0">
-    ${[["multi", "Trx Multi"], ["tf", "Trx TF"], ["tt", "Trx Tarik Tunai"], ["fp", "Trx FastPay"], ["qasir", "Trx Qasir"]].map(([k, n]) => `<div class="stat"><b>${sum(k).toLocaleString("id-ID")}</b><span class="mu">${n}</span></div>`).join("")}
+    ${[["multi", "Trx Multi"], ["tf", "Trx TF"], ["tt", "Trx Tarik Tunai"], ["fp", "Trx FastPay"], ["qasir", "Trx Qasir"]].map(([k, n]) => `<div class="stat clk" data-jn="${k}"><b>${sum(k).toLocaleString("id-ID")}</b><span class="mu">${n}</span></div>`).join("")}
   </div>
   <div class="grid gc">${R.map(x => kartuCabang(x.c, x.r, tgl)).join("")}</div>`;
+  $("aksiX").innerHTML = `<button class="btn gh sm" id="bRef">${ic("refresh")}Refresh</button><button class="btn sm" id="bRH">${ic("rekap")}Rekap Hari Ini</button>`;
+  $("bRef").onclick = () => { render(); toast("Data diperbarui"); }; $("bRH").onclick = () => { F.rekapTgl = hariIni(); buka("rekap"); };
+  const JN = { multi: "Multi", tf: "Transfer Bank", tt: "Tarik Tunai", fp: "FastPay", qasir: "Qasir" };
+  const keRiw = j => { Object.assign(F.riw, { jenis: j, sumber: "Semua", status: "Semua", cab: "Semua", a: hariIni(), b: hariIni(), batas: 150 }); buka("riwayat"); };
+  $("isi").querySelectorAll("[data-jn]").forEach(b => b.onclick = () => keRiw(JN[b.dataset.jn]));
+  $("isi").querySelectorAll("[data-go]").forEach(b => b.onclick = () => b.dataset.go === "rekap" ? (F.rekapTgl = hariIni(), buka("rekap")) : keRiw("Semua"));
   $("isi").querySelectorAll("[data-det]").forEach(b => b.onclick = () => { F.riw.cab = b.dataset.det; F.riw.a = F.riw.b = hariIni(); buka("riwayat"); });
 }
 function chipSt(id, tgl, sh) {
   const s = statusShift(id, tgl, sh), k = { sesuai: "ok", selisih: "bad", belum: "warn", aktif: "ok", kosong: "mu2" }[s];
-  return `<span class="chip ${k}">${sh === "Sore" ? "Sore" : "Pagi"}: ${LABEL_ST[s]}</span>`;
+  const n = trxList(id).filter(t => t.tgl === tgl && t.shift === sh).length;
+  return `<span class="chip ${k}">${sh === "Sore" ? "Sore" : "Pagi"}: ${LABEL_ST[s]}${n ? " · " + n + " trx" : ""}</span>`;
 }
 function kartuCabang(c, r, tgl) {
   const ada = r.L.length > 0;
   return `<div class="card cab">
-    <div class="hd"><div><h4>${esc(c.nama)}</h4><div class="mu">${esc(r.kasir)}</div></div><span class="chip ${ada ? "ok" : "mu2"}">${ada ? "Sedang berjalan" : "Belum ada transaksi"}</span></div>
+    <div class="hd"><div style="display:flex;gap:10px;align-items:center">${D[c.id].meta.foto ? `<img class="av" src="${esc(D[c.id].meta.foto)}" alt="">` : `<span class="av">${esc(c.nama.slice(0, 2).toUpperCase())}</span>`}<div><h4>${esc(c.nama)}</h4><div class="mu">${esc(r.kasir)}</div></div></div><span class="chip ${ada ? "ok" : "mu2"}">${ada ? "Sedang berjalan" : "Belum ada transaksi"}</span></div>
     <div class="mu" style="margin-top:10px">Total uang</div><div class="tot">${rp(r.totalUang)}</div><div class="mu">Modal ${rp(r.modal)}</div>
     <div class="mini"><div>Trx Multi<b>${r.multi}</b></div><div>Trx TF<b>${r.tf}</b></div><div>Trx Tarik Tunai<b>${r.tt}</b></div>
       <div>Trx FastPay<b>${r.fp}</b></div><div>Trx Qasir<b>${r.qasir}</b></div><div class="hl">Total trx<b>${r.L.length}</b></div></div>
@@ -364,20 +385,46 @@ function vLaporan() {
   $("bRekap").onclick = () => { F.rekapTgl = $("rTgl").value || hariIni(); F.rekapTampil = true; render(); };
   $("bXls").onclick = () => { F.rekapTgl = $("rTgl").value || hariIni(); unduhRekap(F.rekapTgl); };
   if ($("bSalin")) $("bSalin").onclick = () => salinLaporan();
+  bindRd();
+}
+const tunaiHari = (id, tgl) => { let s = 0, ada = false; ["Pagi", "Sore"].forEach(sh => { const l = D[id].lap[tgl + "_" + sh]; if (l && l.tunai !== undefined) { s += Number(l.tunai) || 0; ada = true; } }); return ada ? s : null; };
+function ketMinus(id, tgl) {
+  for (const sh of ["Sore", "Pagi"]) {
+    const L = trxList(id).filter(t => t.tgl === tgl && t.shift === sh), tot = L.reduce((s, t) => s + efekKas(t), 0);
+    if (tot < 0) { const tt = nominalOf(L, "Tarik Tunai"), k = tt + nominalOf(L, "OUT") + nominalOf(L, "OUT Lainnya"); return `${sh}: keluar ${rp(k)} lebih besar dari masuk ${rp(k + tot)}` + (tt ? ` (tarik tunai ${rp(tt)})` : ""); }
+  }
+  return "";
 }
 function dataRekap(tgl) {
   return CABANG.map(c => {
     const r = ringkas(c.id, tgl), stP = statusShift(c.id, tgl, "Pagi"), stS = statusShift(c.id, tgl, "Sore");
     const bad = [stP, stS].includes("selisih"), blm = [stP, stS].includes("belum");
-    return { nama: c.nama, pagi: r.totalPagi, sore: r.totalSore, multi: r.multi, tf: r.tf, tt: r.tt, fp: r.fp, qasir: r.qasir, total: r.L.length, nTarik: r.nTarik, pem: r.pemasukan, modal: r.modal, status: bad ? "Ada selisih" : blm ? "Belum dikirim" : "Normal" };
+    return { id: c.id, nama: c.nama, pagi: r.totalPagi, sore: r.totalSore, multi: r.multi, tf: r.tf, tt: r.tt, fp: r.fp, qasir: r.qasir, total: r.L.length, nTarik: r.nTarik, tunai: tunaiHari(c.id, tgl), ket: ketMinus(c.id, tgl), pem: r.pemasukan, modal: r.modal, status: bad ? "Ada selisih" : blm ? "Belum dikirim" : "Normal" };
   });
 }
+function kartuRekap(tgl) {
+  const A = CABANG.flatMap(c => ringkas(c.id, tgl).L), n = p => A.filter(t => t.platform === p).length;
+  const tn = CABANG.map(c => tunaiHari(c.id, tgl)).filter(v => v !== null).reduce((s, v) => s + v, 0);
+  const qn = A.filter(t => t.platform === "Qasir").reduce((s, t) => s + (t.qty || 1), 0), pem = CABANG.reduce((s, c) => s + ringkas(c.id, tgl).pemasukan, 0);
+  const K = [[rp(tn), "Total Uang Tunai"], [A.length.toLocaleString("id-ID"), "Total Transaksi"], [rp(adminOf(A, "Transfer Bank")), "Admin Transfer Bank"], [rp(adminOf(A, "Tarik Tunai")), "Admin Tarik Tunai"],
+    [rp(nominalOf(A, "Transfer Bank")), `Transfer Bank (${n("Transfer Bank")} trx)`], [rp(nominalOf(A, "Tarik Tunai")), `Total Tarik Tunai (${n("Tarik Tunai")} trx)`], [rp(nominalOf(A, "Multi")), `Multi (${n("Multi")} trx)`], [rp(nominalOf(A, "FastPay")), `FastPay (${n("FastPay")} trx)`], [rp(nominalOf(A, "Qasir")), `Qasir (${qn} produk)`]];
+  return `<div class="glass" style="margin:12px 0"><div class="big">${rp(pem)}</div><div class="mu">Total Pemasukan</div></div><div class="grid g3" style="margin-bottom:12px">${K.map(([v, l]) => `<div class="stat"><b style="font-size:18px">${v}</b><span class="mu">${l}</span></div>`).join("")}</div>`;
+}
+function bindRd() { document.querySelectorAll("[data-rd]").forEach(b => b.onclick = () => { Object.assign(F.riw, { cab: b.dataset.rd, a: b.dataset.t, b: b.dataset.t, jenis: "Semua", sumber: "Semua", status: "Semua", batas: 150 }); buka("riwayat"); }); }
 function tabelRekap(tgl) {
-  const R = dataRekap(tgl), S = k => R.reduce((s, x) => s + x[k], 0);
-  return `<div class="card" style="margin-top:12px"><h3>Rekap Per Cabang · ${fmtTgl(tgl)}</h3><div class="scroll"><table><thead><tr><th>No</th><th>Cabang</th><th class="r">Pagi</th><th class="r">Sore</th><th class="r">Multi</th><th class="r">TF</th><th class="r">Tartun</th><th class="r">FastPay</th><th class="r">Qasir</th><th class="r">Total Trx</th><th class="r">Tarik Tunai</th><th class="r">Total Pemasukan</th><th>Status</th></tr></thead><tbody>
-  ${R.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.nama)}</b></td><td class="r">${rp(x.pagi)}</td><td class="r">${rp(x.sore)}</td><td class="r">${x.multi}</td><td class="r">${x.tf}</td><td class="r">${x.tt}</td><td class="r">${x.fp}</td><td class="r">${x.qasir}</td><td class="r"><b>${x.total}</b></td><td class="r">${rp(x.nTarik)}</td><td class="r"><b>${rp(x.pem)}</b><br><span class="mu">Modal: ${rp(x.modal)}</span></td><td><span class="tag">${x.status}</span></td></tr>`).join("")}
-  <tr class="tot"><td></td><td>TOTAL</td><td class="r">${rp(S("pagi"))}</td><td class="r">${rp(S("sore"))}</td><td class="r">${S("multi")}</td><td class="r">${S("tf")}</td><td class="r">${S("tt")}</td><td class="r">${S("fp")}</td><td class="r">${S("qasir")}</td><td class="r">${S("total")}</td><td class="r">${rp(S("nTarik"))}</td><td class="r">${rp(S("pem"))}</td><td></td></tr>
+  const R = dataRekap(tgl), S = k => R.reduce((s, x) => s + (x[k] || 0), 0);
+  return `<div class="card" style="margin-top:12px"><h3>Rekap Per Cabang · ${fmtTgl(tgl)}</h3><div class="scroll"><table style="min-width:900px"><thead><tr><th>No</th><th>Cabang</th><th class="r">Pagi</th><th class="r">Sore</th><th class="r">Multi</th><th class="r">TF</th><th class="r">Tartun</th><th class="r">FastPay</th><th class="r">Qasir</th><th class="r">Total Trx</th><th class="r">Tarik Tunai</th><th class="r">Uang Tunai</th><th class="r">Total Pemasukan</th><th>Status</th><th></th></tr></thead><tbody>
+  ${R.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.nama)}</b></td><td class="r">${rp(x.pagi)}</td><td class="r">${rp(x.sore)}${x.ket ? `<div class="note">${esc(x.ket)}</div>` : ""}</td><td class="r">${x.multi}</td><td class="r">${x.tf}</td><td class="r">${x.tt}</td><td class="r">${x.fp}</td><td class="r">${x.qasir}</td><td class="r"><b>${x.total}</b></td><td class="r">${rp(x.nTarik)}</td><td class="r">${x.tunai === null ? "-" : rp(x.tunai)}</td><td class="r"><b>${rp(x.pem)}</b><br><span class="mu">Modal: ${rp(x.modal)}</span></td><td><span class="tag">${x.status}</span></td><td><button class="ib" data-rd="${x.id}" data-t="${tgl}" title="Detail transaksi">${ic("mata")}</button></td></tr>`).join("")}
+  <tr class="tot"><td></td><td>TOTAL</td><td class="r">${rp(S("pagi"))}</td><td class="r">${rp(S("sore"))}</td><td class="r">${S("multi")}</td><td class="r">${S("tf")}</td><td class="r">${S("tt")}</td><td class="r">${S("fp")}</td><td class="r">${S("qasir")}</td><td class="r">${S("total")}</td><td class="r">${rp(S("nTarik"))}</td><td class="r">${rp(S("tunai"))}</td><td class="r">${rp(S("pem"))}</td><td></td><td></td></tr>
   </tbody></table></div></div>`;
+}
+function vRekap() {
+  $("sub").textContent = "Rekap semua cabang per tanggal";
+  const tgl = F.rekapTgl;
+  $("aksiX").innerHTML = `<input type="date" id="rkT" value="${tgl}" style="width:auto;min-height:34px"><button class="btn sm" id="rkX">${ic("unduh")}Excel</button>`;
+  $("rkT").onchange = () => { F.rekapTgl = $("rkT").value || hariIni(); document.activeElement.blur(); render(); };
+  $("rkX").onclick = () => unduhRekap(F.rekapTgl);
+  $("isi").innerHTML = kartuRekap(tgl) + tabelRekap(tgl); bindRd();
 }
 function unduh(nama, baris) {
   const csv = "\ufeff" + baris.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(";")).join("\r\n");
@@ -388,8 +435,8 @@ function unduh(nama, baris) {
 }
 function unduhRekap(tgl) {
   const R = dataRekap(tgl);
-  unduh("rekap-cabang-" + tgl + ".csv", [["Cabang", "Pagi", "Sore", "Trx Multi", "Trx TF", "Trx Tarik Tunai", "Trx FastPay", "Trx Qasir", "Total Trx", "Tarik Tunai", "Modal", "Total Pemasukan", "Status"]]
-    .concat(R.map(x => [x.nama, x.pagi, x.sore, x.multi, x.tf, x.tt, x.fp, x.qasir, x.total, x.nTarik, x.modal, x.pem, x.status])));
+  unduh("rekap-cabang-" + tgl + ".csv", [["Cabang", "Pagi", "Sore", "Trx Multi", "Trx TF", "Trx Tarik Tunai", "Trx FastPay", "Trx Qasir", "Total Trx", "Tarik Tunai", "Uang Tunai", "Modal", "Total Pemasukan", "Status"]]
+    .concat(R.map(x => [x.nama, x.pagi, x.sore, x.multi, x.tf, x.tt, x.fp, x.qasir, x.total, x.nTarik, x.tunai === null ? "" : x.tunai, x.modal, x.pem, x.status])));
 }
 function salinLaporan() {
   const f = F.lap, all = trxList(f.cab).filter(t => t.tgl === f.tgl), L = f.shift === "Harian" ? all : all.filter(t => t.shift === f.shift);
@@ -464,28 +511,93 @@ function vRiwayat() {
 
 /* --- Saldo bank --- */
 const bukaSaldo = {};
+const bukaBank = {};
 function vSaldo() {
   $("sub").textContent = "Saldo rekening tiap cabang (hanya lihat)";
-  const S = c => D[c.id].meta.saldo || {};
-  const gabung = {};
-  CABANG.forEach(c => Object.entries(S(c)).forEach(([b, v]) => gabung[b] = (gabung[b] || 0) + (Number(v) || 0)));
+  const S = c => D[c.id].meta.saldo || {}, gabung = {}, per = {};
+  CABANG.forEach(c => Object.entries(S(c)).forEach(([b, v]) => { gabung[b] = (gabung[b] || 0) + (Number(v) || 0); (per[b] = per[b] || []).push([c.nama, Number(v) || 0]); }));
   const total = Object.values(gabung).reduce((s, v) => s + v, 0);
+  const aw = CABANG.map(c => D[c.id].meta.saldoAwal).filter(x => x !== undefined && x !== null);
+  const awal = aw.length ? aw.reduce((s, x) => s + (typeof x === "object" ? Object.values(x).reduce((a, v) => a + (Number(v) || 0), 0) : Number(x) || 0), 0) : null;
   $("isi").innerHTML = `
-  <div class="glass"><div class="mu">Saldo bank keseluruhan</div><div class="big">${rp(total)}</div></div>
+  <div class="glass"><div class="grid g3"><div><div class="mu">Saldo bank keseluruhan</div><div class="big">${rp(total)}</div></div>
+    <div><div class="mu">Saldo awal hari ini (keseluruhan)</div><div class="big">${awal === null ? "-" : rp(awal)}</div></div></div></div>
   <div class="card" style="margin:12px 0"><h3>Rincian per sumber rekening</h3>
-    <div class="grid g3">${Object.entries(gabung).sort((a, b) => b[1] - a[1]).map(([b, v]) => `<div class="stat"><b>${rp(v)}</b><span class="mu">${esc(b)}</span></div>`).join("") || '<div class="kosong">Belum ada data saldo</div>'}</div></div>
+    <div class="grid g3">${Object.entries(gabung).sort((a, b) => b[1] - a[1]).map(([b, v]) => `<div class="stat clk" data-b="${esc(b)}"><b>${rp(v)}</b><span class="mu">${esc(b)} ${bukaBank[b] ? "▴" : "▾"}</span>${bukaBank[b] ? per[b].map(([n, x]) => `<div class="row2"><span class="mu">${esc(n)}</span><span>${rp(x)}</span></div>`).join("") : ""}</div>`).join("") || '<div class="kosong">Belum ada data saldo</div>'}</div></div>
   ${CABANG.map(c => { const o = bukaSaldo[c.id], s = S(c), t = Object.values(s).reduce((a, v) => a + (Number(v) || 0), 0);
     return `<div class="acc"><button data-s="${c.id}"><span>${esc(c.nama)}</span><span class="mu">${rp(t)} ${o ? "▴" : "▾"}</span></button>${o ? `<div class="bd">${Object.entries(s).map(([b, v]) => `<div class="row2"><span>${esc(b)}</span><b>${rp(v)}</b></div>`).join("") || '<div class="mu">Belum ada data</div>'}</div>` : ""}</div>`; }).join("")}`;
   $("isi").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { bukaSaldo[b.dataset.s] = !bukaSaldo[b.dataset.s]; render(); });
+  $("isi").querySelectorAll("[data-b]").forEach(b => b.onclick = () => { bukaBank[b.dataset.b] = !bukaBank[b.dataset.b]; render(); });
 }
 
 /* --- Cabang --- */
 function vCabang() {
   $("sub").textContent = CABANG.length + " cabang";
   const tgl = hariIni();
-  $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>No</th><th>Nama Cabang</th><th>Kasir Terakhir</th><th class="r">Transaksi Hari Ini</th><th>Transaksi Terakhir</th><th>Laporan Pagi</th><th>Laporan Sore</th></tr></thead><tbody>
-  ${CABANG.map((c, i) => { const r = ringkas(c.id, tgl), tk = trxList(c.id)[0]; return `<tr><td>${i + 1}</td><td><b>${esc(c.nama)}</b></td><td>${esc(r.kasir)}</td><td class="r">${r.L.length}</td><td>${tk ? fmtTgl(tk.tgl) + " · " + jamDari(tk.waktu) : "-"}</td><td>${chipSt(c.id, tgl, "Pagi").replace("Pagi: ", "")}</td><td>${chipSt(c.id, tgl, "Sore").replace("Sore: ", "")}</td></tr>`; }).join("")}
-  </tbody></table></div></div>`;
+  $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table style="min-width:820px"><thead><tr><th>No</th><th>Nama Cabang</th><th>Jadwal Shift</th><th>Pegawai</th><th class="r">Transaksi Hari Ini</th><th>Transaksi Terakhir</th><th>Laporan Pagi</th><th>Laporan Sore</th><th></th></tr></thead><tbody>
+  ${CABANG.map((c, i) => { const r = ringkas(c.id, tgl), tk = trxList(c.id)[0], jd = D[c.id].meta.jadwal || "Standard"; return `<tr><td>${i + 1}</td><td><b>${esc(c.nama)}</b></td><td><span class="chip ${/awal/i.test(jd) ? "warn" : "mu2"}">${esc(jd)}</span></td><td>${esc(r.kasir !== "-" ? r.kasir : (tk && tk.kasir) || "-")}</td><td class="r">${r.L.length}</td><td>${tk ? fmtTgl(tk.tgl) + " · " + jamDari(tk.waktu) : "-"}</td><td>${chipSt(c.id, tgl, "Pagi").replace("Pagi: ", "")}</td><td>${chipSt(c.id, tgl, "Sore").replace("Sore: ", "")}</td><td><button class="ib" data-rd="${c.id}" data-t="${tgl}" title="Detail transaksi">${ic("mata")}</button></td></tr>`; }).join("")}
+  </tbody></table></div></div>`; bindRd();
+}
+
+/* --- Akun & aktivitas (dari data transaksi; daftar login asli ada di Firebase Auth) --- */
+function vAkun() {
+  const tgl = hariIni(), now = Date.now();
+  $("sub").textContent = (CABANG.length + 1) + " akun terpantau · status dari aktivitas transaksi";
+  const st = id => { const tk = trxList(id)[0]; if (!tk) return ["mu2", "Belum ada aktivitas", "-"]; const m = (now - new Date(tk.waktu)) / 6e4; return [m <= 30 ? "ok" : tk.tgl === tgl ? "warn" : "mu2", m <= 30 ? "Online" : tk.tgl === tgl ? "Aktif hari ini" : "Tidak aktif", fmtTgl(tk.tgl) + " · " + jamDari(tk.waktu)]; };
+  $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>No</th><th>Nama</th><th>Cabang</th><th>Pegawai</th><th>Aktivitas Terakhir</th><th>Status</th></tr></thead><tbody>
+  <tr><td>1</td><td><b>Owner</b> <span class="tag">OWNER</span></td><td>Semua cabang</td><td>-</td><td>-</td><td><span class="chip ok">Aktif</span></td></tr>
+  ${CABANG.map((c, i) => { const [k, l, w] = st(c.id), tk = trxList(c.id)[0]; return `<tr><td>${i + 2}</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="av" style="width:28px;height:28px">${esc(c.nama.slice(0, 2).toUpperCase())}</span><b>${esc(c.nama)}</b></span></td><td><span class="tag">${esc(c.nama)}</span></td><td>${esc((tk && tk.kasir) || "-")}</td><td>${w}</td><td><span class="chip ${k}">${l}</span></td></tr>`; }).join("")}
+  </tbody></table></div></div><p class="mu" style="margin-top:10px">Online = ada transaksi dalam 30 menit terakhir. Tambah akun dan force logout hanya bisa dari web utama.</p>`;
+}
+
+/* --- Transfer online --- */
+const BANK_TUJUAN = ["BCA", "BRI", "BNI", "Mandiri", "BSI", "CIMB Niaga", "Permata", "SeaBank", "DANA", "OVO", "GoPay", "ShopeePay", "LinkAja"];
+const adminTf = n => n < 10000 ? 0 : n <= 100000 ? 3000 : n <= 500000 ? 4000 : n <= 1e6 ? 6000 : n <= 2e6 ? 8000 : 8000 + 3000 * Math.ceil((n - 2e6) / 1e6);
+F.tf = { rek: "", cab: "", bank: "", nama: "", ket: "", nom: 0, adm: 0, manual: false };
+function vTransfer() {
+  const f = F.tf, tgl = hariIni();
+  $("sub").textContent = "Transfer buat pelanggan pakai rekening owner. Tiap transfer masuk ke laporan cabang yang dipilih.";
+  const rek = {}; CABANG.forEach(c => Object.entries(D[c.id].meta.rekOwner || D[c.id].meta.saldo || {}).forEach(([b, v]) => rek[b] = (rek[b] || 0) + (Number(v) || 0)));
+  const L = []; CABANG.forEach(c => trxList(c.id).forEach(t => { if (t.tgl === tgl && t.platform === "Transfer Bank") L.push([c, t]); }));
+  L.sort((a, b) => a[1].waktu < b[1].waktu ? 1 : -1);
+  const nm = L.reduce((s, [, t]) => s + t.nominal, 0), ad = L.reduce((s, [, t]) => s + (t.admin || 0), 0);
+  if (!f.cab) f.cab = CABANG[0].id;
+  $("isi").innerHTML = `
+  <div class="card"><div class="grid g5"><div><div class="mu">Total saldo rekening</div><div class="big" style="font-size:24px">${rp(Object.values(rek).reduce((s, v) => s + v, 0))}</div></div>
+    <div><div class="mu">Transfer hari ini</div><div class="big" style="font-size:24px">${L.length}×</div></div><div><div class="mu">Nominal hari ini</div><div class="big" style="font-size:24px">${rp(nm)}</div></div><div><div class="mu">Admin hari ini</div><div class="big" style="font-size:24px">${rp(ad)}</div></div></div>
+    <div class="grid g5" style="margin-top:12px">${Object.entries(rek).sort((a, b) => b[1] - a[1]).map(([b, v]) => `<div class="stat"><b style="font-size:16px">${rp(v)}</b><span class="mu">${esc(b)}</span></div>`).join("") || '<div class="kosong">Belum ada data rekening</div>'}</div></div>
+  <div class="card" style="margin-top:12px"><h3>Transfer Baru</h3><div class="fm">
+    <div><label>Rekening Sumber</label><select id="tR"><option value="">- pilih rekening -</option>${sel(f.rek, Object.keys(rek).map(b => [b, b]))}</select></div>
+    <div><label>Cabang Terkait</label><select id="tC">${optCab(f.cab)}</select></div>
+    <div><label>Bank / E-Wallet Tujuan</label><select id="tB"><option value="">- pilih bank / e-wallet -</option>${sel(f.bank, BANK_TUJUAN.map(b => [b, b]))}</select></div>
+    <div><label>Nama Penerima</label><input id="tN" placeholder="opsional" value="${esc(f.nama)}"></div>
+    <div><label>Keterangan</label><input id="tK" placeholder="opsional" value="${esc(f.ket)}"></div>
+    <div><label>Nominal Transfer</label><input id="tM" type="number" inputmode="numeric" min="0" value="${f.nom || ""}" placeholder="0"></div>
+    <div><label>Biaya Admin</label><input id="tA" type="number" inputmode="numeric" min="0" value="${f.adm || ""}" placeholder="0"></div></div>
+    <p class="mu">Admin terisi otomatis dari nominal (bisa diubah manual). Transaksi tersimpan sebagai Transfer Bank oleh Owner di cabang terpilih.</p>
+    <div class="fb"><button class="btn" id="tS">${ic("transfer")}Simpan Transfer</button></div></div>
+  <div class="card" style="margin-top:12px"><h3>Riwayat Transfer Hari Ini</h3>${L.slice(0, 40).map(([c, t]) => `<div class="hr"><div><b>${esc(t.tujuan || "-")}</b> <span class="mu">a.n. ${esc(t.nama || "-")}</span><div class="mu">${esc(c.nama)} · ${fmtTgl(t.tgl)} ${jamDari(t.waktu)} · ${esc(t.kasir || "-")}</div></div><div style="text-align:right"><b>${rp(t.nominal)}</b><div class="mu">${t.sumber ? "dari " + esc(t.sumber) : ""}</div>${t.admin ? `<div class="mu">admin ${rp(t.admin)}</div>` : ""}</div></div>`).join("") || '<div class="kosong">Belum ada transfer hari ini</div>'}</div>`;
+  const bind = (id, k, num) => $(id).oninput = $(id).onchange = () => { f[k] = num ? Number($(id).value) || 0 : $(id).value; };
+  bind("tR", "rek"); bind("tC", "cab"); bind("tB", "bank"); bind("tN", "nama"); bind("tK", "ket");
+  $("tM").oninput = () => { f.nom = Number($("tM").value) || 0; if (!f.manual) { f.adm = adminTf(f.nom); $("tA").value = f.adm || ""; } };
+  $("tA").oninput = () => { f.manual = true; f.adm = Number($("tA").value) || 0; };
+  $("tS").onclick = async () => {
+    if (!f.rek || !f.bank || f.nom <= 0) return toast("Lengkapi rekening sumber, bank tujuan, dan nominal");
+    if (!confirm(`Simpan transfer ${rp(f.nom)} ke ${f.bank}${f.nama ? " a.n. " + f.nama : ""} (admin ${rp(f.adm)}) untuk ${(CABANG.find(c => c.id === f.cab) || {}).nama}?`)) return;
+    const w = new Date(), id = w.getTime(), c = CABANG.find(x => x.id === f.cab);
+    const trx = { id, waktu: w.toISOString(), tgl: tglDari(w), shift: w.getHours() * 60 + w.getMinutes() > SHIFT.Pagi.batas ? "Sore" : "Pagi", kasir: "Owner", platform: "Transfer Bank", nominal: f.nom, admin: f.adm, sumber: f.rek, tujuan: f.bank, nama: f.nama, ket: f.ket, metode: "Transfer Online", cs: "" };
+    try {
+      if (DEMO) { D[c.id].trx[id] = trx; D[c.id].arr = null; } else await setDoc(doc(db, (c.prefix || "") + "kasir_trx", String(id)), { json: JSON.stringify(trx) });
+      Object.assign(f, { nama: "", ket: "", nom: 0, adm: 0, manual: false, bank: "" }); toast("Transfer disimpan"); render();
+    } catch (e) { console.error(e); toast(e && e.code === "permission-denied" ? "Akun ini belum diizinkan menulis (cek Security Rules)" : "Gagal menyimpan transfer"); }
+  };
+}
+
+/* --- Bantuan --- */
+function vBantuan() {
+  $("sub").textContent = "Panduan singkat web pusat";
+  const B = [["Monitor", "Ringkasan semua cabang hari ini, diperbarui realtime dan otomatis tiap 30 detik. Kartu angka bisa diklik untuk membuka Riwayat yang sudah terfilter."], ["Status laporan", "Sesuai = laporan shift cocok dengan sistem. Ada selisih = tunai dan sistem berbeda atau ada transaksi Tidak Sesuai. Belum dikirim = batas jam lewat (Pagi 15.00, Sore 23.00) tanpa laporan."], ["Rekap Semua Cabang", "Ringkasan per tanggal untuk semua cabang. Tombol mata membuka detail transaksi cabang itu. Excel mengunduh file CSV yang bisa dibuka di Excel."], ["Uang Tunai", "Jumlah uang tunai yang diisi kasir di laporan shift, dibandingkan dengan perhitungan sistem."], ["Saldo Bank", "Klik kartu bank untuk melihat pembagian saldo per cabang. Klik nama cabang untuk rincian rekeningnya."], ["Transfer Online", "Mencatat transfer lewat rekening owner ke cabang pilihan. Admin dihitung otomatis dan boleh diubah."]];
+  $("isi").innerHTML = `<div class="card">${B.map(([a, b]) => `<div class="hr"><b style="min-width:130px">${a}</b><span class="mu" style="flex:1">${b}</span></div>`).join("")}</div>`;
 }
 
 /* ====== FIREBASE ====== */
@@ -524,6 +636,8 @@ function isiDemo() {
   const BANK = ["BCA", "BRI", "BNI", "Mandiri", "DANA", "SeaBank"], SUMBER = ["Permata", "CIMB Niaga"], NAMA = ["Budi Santoso", "Sri Wahyuni", "Rudi Hartono", "Dewi Lestari", "Agus Salim", "Ani Rahmawati"];
   CABANG.forEach((c, ci) => {
     D[c.id].meta = { modal: 1000000 + ci * 250000, saldo: { Permata: 10493600 + ci * 3e6, "CIMB Niaga": 33102 + ci * 9e5, FastPay: 3828485 - ci * 2e5 } };
+    D[c.id].meta.saldoAwal = { Permata: 9e6 + ci * 3e6 };
+    if (!ci) D[c.id].meta.rekOwner = { DANA: 3271000, BCA: 15363150, SeaBank: 14532109, BRI: 12488721 };
     for (let h = 0; h < 12; h++) {
       const dt = new Date(); dt.setDate(dt.getDate() - h); const tgl = tglDari(dt);
       ["Pagi", "Sore"].forEach(sh => {
@@ -548,6 +662,7 @@ function isiDemo() {
 /* ====== MULAI ====== */
 try { const t = localStorage.getItem("pusat_tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) { }
 setInterval(() => { const n = new Date(); $("jam").textContent = pad(n.getHours()) + ":" + pad(n.getMinutes()) + ":" + pad(n.getSeconds()); }, 1000);
+setInterval(() => { if (layar === "dashboard" && !$("app").hidden) render(); }, 30000);
 const h0 = location.hash.slice(1); if (MENU.some(m => m[0] === h0)) layar = h0;
 
 if (DEMO) isiDemo();
