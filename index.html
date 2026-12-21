@@ -2920,8 +2920,8 @@ lg.innerHTML = `<canvas id="lgDust"></canvas>
 <div class="hint" id="lgHint">Tap lampu untuk menyalakan</div>
 </div>
 <div class="bx"><div class="logo">N</div><h2>Office<i class="nv">Noval</i></h2><p>Masuk dengan akun kamu</p>
-<label for="lgE">Email</label>
-<input id="lgE" type="email" placeholder="Masukkan email" autocomplete="username">
+<label for="lgE">Username atau email</label>
+<input id="lgE" type="text" inputmode="email" autocapitalize="none" placeholder="Masukkan username atau email" autocomplete="username">
 <label for="lgP">Password</label>
 <div class="pw"><input id="lgP" type="password" placeholder="Masukkan password" autocomplete="current-password"><button type="button" class="eye" id="lgEye" aria-label="Lihat password"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="er" id="lgR"></div><button id="lgB">Masuk →</button></div>
@@ -2985,10 +2985,28 @@ out.id = "lgout"; out.textContent = "Keluar";
 document.body.appendChild(out);
 
 const $l = id => document.getElementById(id);
+/* ---------- akun dari Kelola Akun (pusat): login pakai username, nonaktif & paksa logout ---------- */
+const DOMAIN_AKUN = "akun.officenoval.app";   // harus sama dengan DOMAIN_AKUN di pusat.html
+const keEmail = v => v.includes("@") ? v : v.toLowerCase() + "@" + DOMAIN_AKUN;
+let _jaga = null;
+function jagaAkun(user){
+  if (_jaga) { _jaga(); _jaga = null; }
+  const em = (user && user.email) || "";
+  if (!em.endsWith("@" + DOMAIN_AKUN)) return;
+  const uname = em.split("@")[0], mulai = Date.parse(user.metadata.lastSignInTime) || 0;
+  const tendang = async m => { if (_jaga) { _jaga(); _jaga = null; } try { await signOut(auth); } catch(e){} alert(m); location.reload(); };
+  _jaga = onSnapshot(doc(db, "akun_cabang", uname), s => {
+    if (!s.exists()) return;
+    const a = s.data();
+    if (a.aktif === false) return tendang("Akun ini dinonaktifkan oleh pusat.");
+    if (a.prefix !== undefined && a.prefix !== PREFIX_CABANG) return tendang("Akun ini bukan untuk cabang ini.");
+    if ((a.paksaKeluar || 0) > mulai) tendang("Kamu dikeluarkan oleh pusat. Silakan masuk lagi.");
+  }, () => {});
+}
 async function masuk(){
   const b = $l("lgB"); b.disabled = true; $l("lgR").textContent = "";
-  try { await signInWithEmailAndPassword(auth, $l("lgE").value.trim(), $l("lgP").value); }
-  catch(e){ $l("lgR").textContent = "Email atau password salah"; }
+  try { await signInWithEmailAndPassword(auth, keEmail($l("lgE").value.trim()), $l("lgP").value); }
+  catch(e){ $l("lgR").textContent = "Username/email atau password salah"; }
   b.disabled = false;
 }
 $l("lgB").onclick = masuk;
@@ -3128,8 +3146,8 @@ function mulaiSinkron(){
 }
 
 onAuthStateChanged(auth, user => {
-  if (user) { lg.style.display = "none"; out.style.display = "block"; mulaiSinkron(); }
-  else { lg.style.display = "flex"; out.style.display = "none"; }
+  if (user) { lg.style.display = "none"; out.style.display = "block"; mulaiSinkron(); jagaAkun(user); }
+  else { lg.style.display = "flex"; out.style.display = "none"; jagaAkun(null); }
 });
 </script>
 

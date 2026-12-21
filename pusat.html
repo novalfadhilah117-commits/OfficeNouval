@@ -342,8 +342,8 @@ setTimeout(function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
 if (new URLSearchParams(location.search).has("demo")) document.getElementById("splash").hidden = true;
@@ -362,6 +362,7 @@ const firebaseConfig = {
 const DAFTAR_CABANG = [
   { id: "noval", nama: "Office Noval", prefix: "" }
 ];
+const DOMAIN_AKUN = "akun.officenoval.app";   // username "dika1" -> email login "dika1@akun.officenoval.app"
 const MUAT_HARI = 62;      // data yang dimuat: 62 hari terakhir (hemat bacaan Firebase)
 const DEMO = new URLSearchParams(location.search).has("demo");  // ?demo = data contoh, tanpa Firebase
 
@@ -410,7 +411,10 @@ const IKON = {
   load: '<path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 2 4l3 2-3 2a5 5 0 0 0-2 4v4M17 2v4a5 5 0 0 1-2 4l-3 2 3 2a5 5 0 0 1 2 4v4"/>',
   simpan: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
   kiri: '<path d="M15 6l-6 6 6 6"/>',
-  kanan: '<path d="M9 6l6 6-6 6"/>'
+  kanan: '<path d="M9 6l6 6-6 6"/>',
+  jeda: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+  main: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
+  orang: '<circle cx="10" cy="8" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>'
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + IKON[n] + "</svg>";
 
@@ -498,7 +502,7 @@ const LABEL_ST = { sesuai: "sesuai", selisih: "ada selisih", belum: "belum dikir
 /* ====== TAMPILAN ====== */
 const MENU = [
   ["dashboard", "Monitor"], ["laporan", "Laporan"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"],
-  ["riwayat", "Riwayat Transaksi"], ["akun", "Akun & Aktivitas"], ["cabang", "Cabang"], ["saldo", "Saldo Bank"],
+  ["riwayat", "Riwayat Transaksi"], ["akun", "Kelola Akun"], ["cabang", "Cabang"], ["saldo", "Saldo Bank"],
   ["transfer", "Transfer Online"], ["cek", "Pengecekan"], ["warna", "Tema Kasir"], ["bantuan", "Bantuan"]
 ];
 let layar = "dashboard";
@@ -798,15 +802,67 @@ function vCabang() {
   </tbody></table></div></div>`; bindRd();
 }
 
-/* --- Akun & aktivitas (dari data transaksi; daftar login asli ada di Firebase Auth) --- */
+/* --- Kelola Akun: daftar, tambah, nonaktifkan, paksa logout (data di Firestore: akun_cabang) --- */
+let AKUN = {}; let sekunder;
+F.ak = { form: false, cab: "", nama: "", user: "", pw: "", pw2: "", manual: false, sibuk: false };
+const urutAkun = () => Object.values(AKUN).sort((a, b) => (a.dibuat || 0) - (b.dibuat || 0));
+function konfirmasi(teks, ya) {
+  const o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px";
+  o.innerHTML = `<div class="card" style="max-width:340px;width:100%"><h3>Konfirmasi</h3><p style="margin:0 0 14px">${teks}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn gh sm" data-x="0">Batal</button><button class="btn sm" data-x="1">Ya</button></div></div>`;
+  o.onclick = e => { const x = e.target.dataset && e.target.dataset.x; if (x === undefined && e.target !== o) return; o.remove(); if (x === "1") ya(); };
+  document.body.appendChild(o);
+}
+async function simpanAkun(u, data) { AKUN[u] = Object.assign({}, AKUN[u], data); if (!DEMO) await setDoc(doc(db, "akun_cabang", u), data, { merge: true }); }
+async function buatAkun() {
+  const f = F.ak, user = f.user.trim().toLowerCase(), c = CABANG.find(x => x.id === f.cab);
+  const err = !c ? "Pilih cabang dulu" : !f.nama.trim() ? "Nama akun wajib diisi" : !/^[a-z0-9-]{3,}$/.test(user) ? "Username minimal 3 karakter: huruf, angka, tanda hubung" : AKUN[user] ? "Username sudah dipakai" : f.pw.length < 6 ? "Password minimal 6 karakter" : f.pw !== f.pw2 ? "Konfirmasi password tidak sama" : "";
+  if (err) return toast(err);
+  f.sibuk = true; render();
+  try {
+    const email = user + "@" + DOMAIN_AKUN;
+    if (!DEMO) {   // pakai app kedua supaya sesi owner tidak ikut berganti
+      sekunder = sekunder || initializeApp(firebaseConfig, "sekunder");
+      const a2 = getAuth(sekunder); const cr = await createUserWithEmailAndPassword(a2, email, f.pw); await signOut(a2);
+      await simpanAkun(user, { username: user, nama: f.nama.trim(), cabang: c.id, prefix: c.prefix || "", email, uid: cr.user.uid, aktif: true, paksaKeluar: 0, dibuat: Date.now() });
+    } else await simpanAkun(user, { username: user, nama: f.nama.trim(), cabang: c.id, prefix: c.prefix || "", aktif: true, dibuat: Date.now() });
+    toast("Akun " + f.nama.trim() + " dibuat"); F.ak = { form: false, cab: "", nama: "", user: "", pw: "", pw2: "", manual: false, sibuk: false };
+  } catch (e) {
+    console.error(e); f.sibuk = false;
+    toast(e.code === "auth/email-already-in-use" ? "Username sudah terdaftar" : e.code === "permission-denied" ? "Belum diizinkan menulis (cek Security Rules)" : "Gagal membuat akun");
+  }
+  render();
+}
 function vAkun() {
-  const tgl = hariIni(), now = Date.now();
-  $("sub").textContent = (CABANG.length + 1) + " akun terpantau · status dari aktivitas transaksi";
-  const st = id => { const tk = trxList(id)[0]; if (!tk) return ["mu2", "Belum ada aktivitas", "-"]; const m = (now - new Date(tk.waktu)) / 6e4; return [m <= 30 ? "ok" : tk.tgl === tgl ? "warn" : "mu2", m <= 30 ? "Online" : tk.tgl === tgl ? "Aktif hari ini" : "Tidak aktif", fmtTgl(tk.tgl) + " · " + jamDari(tk.waktu)]; };
-  $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>No</th><th>Nama</th><th>Cabang</th><th>Pegawai</th><th>Aktivitas Terakhir</th><th>Status</th></tr></thead><tbody>
-  <tr><td>1</td><td><b>Owner</b> <span class="tag">OWNER</span></td><td>Semua cabang</td><td>-</td><td>-</td><td><span class="chip ok">Aktif</span></td></tr>
-  ${CABANG.map((c, i) => { const [k, l, w] = st(c.id), tk = trxList(c.id)[0]; return `<tr><td>${i + 2}</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="av" style="width:28px;height:28px">${esc(c.nama.slice(0, 2).toUpperCase())}</span><b>${esc(c.nama)}</b></span></td><td><span class="tag">${esc(c.nama)}</span></td><td>${esc((tk && tk.kasir) || "-")}</td><td>${w}</td><td><span class="chip ${k}">${l}</span></td></tr>`; }).join("")}
-  </tbody></table></div></div><p class="mu" style="margin-top:10px">Online = ada transaksi dalam 30 menit terakhir. Tambah akun dan force logout hanya bisa dari web utama.</p>`;
+  const f = F.ak, now = Date.now(), tgl = hariIni();
+  $("sub").textContent = f.form ? "" : (urutAkun().length + 1) + " akun terdaftar";
+  if (f.form) {
+    $("aksiX").innerHTML = "";
+    $("isi").innerHTML = `<div class="card" style="max-width:460px;margin:0 auto"><h3>${ic("orang")}Form Tambah Akun</h3>
+    <label>Cabang <b style="color:var(--bad)">*</b></label><select id="akCab"><option value="">-- Pilih Cabang --</option>${CABANG.map(c => `<option value="${esc(c.id)}" ${c.id === f.cab ? "selected" : ""}>${esc(c.nama)}</option>`).join("")}</select>
+    <label style="margin-top:12px">Nama Cabang (Akun) <b style="color:var(--bad)">*</b></label><input id="akNama" placeholder="Contoh: Dika 1" value="${esc(f.nama)}"><div class="mu" style="margin-top:4px">Otomatis ke-isi sesuai cabang yang dipilih, bisa diubah kalau perlu.</div>
+    <label style="margin-top:12px">Username <b style="color:var(--bad)">*</b></label><input id="akUser" placeholder="Contoh: dika1" autocapitalize="none" autocomplete="off" value="${esc(f.user)}"><div class="mu" style="margin-top:4px">Hanya huruf, angka, dan tanda hubung. Ini digunakan untuk login.</div>
+    <label style="margin-top:12px">Password <b style="color:var(--bad)">*</b></label><input id="akPw" type="password" placeholder="Min. 6 karakter" autocomplete="new-password" value="${esc(f.pw)}">
+    <label style="margin-top:12px">Konfirmasi Password <b style="color:var(--bad)">*</b></label><input id="akPw2" type="password" autocomplete="new-password" value="${esc(f.pw2)}">
+    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn gh" id="akBack">← Kembali</button><button class="btn or" id="akSave" style="flex:1" ${f.sibuk ? "disabled" : ""}>${f.sibuk ? "Menyimpan…" : ic("simpan") + " Simpan"}</button></div></div>`;
+    const set = (id, k) => $(id).addEventListener("input", e => { f[k] = e.target.value; });
+    set("akNama", "nama"); $("akNama").addEventListener("input", () => f.manual = true); set("akUser", "user"); set("akPw", "pw"); set("akPw2", "pw2");
+    $("akCab").onchange = e => { f.cab = e.target.value; const c = CABANG.find(x => x.id === f.cab); if (c && (!f.manual || !f.nama)) { f.nama = c.nama; f.manual = false; $("akNama").value = c.nama; } };
+    $("akBack").onclick = () => { f.form = false; render(); };
+    $("akSave").onclick = buatAkun; return;
+  }
+  $("aksiX").innerHTML = `<button class="btn or sm" id="akTambah">${ic("orang")} Tambah Akun</button>`; $("akTambah").onclick = () => { f.form = true; render(); };
+  const st = id => { const tk = trxList(id)[0]; return tk && (now - new Date(tk.waktu)) / 6e4 <= 30; };
+  const baris = urutAkun().map((a, i) => { const c = CABANG.find(x => x.id === a.cabang), on = c && st(c.id), nonaktif = a.aktif === false;
+    return `<tr><td>${i + 2}</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="av" style="width:28px;height:28px">${esc((a.nama || "?").slice(0, 2).toUpperCase())}</span><b>${esc(a.nama)}</b></span></td><td><code>${esc(a.username)}</code></td><td><span class="tag">${esc(c ? c.nama : a.cabang)}</span></td>
+    <td><span class="chip ${nonaktif ? "warn" : "ok"}">${nonaktif ? "Nonaktif" : "Aktif"}</span><div class="mu" style="margin-top:4px">${on && !nonaktif ? "● Online" : "○ Sudah logout"}</div></td>
+    <td style="white-space:nowrap"><button class="ib" data-j="${esc(a.username)}" title="${nonaktif ? "Aktifkan" : "Nonaktifkan"}">${ic(nonaktif ? "main" : "jeda")}</button> <button class="ib" data-o="${esc(a.username)}" title="Paksa logout">${ic("out")}</button> <button class="ib bad" data-h="${esc(a.username)}" title="Hapus akun">${ic("hapus")}</button></td></tr>`; }).join("");
+  $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table style="min-width:640px"><thead><tr><th>No</th><th>Nama</th><th>Username</th><th>Cabang</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+  <tr><td>1</td><td><b>Owner</b> <span class="tag">OWNER</span></td><td class="mu">disembunyikan</td><td>Semua cabang</td><td><span class="chip ok">Aktif</span></td><td></td></tr>${baris}</tbody></table></div></div>
+  <p class="mu" style="margin-top:10px">Online = ada transaksi dalam 30 menit terakhir. Nonaktif dan paksa logout dibaca oleh web kasir cabang.</p>`;
+  const ubahAkun = (u, d, msg) => simpanAkun(u, d).then(() => { toast(msg); render(); }).catch(e => { console.error(e); toast("Gagal menyimpan"); });
+  $("isi").querySelectorAll("[data-j]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.j], mati = a.aktif !== false; konfirmasi(`${mati ? "Nonaktifkan" : "Aktifkan"} ${esc(a.nama)}?`, () => ubahAkun(a.username, { aktif: !mati, paksaKeluar: mati ? Date.now() : a.paksaKeluar || 0 }, mati ? "Akun dinonaktifkan" : "Akun diaktifkan")); });
+  $("isi").querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.o]; konfirmasi(`Paksa logout ${esc(a.nama)}?`, () => ubahAkun(a.username, { paksaKeluar: Date.now() }, "Perintah logout dikirim")); });
+  $("isi").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.h]; konfirmasi(`Hapus akun ${esc(a.nama)}? Login Firebase-nya tetap ada sampai dihapus di Firebase Console.`, async () => { try { delete AKUN[a.username]; if (!DEMO) await deleteDoc(doc(db, "akun_cabang", a.username)); toast("Akun dihapus"); } catch (e) { console.error(e); toast("Gagal menghapus"); } render(); }); });
 }
 
 /* --- Transfer online --- */
@@ -1410,6 +1466,7 @@ function mulaiData() {
     setStatus(e && e.code === "permission-denied" ? "Akun ini belum diizinkan membaca (cek Security Rules)" : "Tidak tersambung", false);
   };
   const siap = () => { terhubung++; if (terhubung >= CABANG.length * 3) setStatus("Tersambung · realtime", true); };
+  onSnapshot(collection(db, "akun_cabang"), s => { AKUN = {}; s.forEach(d => AKUN[d.id] = d.data()); ubah(); }, e => console.error("akun_cabang:", e));
   CABANG.forEach(c => {
     const kol = n => collection(db, (c.prefix || "") + n), d = D[c.id];
     const pasang = (peta, q, simpan) => { let pertama = true; onSnapshot(q, s => {
