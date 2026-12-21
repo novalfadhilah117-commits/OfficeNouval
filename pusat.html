@@ -796,7 +796,54 @@ function vSaldo() {
 }
 
 /* --- Cabang --- */
+F.kc = { mode: "", id: "", tgl: "", d: null };
 function vCabang() {
+  const k = F.kc, c = CABANG.find(x => x.id === k.id);
+  if (k.mode === "lihat" && c) return vCabangLihat(c);
+  if (k.mode === "edit" && c) return vCabangEdit(c);
+  vCabangDaftar();
+  $("isi").querySelectorAll("tbody tr").forEach((tr, i) => {
+    const td = tr.lastElementChild, id = CABANG[i].id;
+    [["lihat", "👁 Lihat"], ["edit", "✎ Edit"]].forEach(([mode, label]) => {
+      const b = document.createElement("button"); b.className = "btn gh sm"; b.textContent = label; b.style.marginLeft = "6px";
+      b.onclick = () => { const m = D[id].meta; F.kc = { mode, id, tgl: hariIni(), d: { nama: CABANG[i].nama, awal: /awal/i.test(m.jadwal || ""), modal: Number(m.modal) || 0 } }; render(); window.scrollTo(0, 0); };
+      td.appendChild(b);
+    });
+  });
+}
+const kembaliCab = () => { F.kc.mode = ""; render(); };
+function vCabangLihat(c) {
+  const tgl = F.kc.tgl, L = trxList(c.id).filter(t => t.tgl === tgl);
+  $("sub").textContent = c.nama + " · " + fmtTgl(tgl);
+  $("isi").innerHTML = `<div class="fb"><button class="btn gh sm" id="kcBalik">← Kembali</button><input type="date" id="kcTgl" value="${tgl}" max="${hariIni()}"></div>
+  ${kartuShift(c.id, tgl, "Pagi")}${kartuShift(c.id, tgl, "Sore")}
+  <div class="card" style="margin-top:12px"><h3>Gabungan Harian</h3><div class="scroll"><table><tbody>${barisRincian(L).map(([n, v]) => `<tr><td>${n}</td><td class="r">${rp(v)}</td></tr>`).join("")}
+  <tr class="tot"><td>Total Uang</td><td class="r">${rp(L.reduce((a, t) => a + efekKas(t), 0))}</td></tr><tr><td>Jumlah Transaksi</td><td class="r">${L.length}</td></tr></tbody></table></div></div>`;
+  $("kcBalik").onclick = kembaliCab;
+  $("kcTgl").onchange = e => { if (e.target.value) { F.kc.tgl = e.target.value; e.target.blur(); render(); } };
+}
+function vCabangEdit(c) {
+  const d = F.kc.d;
+  $("sub").textContent = "Edit " + c.nama;
+  $("isi").innerHTML = `<div class="card" style="max-width:480px"><h3>Edit Cabang</h3>
+  <label>Nama Cabang</label><input id="kcNama" value="${esc(d.nama)}">
+  <label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="kcAwal" style="width:auto" ${d.awal ? "checked" : ""}> Jadwal Lebih Awal (tanda di daftar cabang)</label>
+  <label style="margin-top:12px">Modal Hari Ini (Rp)</label><input id="kcModal" type="number" min="0" inputmode="numeric" value="${d.modal}">
+  <div class="fb" style="margin-top:14px"><button class="btn gh sm" id="kcBalik">← Kembali</button><button class="btn sm" id="kcSimpan">Simpan</button></div></div>`;
+  $("kcNama").oninput = e => d.nama = e.target.value;
+  $("kcAwal").onchange = e => { d.awal = e.target.checked; e.target.blur(); };
+  $("kcModal").oninput = e => d.modal = Number(e.target.value) || 0;
+  $("kcBalik").onclick = kembaliCab;
+  $("kcSimpan").onclick = async () => {
+    const nama = d.nama.trim(), jadwal = d.awal ? "Lebih Awal" : "Standard", modal = Math.max(0, d.modal);
+    if (!nama) return toast("Nama cabang wajib diisi");
+    try {
+      if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_nama: JSON.stringify(nama), k_jadwal: JSON.stringify(jadwal), k_modal: JSON.stringify(modal) }, { merge: true });
+      c.nama = nama; Object.assign(D[c.id].meta, { nama, jadwal, modal }); toast("Tersimpan"); document.activeElement.blur(); kembaliCab();
+    } catch (e) { toast("Gagal menyimpan, cek internet"); }
+  };
+}
+function vCabangDaftar() {
   $("sub").textContent = CABANG.length + " cabang";
   const tgl = hariIni();
   $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table style="min-width:820px"><thead><tr><th>No</th><th>Nama Cabang</th><th>Jadwal Shift</th><th>Pegawai</th><th class="r">Transaksi Hari Ini</th><th>Transaksi Terakhir</th><th>Laporan Pagi</th><th>Laporan Sore</th><th></th></tr></thead><tbody>
@@ -1480,6 +1527,7 @@ function mulaiData() {
     let p = true;
     onSnapshot(doc(db, (c.prefix || "") + "kasir_meta", "utama"), s => {
       const m = s.data() || {}; Object.keys(m).forEach(k => { if (k.indexOf("k_") === 0) { try { d.meta[k.slice(2)] = JSON.parse(m[k]); } catch (e) { } } });
+      if (d.meta.nama) c.nama = d.meta.nama;
       if (p) { p = false; siap(); } ubah();
     }, gagal);
   });

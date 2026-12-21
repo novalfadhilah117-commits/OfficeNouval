@@ -3056,6 +3056,38 @@ function keluarAkun(){
 }
 ["logout","pbKeluar"].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = keluarAkun; });
 
+/* ---------- Edit Cabang (dari aplikasi kasir) ---------- */
+async function editCabang(){
+  let m; try { m = (await getDoc(META)).data() || {}; } catch(e) { return toast("Gagal membuka, cek internet", true); }
+  const baca = (k, d) => { try { return m["k_"+k] === undefined ? d : JSON.parse(m["k_"+k]); } catch(e) { return d; } };
+  openMod(`<h3>Edit Cabang</h3><label>Nama Cabang</label><input id="ecNama" value="${esc(baca("nama","Office Noval"))}">
+  <label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="ecAwal" style="width:auto" ${/awal/i.test(baca("jadwal",""))?"checked":""}> Jadwal Lebih Awal (tanda untuk Pusat)</label>
+  <label style="margin-top:12px">Modal Hari Ini (Rp)</label><input id="ecModal" type="number" min="0" inputmode="numeric" value="${Number(S.modal)||0}">
+  <div class="actions"><button class="btn ghost" onclick="closeMod()">Batal</button><button class="btn" id="ecSimpan">Simpan</button></div>`);
+  document.getElementById("ecSimpan").onclick = async () => {
+    const nama = document.getElementById("ecNama").value.trim();
+    if (!nama) return toast("Nama cabang wajib diisi", true);
+    const jadwal = document.getElementById("ecAwal").checked ? "Lebih Awal" : "Standard";
+    S.modal = Math.max(0, Number(document.getElementById("ecModal").value) || 0); save(); refresh(); closeMod();
+    try { const b = writeBatch(db); b.set(META, { k_nama: JSON.stringify(nama), k_jadwal: JSON.stringify(jadwal) }, { merge: true }); await b.commit(); toast("Tersimpan"); }
+    catch(e) { toast("Gagal menyimpan, cek internet", true); }
+  };
+}
+const bEC = document.createElement("button"); bEC.type = "button"; bEC.className = "nav"; bEC.textContent = "✎ Edit Cabang"; bEC.dataset.tip = "Edit Cabang"; bEC.onclick = editCabang;
+document.getElementById("side").appendChild(bEC);
+
+/* ---------- tombol bawah menu: Siang/Malam dan Keluar ---------- */
+const svg = p => `<span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+bEC.innerHTML = svg('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>') + "Edit Cabang";
+[["sideTema", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>', "Siang / Malam", () => window.toggleTema()],
+ ["sideKeluar", '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>', "Keluar", keluarAkun]].forEach(([id, p, teks, aksi]) => {
+  const b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "nav"; b.innerHTML = svg(p) + teks; b.dataset.tip = teks; b.onclick = aksi;
+  document.getElementById("side").appendChild(b);
+});
+const gayaBawah = document.createElement("style");
+gayaBawah.textContent = "#lgout,aside#side#side #panduan{display:none!important}html[data-theme] body aside#side#side :is(#themeBtn,#panduan,.g-tema,.g-bantuan,.tools){display:none!important}html body aside#side #sideTema,html body aside#side #sideKeluar{display:flex!important;flex-shrink:0;order:98!important}html body aside#side #sideTema{margin-top:auto!important}html body aside#side #sideKeluar{order:99!important}";
+document.head.appendChild(gayaBawah);
+
 onAuthStateChanged(auth, user => {
   // akun utama (email biasa) -> otomatis ke halaman Pusat; akun kasir (username@akun.officenoval.app) tetap di sini
   // tambahkan ?kasir di alamat kalau akun utama ingin membuka aplikasi kasir
