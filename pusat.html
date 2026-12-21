@@ -120,20 +120,105 @@ html[data-theme=light] .tag{color:var(--ungu3)}
 .shf table{min-width:0}.cok{display:grid;place-items:center;text-align:center;gap:6px}.cok .ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
 details>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;border-top:1px solid var(--line)}
 
-/* pengecekan */
-.cck{padding:0;margin-bottom:12px;overflow:hidden}.cch{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:14px 16px;text-align:left}
-.ccb{padding:0 12px 12px;display:grid;gap:10px}
-.shc{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:none;border:0;padding:14px;text-align:left}
-.shn{display:flex;align-items:center;gap:10px}.shi{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
-.shk{display:flex;gap:6px;margin-left:auto}.ckb{background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:92px}
-.ckb span{display:block;font-size:9px;letter-spacing:.06em;color:var(--mute)}.ckb b{font-size:13px}
-.shb{padding:0 12px 12px;display:grid;gap:8px}.grp{background:var(--inp);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px}.gt{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-size:12px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{background:none;border:0;padding:3px 10px;font-size:11.5px;color:var(--mute)}.seg button.on{background:var(--card2);color:var(--text);font-weight:700}
-.cat{flex:1;min-width:180px;min-height:32px;padding:5px 10px;font-size:12px}.kt{min-height:30px;min-width:110px;padding:4px 8px;font-size:12px}
-.cb{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);background:var(--inp);color:#fff;font-size:13px;line-height:1;display:inline-grid;place-items:center;padding:0}
+/* pengecekan v2 */
+@keyframes ckIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ckPulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 0 rgba(246,155,40,.6)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 7px rgba(246,155,40,0)}}
+@keyframes ckPop{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes ckSpin{to{transform:rotate(360deg)}}
+@keyframes ckSheet{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}
+.ckfc select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238da2c9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.ckf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.ckf>div{min-width:0;animation:ckIn .22s ease-out}
+.ckf>.hid{display:none}
+.ckfb{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.ckfb .sp{flex:1}
+.ckfb .pend{animation:ckPulse 1.6s ease-in-out infinite}
+.btn:active{transform:scale(.97)}.btn{transition:transform .1s}
+.ckdb{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:8px 12px;background:var(--inp);border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.25;transition:border-color .15s,box-shadow .15s}
+.ckdb svg{color:var(--mute)}.ckdb:hover,.ckdb.on{border-color:var(--ungu)}.ckdb.on{box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.ckhasil{margin-top:6px;transition:opacity .15s}.ckhasil.memuat{opacity:.35;pointer-events:none}
+.ckhasil.masuk>*{animation:ckIn .3s ease-out both}.ckhasil.masuk>*:nth-child(2){animation-delay:.05s}.ckhasil.masuk>*:nth-child(3){animation-delay:.1s}
+.ckh{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;margin:18px 0 8px;padding:9px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--bg);border-bottom:1px solid var(--line)}
+.ckh svg{width:15px;height:15px;color:var(--mute)}
+.ckk{padding:0;margin-bottom:12px;overflow:hidden}
+.ckkh{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:12px 14px;text-align:left}
+.ckkh .chs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;min-width:0}
+.ckkh .chip{font-size:10.5px;padding:2px 9px}.chip svg.i{width:12px;height:12px;margin-right:4px;vertical-align:-2px}
+.car{display:inline-grid;place-items:center;color:var(--mute);transition:transform .25s ease;margin-left:auto}
+.car svg{width:16px;height:16px}.on>.car,.on>.shn>.car{transform:rotate(180deg)}.shn .car{margin-left:2px}
+/* buka-tutup halus */
+.ckc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.ckc.open{grid-template-rows:1fr}
+.ckc>.cki{overflow:hidden;min-height:0}
+.ckc:not(.open)>.cki{visibility:hidden;transition:visibility 0s .3s}
+.ckkb{padding:2px 12px 12px;display:grid;gap:10px}
+.cks{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(110deg,rgba(26,98,200,.34),rgba(15,63,148,.12) 58%,var(--card))}
+.cks.gab{border-color:rgba(130,165,255,.28)}
+.cksh{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:none;border:0;padding:13px 14px;text-align:left}
+.shn{display:flex;align-items:center;gap:10px}.shn b{font-size:14.5px}
+.shi{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.shk{display:flex;gap:6px;margin-left:auto}
+.ckq{background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:88px}
+.ckq span{display:block;font-size:9px;letter-spacing:.06em;color:var(--mute)}.ckq b{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ckgs{padding:0 12px 12px;display:grid;gap:10px}
+.ckkos{padding:14px 16px;color:var(--mute);font-size:13px}
+.ckld{display:flex;align-items:center;gap:8px;padding:14px 16px;color:var(--mute);font-size:13px}.ckld svg{animation:ckSpin 1.2s linear infinite}
+.ckg{background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ckgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px}
+.ckgt{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-size:12px}
+.ckgt .car{margin-left:0}
+.gp{display:inline-flex;gap:6px;flex-wrap:wrap}.gp .chip{font-size:10.5px;padding:2px 9px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{background:none;border:0;padding:3px 11px;font-size:11.5px;color:var(--mute);transition:background .15s,color .15s}.seg button.on{background:var(--inp);color:var(--text);font-weight:700}
+.ckgc{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.ckchip{display:inline-flex;align-items:center;gap:4px;background:var(--inp);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.ckchip svg.i{width:13px;height:13px}
+.ckchip.on{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.55);color:var(--ok)}.ckchip.bad.on{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.55);color:var(--bad)}
+.ckS{display:inline-flex;align-items:center;gap:6px;background:var(--or);color:#1a1200;border:0;border-radius:9px;padding:6px 14px;font-size:12px;font-weight:800;transition:opacity .2s,transform .1s,box-shadow .2s}
+.ckS:disabled{opacity:.38;cursor:default}.ckS.siap:not(:disabled){box-shadow:0 0 0 3px rgba(246,155,40,.28)}.ckS:not(:disabled):active{transform:scale(.95)}
+.ckS.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid rgba(26,18,0,.35);border-top-color:#1a1200;animation:ckSpin .7s linear infinite}
+.ckg>.cat{display:block;width:calc(100% - 24px);margin:0 12px 10px;min-height:34px;padding:6px 11px;font-size:12px}
+.ckts{border-top:1px solid var(--line);border-radius:0}
+.ckt{min-width:560px}.ckt th{background:transparent;font-size:11px}.ckt td{padding:8px}
+.ckt td.wk{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ckt tr{transition:background .2s}.ckt td{transition:background .2s,box-shadow .2s}
+.ckt tr.rk-ok td{background:rgba(74,222,128,.06)}.ckt tr.rk-bad td{background:rgba(248,113,113,.10)}
+.ckt tr.dirty td:first-child{box-shadow:inset 3px 0 0 var(--or)}
+.mu.sm{font-size:11px;margin-top:1px}
+.tag.sore{background:rgba(246,155,40,.18);color:#ffc27a}.tag.own{background:rgba(246,155,40,.2);color:#ffc27a;font-size:10px}
+.cb{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);background:var(--inp);color:#fff;font-size:13px;line-height:1;display:inline-grid;place-items:center;padding:0;transition:background .15s,border-color .15s,transform .1s}
+.cb:hover{border-color:var(--ungu)}.cb:active{transform:scale(.88)}
 .cb.on.ok{background:#2dd4a0;border-color:#2dd4a0;color:#04281c}.cb.on.bad{background:var(--bad);border-color:var(--bad)}
+.cb.pop{animation:ckPop .22s ease-out}
+input.ket{background:transparent;border:1px solid transparent;min-height:28px;min-width:120px;padding:3px 7px;font-size:12px;border-radius:8px;transition:border-color .15s,background .15s}
+input.ket:hover{border-color:var(--line)}input.ket:focus{background:var(--inp)}
+/* pilih tanggal */
+#ckpb{position:fixed;inset:0;z-index:48;background:transparent}
+.ckp{position:fixed;z-index:49;width:292px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 24px 60px -18px rgba(0,0,0,.7);animation:mdp .16s ease-out}
+.ckp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13.5px;text-transform:capitalize}
+.ckp-h button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center}
+.ckp-w,.ckp-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.ckp-g{row-gap:2px}
+.ckp-w i{font-style:normal;font-size:11px;color:var(--mute);padding:4px 0}
+.ckp-d{height:34px;border:0;background:none;border-radius:9px;font-size:13px;position:relative;font-variant-numeric:tabular-nums}
+.ckp-d:not(:disabled):hover{background:var(--card2)}.ckp-d:disabled{opacity:.25;cursor:default}
+.ckp-d.hr::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--or)}
+.ckp-d.rg{background:rgba(59,130,246,.24);border-radius:0}
+.ckp-d.aw,.ckp-d.ak{background:var(--or);color:#1a1200;font-weight:800}
+.ckp-d.aw{border-radius:9px 0 0 9px}.ckp-d.ak{border-radius:0 9px 9px 0}.ckp-d.aw.ak{border-radius:9px}
+.ckp-q{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ckp-q button{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:600}.ckp-q button:hover{border-color:var(--ungu)}
+.ckp-i{margin-top:9px;font-size:12px;color:var(--mute);text-align:center;min-height:16px}
+@media(max-width:600px){
+  #ckpb{background:rgba(5,5,10,.55)}
+  .ckp{left:10px!important;right:10px;bottom:10px;top:auto!important;width:auto;animation:ckSheet .26s ease-out}.ckp-d{height:42px}
+  .shk{margin-left:0;width:100%}.shk .ckq{flex:1;min-width:0;padding:6px 8px}.ckq b{font-size:11.5px}
+  .ckf{grid-template-columns:1fr 1fr;gap:10px}.ckdb{font-size:12.5px}
+  .ckgc{margin-left:0}.ckhp{display:none}
+}
+/* bar simpan melayang */
+.ckbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,170%);z-index:25;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;background:var(--card);border:1px solid var(--or);border-radius:16px;box-shadow:0 16px 40px -14px rgba(0,0,0,.75);max-width:calc(100vw - 20px);white-space:nowrap;font-size:13px;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.3,1),visibility 0s .32s}
+.ckbar.on{transform:translate(-50%,0);visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+body.ckbar-on #toast{bottom:84px}
+@media print{.ckbar,.ckp,#ckpb,.ckgc,.ckfc{display:none!important}.ckh{position:static}.ckc{grid-template-rows:1fr!important}.ckc>.cki{visibility:visible!important}}
+@media(prefers-reduced-motion:reduce){.ckc,.car,.cb,.ckS,.ckbar{transition:none!important}.ckhasil.masuk>*,.ckf>div{animation:none!important}}
 
 /* kolom Rupiah */
 .rpf{display:flex;align-items:stretch;background:var(--inp);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
@@ -257,7 +342,7 @@ setTimeout(function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
@@ -316,7 +401,16 @@ const IKON = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   panah: '<path d="M6 9l6 6 6-6"/>',
   warna: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.3.2-2.8 1.8-2.8H18a3 3 0 0 0 3-3C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
-  panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+  panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  kartu: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  kasir: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/>',
+  lapis: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
+  load: '<path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 2 4l3 2-3 2a5 5 0 0 0-2 4v4M17 2v4a5 5 0 0 1-2 4l-3 2 3 2a5 5 0 0 1 2 4v4"/>',
+  simpan: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+  kiri: '<path d="M15 6l-6 6 6 6"/>',
+  kanan: '<path d="M9 6l6 6-6 6"/>'
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + IKON[n] + "</svg>";
 
@@ -443,6 +537,7 @@ function render() {
   const ae = document.activeElement;
   if (ae && /^(INPUT|SELECT)$/.test(ae.tagName) && layar !== "dashboard") return;   // jangan ganggu saat sedang mengisi filter
   $("judul").textContent = layar === "dashboard" ? "Monitor Semua Cabang" : (MENU.find(m => m[0] === layar) || ["", ""])[1]; $("aksiX").innerHTML = "";
+  if (layar !== "cek") ckBarUpdate();
   fn();
 }
 let tmr;
@@ -854,116 +949,388 @@ function vTransfer() {
   };
 }
 
-/* --- Pengecekan laporan --- */
+/* --- Pengecekan laporan (v2: per tanggal, tabel per jenis, simpan sekaligus, animasi halus) --- */
 const bukaCek = {}, urutCek = {};
 let catCek = {}; try { catCek = JSON.parse(localStorage.getItem("pusat_catcek") || "{}"); } catch (e) { }
-F.cek = { jenis: "Transfer Bank", sumber: "Semua", status: "Semua", cab: "Semua", a: hariIni(), b: hariIni() };
+const ckGeser = (t, n) => { const d = new Date(t + "T00:00:00"); d.setDate(d.getDate() + n); return tglDari(d); };
+const ckAwal = () => ({ jenis: "Transfer Bank", sumber: "Semua", status: "Semua", cab: "Semua", a: ckGeser(hariIni(), -1), b: hariIni() });
+F.cek = ckAwal(); F.cekP = Object.assign({}, F.cek);   // cek = filter yang dipakai, cekP = pilihan yang belum ditekan Filter
 const hariRentang = (a, b) => { const h = []; for (let d = new Date(a + "T00:00:00"), e = new Date(b + "T00:00:00"); d <= e && h.length < 62; d.setDate(d.getDate() + 1)) h.push(tglDari(d)); return h; };
-const catNote = kc => { const m = (D[kc.split("|")[0]] || { meta: {} }).meta.catCek; return (m && m[kc]) || catCek[kc] || ""; };
+const catNote = kc => {
+  const [cid, d, sh, p] = kc.split("|"), lama = [cid, d, d, sh, p].join("|"), m = (D[cid] || { meta: {} }).meta.catCek || {};
+  return m[kc] || m[lama] || catCek[kc] || catCek[lama] || "";
+};
 const adaBuka = (k, def) => bukaCek[k] === undefined ? def : bukaCek[k];
 const stRent = (id, hs, shs) => { const all = []; hs.forEach(d => shs.forEach(s => all.push(statusShift(id, d, s)))); const has = x => all.includes(x); return has("selisih") ? "selisih" : has("belum") ? "belum" : has("aktif") ? "aktif" : has("sesuai") ? "sesuai" : "kosong"; };
-function angkaShift(id, hs, shs) {
-  let sis = 0, tun = 0, ada = false;
-  hs.forEach(d => shs.forEach(s => {
-    const lap = D[id].lap[d + "_" + s], l = trxList(id).filter(t => t.tgl === d && t.shift === s);
+function angkaDay(id, d, shs, L) {
+  let sis = 0, tun = 0, ada = false, adaTrx = false;
+  shs.forEach(s => {
+    const lap = D[id].lap[d + "_" + s], l = L.filter(t => t.shift === s);
+    if (l.length) adaTrx = true;
     sis += lap && lap.sistem !== undefined ? Number(lap.sistem) || 0 : l.reduce((a, t) => a + efekKas(t), 0);
     if (lap && lap.tunai !== undefined) { tun += Number(lap.tunai) || 0; ada = true; }
-  }));
-  return { sis, tun: ada ? tun : null, sel: ada ? tun - sis : null };
+  });
+  return { sis, tun: ada ? tun : null, sel: ada ? tun - sis : null, ada: ada || adaTrx };
 }
+
+/* perubahan yang belum disimpan (draft): hilang kalau halaman ditutup, jadi ada peringatan */
+var DR = { cs: {}, ket: {}, cat: {} };
+var CK = { rend: {}, grup: {}, last: null, paksa: false, masuk: false, sibuk: false, pasang: false, ctx: null };
+const ckKunci = (c, i) => c + "|" + i;
+const ckPecah = k => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
+const ckTrx = k => { const [c, i] = ckPecah(k); return D[c] && D[c].trx[i] ? [c, D[c].trx[i]] : null; };
+const ketAsli = t => t.ketCek || t.cekKet || "";
+const csEf = (c, t) => { const k = ckKunci(c, t.id); return k in DR.cs ? DR.cs[k] : (t.cs || ""); };
+const ketEf = (c, t) => { const k = ckKunci(c, t.id); return k in DR.ket ? DR.ket[k] : ketAsli(t); };
+const catEf = kc => kc in DR.cat ? DR.cat[kc] : catNote(kc);
+function setCs(c, t, v) { const k = ckKunci(c, t.id); if ((t.cs || "") === v) delete DR.cs[k]; else DR.cs[k] = v; }
+function setKet(c, t, v) { const k = ckKunci(c, t.id); if (v === ketAsli(t)) delete DR.ket[k]; else DR.ket[k] = v; }
+function setCat(kc, v) { if (v === catNote(kc)) delete DR.cat[kc]; else DR.cat[kc] = v; }
+const jmlDraft = () => new Set(Object.keys(DR.cs).concat(Object.keys(DR.ket))).size + Object.keys(DR.cat).length;
+function ckBersih() {   // buang draft yang sudah sama dengan data tersimpan (mis. sudah disimpan dari perangkat lain)
+  Object.keys(DR.cs).forEach(k => { const tt = ckTrx(k); if (!tt || (tt[1].cs || "") === DR.cs[k]) delete DR.cs[k]; });
+  Object.keys(DR.ket).forEach(k => { const tt = ckTrx(k); if (!tt || ketAsli(tt[1]) === DR.ket[k]) delete DR.ket[k]; });
+  Object.keys(DR.cat).forEach(kc => { if (!D[kc.split("|")[0]] || catNote(kc) === DR.cat[kc]) delete DR.cat[kc]; });
+}
+
 async function simpanTrx(cid, t) {
   const c = CABANG.find(x => x.id === cid); D[cid].arr = null;
   if (DEMO) return;
   await setDoc(doc(db, (c.prefix || "") + "kasir_trx", String(t.id)), { json: JSON.stringify(t), t: Date.now() });
 }
+
+/* ---------- potongan tampilan ---------- */
+const CK_LBL = { sesuai: "sesuai", selisih: "selisih", belum: "belum", aktif: "aktif", kosong: "kosong" };
+const CK_KLS = { sesuai: "ok", selisih: "bad", belum: "warn", aktif: "ok", kosong: "mu2" };
+const CK_IKG = { "Transfer Bank": "saldo", "Tarik Tunai": "kartu", FastPay: "hp", Qasir: "kasir" };
+const ckCip = (n, st) => `<span class="chip ${CK_KLS[st]}">${n}: ${CK_LBL[st]}</span>`;
+const ckKotak = (n, v, merah) => `<div class="ckq"><span>${n}</span><b class="${merah ? "bad" : ""}">${v === null ? "-" : rp(v)}</b></div>`;
+const ckCl = (k, isi, buka) => { CK.rend[k] = isi; return `<div class="ckc ${buka ? "open" : ""}" data-cl="${k}"><div class="cki">${buka ? isi() : ""}</div></div>`; };
+const ckOwner = t => t.kasir === "Owner" ? '<span class="tag own">OWNER</span> ' : "";
+const ckNom = t => `<td class="r">${rp(t.nominal)}</td>`;
+const ckAdm = t => `<td class="r">${t.admin ? rp(t.admin) : "-"}</td>`;
+function ckKolom(p) {   // kolom tabel berbeda tiap jenis transaksi
+  if (p === "Transfer Bank") return { h: [["Tujuan", ""], ["Nominal", "r"], ["Admin", "r"]], r: t => `<td>${ckOwner(t)}${esc((t.tujuan || "-") + (t.nama ? " - " + t.nama : ""))}${t.sumber ? `<div class="mu sm">dari ${esc(t.sumber)}</div>` : ""}</td>${ckNom(t)}${ckAdm(t)}` };
+  if (p === "Tarik Tunai") return { h: [["Pengirim", ""], ["Nominal", "r"], ["Admin", "r"]], r: t => `<td>${ckOwner(t)}${esc(t.sumber || t.tujuan || t.nama || t.ket || "-")}</td>${ckNom(t)}${ckAdm(t)}` };
+  if (p === "FastPay") return { h: [["Tujuan", ""], ["Nominal", "r"]], r: t => `<td>${ckOwner(t)}${esc(t.tujuan || t.ket || t.nama || "-")}</td>${ckNom(t)}` };
+  if (p === "Qasir") return { h: [["Metode", ""], ["Nominal", "r"]], r: (t, o) => `<td>${esc(t.metode || "-")}</td><td class="r">${rp(t.nominal)}${o.gab[t.id] && o.gab[t.id] !== t.nominal ? `<div class="mu sm">gabungan ${rp(o.gab[t.id])}</div>` : ""}</td>` };
+  return { h: [["Keterangan", ""], ["Nominal", "r"], ["Admin", "r"]], r: t => `<td>${ckOwner(t)}${esc(t.tujuan || t.ket || t.nama || "-")}</td>${ckNom(t)}${ckAdm(t)}` };
+}
+const byWaktu = (x, y) => x.waktu < y.waktu ? -1 : x.waktu > y.waktu ? 1 : 0;
+function ckBaris1(cid, t, sh, K, o) {
+  const k = ckKunci(cid, t.id), cs = csEf(cid, t), kotor = k in DR.cs || k in DR.ket;
+  return `<tr data-r="${k}" class="${cs === "ok" ? "rk-ok" : cs === "bad" ? "rk-bad" : ""}${kotor ? " dirty" : ""}"><td class="wk">${jamDari(t.waktu)}</td>${sh === "Gabungan" ? `<td><span class="tag ${t.shift === "Sore" ? "sore" : ""}">${esc(t.shift)}</span></td>` : ""}${K.r(t, o)}
+    <td class="c"><button class="cb ${cs === "ok" ? "on ok" : ""}" data-cb="ok" data-k="${k}" aria-label="Sesuai" aria-pressed="${cs === "ok"}">${cs === "ok" ? "✓" : ""}</button></td>
+    <td class="c"><button class="cb ${cs === "bad" ? "on bad" : ""}" data-cb="bad" data-k="${k}" aria-label="Tidak sesuai" aria-pressed="${cs === "bad"}">${cs === "bad" ? "✕" : ""}</button></td>
+    <td><input class="ket" data-ket="${k}" placeholder="-" aria-label="Keterangan" value="${esc(ketEf(cid, t))}"></td></tr>`;
+}
+function ckTabel(cid, sh, p, ur, L0) {
+  const L = L0.slice().sort(ur === "bank" ? (x, y) => String(x.tujuan || "").localeCompare(String(y.tujuan || "")) || byWaktu(x, y) : byWaktu), K = ckKolom(p), o = { gab: {} };
+  if (p === "Qasir" && sh === "Gabungan") { const run = {}; L0.slice().sort(byWaktu).forEach(t => { const m = t.metode || "-"; run[m] = (run[m] || 0) + (Number(t.nominal) || 0); o.gab[t.id] = run[m]; }); }
+  return `<div class="scroll ckts"><table class="ckt"><thead><tr><th>Waktu</th>${sh === "Gabungan" ? "<th>Shift</th>" : ""}${K.h.map(([n, c]) => `<th class="${c}">${n}</th>`).join("")}<th class="c">Sesuai</th><th class="c">Tidak Sesuai</th><th>Keterangan</th></tr></thead><tbody>${L.map(t => ckBaris1(cid, t, sh, K, o)).join("")}</tbody></table></div>`;
+}
+function progHtml(ok, bad, n) {
+  const dicek = ok + bad; let h = "";
+  if (bad) h += `<span class="chip bad">${bad} tidak sesuai</span>`;
+  if (dicek === n && n && !bad) h += `<span class="chip ok">${ic("cek")}Lengkap</span>`;
+  else if (dicek && dicek < n) h += `<span class="chip warn">${ic("load")}Baru sebagian · ${dicek}/${n}</span>`;
+  else if (!dicek) h += `<span class="chip mu2">Belum dicek</span>`;
+  return h;
+}
+function ckKelompok(cid, d, sh, p, L0) {
+  L0 = L0.slice().sort(byWaktu);
+  const kG = `g~${cid}~${d}~${sh}~${p}`, kc = [cid, d, sh, p].join("|"), bk = adaBuka(kG, false), ur = urutCek[kG] || "waktu";
+  CK.grup[kG] = { cid, L: L0, kc };
+  return `<div class="ckg" data-g="${kG}"><div class="ckgh">
+    <button class="ckgt ${bk ? "on" : ""}" data-tg="${kG}" data-df="" aria-expanded="${bk}">${ic(CK_IKG[p] || "saldo")}<b>${esc(p).toUpperCase()}</b><span class="tag">${L0.length}</span><span class="car">${ic("panah")}</span></button>
+    <span class="gp"></span>
+    ${p === "Transfer Bank" ? `<span class="seg"><button data-ur="${kG}" data-v="waktu" class="${ur === "waktu" ? "on" : ""}">Waktu</button><button data-ur="${kG}" data-v="bank" class="${ur === "bank" ? "on" : ""}">Bank</button></span>` : ""}
+    <span class="ckgc"><button class="ckchip" data-ga="${kG}" data-v="ok">${ic("cek")}Semua Sesuai</button><button class="ckchip bad" data-ga="${kG}" data-v="bad">${ic("tutup")}Semua Tidak</button><button class="ckS" data-sv="${kG}" disabled><span>Simpan</span></button></span>
+  </div>
+  <input class="cat" data-kc="${esc(kc)}" placeholder="+ Keterangan, mis. ada transaksi yang belum diinput…" aria-label="Keterangan ${esc(p)}" value="${esc(catEf(kc))}">
+  ${ckCl(kG, () => ckTabel(cid, sh, p, urutCek[kG] || "waktu", L0), bk)}</div>`;
+}
+
+/* ---------- pembaruan tanpa render ulang (supaya halus) ---------- */
+function ckCb(el, on, ch, pop) {
+  if (!el) return; const was = el.classList.contains("on");
+  el.classList.toggle("on", on); el.classList.toggle("ok", on && ch === "✓"); el.classList.toggle("bad", on && ch === "✕");
+  el.textContent = on ? ch : ""; el.setAttribute("aria-pressed", on);
+  if (pop && on && !was) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+}
+function ckBaris(k, pop) {
+  const tt = ckTrx(k); if (!tt) return; const [c, t] = tt, cs = csEf(c, t), kotor = k in DR.cs || k in DR.ket;
+  document.querySelectorAll('#isi tr[data-r="' + k + '"]').forEach(tr => {
+    tr.classList.toggle("rk-ok", cs === "ok"); tr.classList.toggle("rk-bad", cs === "bad"); tr.classList.toggle("dirty", kotor);
+    ckCb(tr.querySelector('[data-cb="ok"]'), cs === "ok", "✓", pop); ckCb(tr.querySelector('[data-cb="bad"]'), cs === "bad", "✕", pop);
+  });
+}
+function ckBarUpdate() {
+  const bar = $("ckbar"); if (!bar) return; const n = layar === "cek" ? jmlDraft() : 0;
+  bar.classList.toggle("on", n > 0); document.body.classList.toggle("ckbar-on", n > 0);
+  if (n > 0) $("ckbn").textContent = n;
+  const sv = $("ckbSimpan"); if (sv) sv.disabled = CK.sibuk;
+}
+function ckSegarSemua() {
+  document.querySelectorAll("#isi .ckg[data-g]").forEach(el => {
+    const g = CK.grup[el.dataset.g]; if (!g) return;
+    let ok = 0, bad = 0, kotor = 0;
+    g.L.forEach(t => { const c = csEf(g.cid, t), k = ckKunci(g.cid, t.id); if (c === "ok") ok++; else if (c === "bad") bad++; if (k in DR.cs || k in DR.ket) kotor++; });
+    if (g.kc in DR.cat) kotor++;
+    const n = g.L.length, gp = el.querySelector(".gp"), h = progHtml(ok, bad, n);
+    if (gp && gp.dataset.h !== h) { gp.innerHTML = h; gp.dataset.h = h; }
+    const co = el.querySelector('[data-ga][data-v="ok"]'), cb = el.querySelector('[data-ga][data-v="bad"]');
+    if (co) co.classList.toggle("on", n > 0 && ok === n); if (cb) cb.classList.toggle("on", n > 0 && bad === n);
+    const sv = el.querySelector(".ckS");
+    if (sv) { sv.disabled = !kotor || CK.sibuk; sv.firstElementChild.textContent = kotor ? "Simpan (" + kotor + ")" : "Simpan"; sv.classList.toggle("siap", !!kotor); }
+  });
+  ckBarUpdate();
+}
+const ckBox = k => Array.from(document.querySelectorAll("#isi [data-cl]")).find(x => x.dataset.cl === k);
+function ckToggle(b) {
+  const k = b.dataset.tg, box = ckBox(k); if (!box) return;
+  const buka = !adaBuka(k, !!b.dataset.df); bukaCek[k] = buka;
+  b.classList.toggle("on", buka); b.setAttribute("aria-expanded", buka);
+  const dlm = box.firstElementChild;
+  if (buka && !dlm.firstChild) {
+    dlm.innerHTML = `<div class="ckld">${ic("load")}Memuat rincian transaksi…</div>`; box.classList.add("open");
+    requestAnimationFrame(() => setTimeout(() => { const r = CK.rend[k]; dlm.innerHTML = r ? r() : ""; ckSegarSemua(); }, 70));
+  } else box.classList.toggle("open", buka);
+  CK.last = null;
+}
+function ckUrut(b) {
+  const k = b.dataset.ur, box = ckBox(k); urutCek[k] = b.dataset.v;
+  b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  if (box && CK.rend[k]) { box.firstElementChild.innerHTML = CK.rend[k](); ckSegarSemua(); }
+  CK.last = null;
+}
+function ckCentang(b) {
+  const k = b.dataset.k, tt = ckTrx(k); if (!tt) return; const [c, t] = tt, v = b.dataset.cb;
+  setCs(c, t, csEf(c, t) === v ? "" : v); ckBaris(k, true); ckSegarSemua(); CK.last = null;
+}
+function ckSemua(b) {
+  const g = CK.grup[b.dataset.ga]; if (!g) return; const v = b.dataset.v, semua = g.L.every(t => csEf(g.cid, t) === v), to = semua ? "" : v;
+  g.L.forEach(t => setCs(g.cid, t, to)); g.L.forEach(t => ckBaris(ckKunci(g.cid, t.id), false)); ckSegarSemua(); CK.last = null;
+}
+
+/* ---------- simpan sekaligus (satu kelompok atau semua) ---------- */
+async function ckSimpan(cakup, btn) {
+  if (CK.sibuk) return;
+  const ks = new Set(), cats = [];
+  if (cakup.g) { const g = CK.grup[cakup.g]; if (!g) return; g.L.forEach(t => { const k = ckKunci(g.cid, t.id); if (k in DR.cs || k in DR.ket) ks.add(k); }); if (g.kc in DR.cat) cats.push(g.kc); }
+  else { Object.keys(DR.cs).concat(Object.keys(DR.ket)).forEach(k => ks.add(k)); Object.keys(DR.cat).forEach(kc => cats.push(kc)); }
+  if (!ks.size && !cats.length) return;
+  CK.sibuk = true; if (btn) btn.classList.add("busy"); ckSegarSemua();
+  const snap = [], perCab = {}, tulis = [];
+  try {
+    ks.forEach(k => {
+      const tt = ckTrx(k); if (!tt) return; const [c, t] = tt; snap.push([t, JSON.stringify(t)]);
+      if (k in DR.cs) { t.cs = DR.cs[k]; t.cek = t.cs === "ok"; }
+      if (k in DR.ket) { const v = DR.ket[k]; if (v) { t.ketCek = v; t.cekKet = v; } else { delete t.ketCek; delete t.cekKet; } }
+      tulis.push([c, t]);
+    });
+    cats.forEach(kc => {
+      const cid = kc.split("|")[0]; if (!D[cid]) return; const m = D[cid].meta;
+      const x = perCab[cid] = perCab[cid] || { m, lama: m.catCek, baru: Object.assign({}, m.catCek || {}) };
+      if (DR.cat[kc]) x.baru[kc] = DR.cat[kc]; else delete x.baru[kc];
+    });
+    Object.values(perCab).forEach(x => x.m.catCek = x.baru);
+    if (!DEMO) {
+      const ops = tulis.map(([c, t]) => ({ ref: doc(db, (CABANG.find(x => x.id === c).prefix || "") + "kasir_trx", String(t.id)), data: { json: JSON.stringify(t), t: Date.now() } }))
+        .concat(Object.keys(perCab).map(cid => ({ ref: doc(db, (CABANG.find(x => x.id === cid).prefix || "") + "kasir_meta", "utama"), data: { k_catCek: JSON.stringify(perCab[cid].baru) }, merge: true })));
+      for (let i = 0; i < ops.length; i += 400) {
+        const wb = writeBatch(db); ops.slice(i, i + 400).forEach(o => o.merge ? wb.set(o.ref, o.data, { merge: true }) : wb.set(o.ref, o.data)); await wb.commit();
+      }
+    }
+    const n = ks.size + cats.length;
+    ks.forEach(k => { delete DR.cs[k]; delete DR.ket[k]; }); cats.forEach(kc => delete DR.cat[kc]);
+    tulis.forEach(([c]) => D[c].arr = null);
+    CK.sibuk = false; CK.paksa = true; toast(n + " perubahan disimpan"); render(); ckSegarSemua();
+  } catch (e) {
+    console.error(e);
+    snap.forEach(([t, s]) => { Object.keys(t).forEach(x => delete t[x]); Object.assign(t, JSON.parse(s)); });
+    Object.values(perCab).forEach(x => x.m.catCek = x.lama);
+    Object.keys(D).forEach(c => D[c].arr = null);
+    CK.sibuk = false; toast(e && e.code === "permission-denied" ? "Akun ini belum diizinkan menulis (cek Security Rules)" : "Gagal menyimpan, coba lagi");
+    document.querySelectorAll("#isi .ckS.busy").forEach(x => x.classList.remove("busy")); ckSegarSemua();
+  }
+}
+
+/* ---------- pilih rentang tanggal ---------- */
+var CKD = { y: 0, m: 0, step: 0, a: "", b: "", h: "", sc: null };
+const ckFmt = t => t.slice(8) + "/" + t.slice(5, 7) + "/" + t.slice(0, 4);
+const ckLabel = (a, b) => a === b ? ckFmt(a) : ckFmt(a) + " - " + ckFmt(b);
+const ckMin = () => ckGeser(hariIni(), -(MUAT_HARI - 1));
+function ckRange() { const a = CKD.a, b = CKD.step === 1 ? (CKD.h || CKD.a) : CKD.b; return a <= b ? [a, b] : [b, a]; }
+function ckKalWarna() {
+  const [lo, hi] = ckRange();
+  document.querySelectorAll("#ckp [data-d]").forEach(x => { const t = x.dataset.d; x.classList.toggle("rg", t > lo && t < hi); x.classList.toggle("aw", t === lo); x.classList.toggle("ak", t === hi); });
+  const i = $("ckpi"); if (i) i.textContent = CKD.step === 1 ? "Pilih tanggal akhir" : ckLabel(lo, hi);
+}
+function ckKal() {
+  const p = $("ckp"); if (!p) return; const { y, m } = CKD, awal = new Date(y, m, 1), off = (awal.getDay() + 6) % 7, jml = new Date(y, m + 1, 0).getDate(), mn = ckMin(), mx = hariIni();
+  let g = ""; for (let i = 0; i < off; i++) g += "<i></i>";
+  for (let d = 1; d <= jml; d++) { const t = y + "-" + pad(m + 1) + "-" + pad(d), mati = t < mn || t > mx; g += `<button type="button" class="ckp-d ${t === mx ? "hr" : ""}" data-d="${t}" ${mati ? "disabled" : ""}>${d}</button>`; }
+  p.innerHTML = `<div class="ckp-h"><button type="button" data-nav="-1" aria-label="Bulan sebelumnya">${ic("kiri")}</button><b>${awal.toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</b><button type="button" data-nav="1" aria-label="Bulan berikutnya">${ic("kanan")}</button></div>
+    <div class="ckp-w">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(x => `<i>${x}</i>`).join("")}</div><div class="ckp-g">${g}</div>
+    <div class="ckp-q"><button type="button" data-q="hi">Hari ini</button><button type="button" data-q="kem">Kemarin</button><button type="button" data-q="dua">Kemarin–hari ini</button><button type="button" data-q="tujuh">7 hari</button><button type="button" data-q="bln">Bulan ini</button></div><div class="ckp-i" id="ckpi"></div>`;
+  ckKalWarna();
+}
+function ckTglTutup() {
+  const a = $("ckp"), b = $("ckpb"); if (a) a.remove(); if (b) b.remove();
+  if (CKD.sc) { removeEventListener("scroll", CKD.sc); CKD.sc = null; }
+  const t = $("kTgl"); if (t) t.classList.remove("on");
+}
+function ckTglPilih(a, b) {
+  const mn = ckMin(), mx = hariIni(); if (a < mn) a = mn; if (b > mx) b = mx; if (b < a) b = a;
+  if (ckGeser(a, 61) < b) { b = ckGeser(a, 61); toast("Rentang maksimal 62 hari"); }
+  F.cekP.a = a; F.cekP.b = b; const sp = document.querySelector("#kTgl span"); if (sp) sp.textContent = ckLabel(a, b);
+  ckTglTutup(); ckFilterUI();
+}
+function ckTglBuka(btn) {
+  if ($("ckp")) return ckTglTutup();
+  const P = F.cekP, d = new Date(P.b + "T00:00:00"); Object.assign(CKD, { a: P.a, b: P.b, step: 0, h: "", y: d.getFullYear(), m: d.getMonth() });
+  const bd = document.createElement("div"); bd.id = "ckpb"; const p = document.createElement("div"); p.id = "ckp"; p.className = "ckp"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Pilih rentang tanggal");
+  document.body.append(bd, p); ckKal(); btn.classList.add("on");
+  if (innerWidth > 600) {
+    const r = btn.getBoundingClientRect(), tg = p.offsetHeight; p.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + "px";
+    p.style.top = (r.bottom + 6 + tg > innerHeight && r.top - 6 - tg > 0 ? r.top - 6 - tg : r.bottom + 6) + "px";
+    CKD.sc = () => ckTglTutup(); addEventListener("scroll", CKD.sc, { passive: true });
+  }
+  bd.onclick = ckTglTutup;
+  p.onmouseover = e => { if (CKD.step !== 1) return; const x = e.target.closest("[data-d]"); if (!x || x.disabled || CKD.h === x.dataset.d) return; CKD.h = x.dataset.d; ckKalWarna(); };
+  p.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.nav) { CKD.m += +b.dataset.nav; if (CKD.m < 0) { CKD.m = 11; CKD.y--; } if (CKD.m > 11) { CKD.m = 0; CKD.y++; } return ckKal(); }
+    if (b.dataset.q) { const h = hariIni(), kem = ckGeser(h, -1), q = { hi: [h, h], kem: [kem, kem], dua: [kem, h], tujuh: [ckGeser(h, -6), h], bln: [h.slice(0, 8) + "01", h] }[b.dataset.q]; return ckTglPilih(q[0], q[1]); }
+    if (b.dataset.d) {
+      if (CKD.step === 0) { CKD.a = CKD.b = b.dataset.d; CKD.h = ""; CKD.step = 1; ckKalWarna(); }
+      else { const [lo, hi] = ckRange(); const t = b.dataset.d; ckTglPilih(t < CKD.a ? t : CKD.a, t < CKD.a ? CKD.a : t); }
+    }
+  };
+}
+
+/* ---------- filter ---------- */
+function ckFilterUI() {
+  const f = F.cek, P = F.cekP, b = $("kF");
+  if (b) b.classList.toggle("pend", ["jenis", "sumber", "status", "cab", "a", "b"].some(k => f[k] !== P[k]));
+  const w = $("kSw"); if (w) { const tampil = P.jenis === "Transfer Bank"; if (w.classList.contains("hid") === tampil) { w.classList.toggle("hid", !tampil); } }
+}
+function ckTerapkan() {
+  const f = F.cek, P = F.cekP; if (P.jenis !== "Transfer Bank") P.sumber = "Semua";
+  Object.assign(f, P); if (f.b < f.a) f.b = P.b = f.a;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const h = $("ckHasil"); if (h) h.classList.add("memuat");
+  setTimeout(() => { CK.masuk = true; CK.paksa = true; render(); }, 130);
+}
+function ckReset() {
+  Object.assign(F.cek, ckAwal()); Object.assign(F.cekP, F.cek);
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  CK.masuk = true; CK.paksa = true; render();
+}
+function ckCsv() {
+  const { f, ids, lolos } = CK.ctx;
+  const rows = [["Cabang", "Tanggal", "Jam", "Shift", "Jenis", "Tujuan", "Nama Penerima", "Sumber Rekening", "Nominal", "Admin", "Metode", "Status", "Keterangan"]];
+  ids.forEach(cid => { const nm = CABANG.find(x => x.id === cid).nama; trxList(cid).filter(t => t.tgl >= f.a && t.tgl <= f.b && lolos(t)).sort(byWaktu).forEach(t => rows.push([nm, t.tgl, jamDari(t.waktu), t.shift, t.platform, t.tujuan || t.ket || "", t.nama || "", t.sumber || "", t.nominal || 0, t.admin || 0, t.metode || "", t.cs === "ok" ? "Sesuai" : t.cs === "bad" ? "Tidak sesuai" : "Belum dicek", ketAsli(t)])); });
+  if (rows.length < 2) return toast("Tidak ada data untuk diunduh");
+  unduh("pengecekan-" + f.a + "_" + f.b + ".csv", rows);
+}
+
+/* ---------- pasang sekali: klik, ketik, pilih ---------- */
+function ckPasang() {
+  if (CK.pasang) return; CK.pasang = true;
+  const R = $("isi");
+  R.addEventListener("click", e => {
+    if (layar !== "cek") return;
+    const b = e.target.closest("button"); if (!b || !R.contains(b)) return;
+    if (b.id === "kF") return ckTerapkan();
+    if (b.id === "kR") return ckReset();
+    if (b.id === "kX") return ckCsv();
+    if (b.id === "kP") return window.print();
+    if (b.id === "kTgl") return ckTglBuka(b);
+    if (b.dataset.tg) return ckToggle(b);
+    if (b.dataset.ur) return ckUrut(b);
+    if (b.dataset.cb) return ckCentang(b);
+    if (b.dataset.ga) return ckSemua(b);
+    if (b.dataset.sv) return ckSimpan({ g: b.dataset.sv }, b);
+  });
+  R.addEventListener("input", e => {
+    const i = e.target; if (layar !== "cek") return;
+    if (i.dataset.ket) {
+      const tt = ckTrx(i.dataset.ket); if (!tt) return; setKet(tt[0], tt[1], i.value.trim());
+      document.querySelectorAll('input[data-ket="' + i.dataset.ket + '"]').forEach(x => { if (x !== i) x.value = i.value; });
+      ckBaris(i.dataset.ket, false); ckSegarSemua(); CK.last = null;
+    } else if (i.dataset.kc) {
+      setCat(i.dataset.kc, i.value.trim());
+      document.querySelectorAll("input[data-kc]").forEach(x => { if (x !== i && x.dataset.kc === i.dataset.kc) x.value = i.value; });
+      ckSegarSemua(); CK.last = null;
+    }
+  });
+  R.addEventListener("change", e => {
+    const m = { kJ: "jenis", kS: "sumber", kT: "status", kC: "cab" }[e.target.id]; if (!m || layar !== "cek") return;
+    const P = F.cekP; P[m] = e.target.value;
+    if (m === "jenis" && P.jenis !== "Transfer Bank") { P.sumber = "Semua"; const s = $("kS"); if (s) s.value = "Semua"; }
+    ckFilterUI();
+  });
+  const bar = document.createElement("div"); bar.id = "ckbar"; bar.className = "ckbar"; bar.setAttribute("role", "status");
+  bar.innerHTML = `<span><b id="ckbn">0</b> perubahan belum disimpan</span><button class="btn gh sm" id="ckbBuang">Buang</button><button class="btn sm" id="ckbSimpan">${ic("simpan")}Simpan semua</button>`;
+  document.body.appendChild(bar);
+  $("ckbSimpan").onclick = () => ckSimpan({}, $("ckbSimpan"));
+  $("ckbBuang").onclick = () => { if (!confirm("Buang semua perubahan yang belum disimpan?")) return; DR.cs = {}; DR.ket = {}; DR.cat = {}; CK.paksa = true; render(); };
+  addEventListener("beforeunload", e => { if (jmlDraft() > 0) { e.preventDefault(); e.returnValue = ""; } });
+  addEventListener("keydown", e => { if (e.key === "Escape") ckTglTutup(); });
+}
+
+/* ---------- halaman ---------- */
 function vCek() {
-  const f = F.cek, hs = hariRentang(f.a, f.b), banyak = hs.length > 1;
-  $("sub").textContent = "Cocokkan transaksi dengan laporan shift tiap cabang · " + (banyak ? fmtTgl(f.a) + " – " + fmtTgl(f.b) : fmtTgl(f.a));
+  ckBersih(); ckPasang();
+  const f = F.cek, P = F.cekP, hs = hariRentang(f.a, f.b);
+  $("sub").textContent = "Cocokkan transaksi dengan laporan shift tiap cabang · " + (hs.length > 1 ? fmtTgl(f.a) + " – " + fmtTgl(f.b) : fmtTgl(f.a));
   const jenis = ["Transfer Bank", "Tarik Tunai", "FastPay", "Qasir", "Multi", "Transfer Alternatif", "OUT", "OUT Lainnya", "UM"];
-  const sumber = [...new Set(CABANG.flatMap(c => trxList(c.id).map(t => t.sumber).filter(Boolean)))].sort();
-  const ids = f.cab === "Semua" ? CABANG.map(c => c.id) : [f.cab];
-  const lolos = t => (f.jenis === "Semua" || t.platform === f.jenis) && (f.sumber === "Semua" || t.sumber === f.sumber) && (f.status === "Semua" || (f.status === "ok" ? t.cs === "ok" : f.status === "bad" ? t.cs === "bad" : !t.cs));
-  const kls = { sesuai: "ok", selisih: "bad", belum: "warn", aktif: "ok", kosong: "mu2" };
-  const cip = (n, st) => `<span class="chip ${kls[st]}">${n}: ${LABEL_ST[st][0].toUpperCase() + LABEL_ST[st].slice(1)}</span>`;
-  const ikS = { Pagi: ic("sun"), Sore: ic("moon"), Gabungan: ic("rekap") };
-  const kotak = (n, v, merah) => `<div class="ckb"><span>${n}</span><b class="${merah ? "bad" : ""}">${v === null ? "-" : rp(v)}</b></div>`;
-  const kutipan = s => String(s).replace(/"/g, "&quot;"), grupMap = {};
+  const sumber = [...new Set(CABANG.flatMap(c => trxList(c.id).filter(t => t.platform === "Transfer Bank").map(t => t.sumber).filter(Boolean)))].sort();
+  const ids = f.cab === "Semua" ? CABANG.map(c => c.id) : [f.cab].filter(x => D[x]);
+  const lolos = t => (f.jenis === "Semua" || t.platform === f.jenis) && (f.sumber === "Semua" || f.jenis !== "Transfer Bank" || t.sumber === f.sumber) && (f.status === "Semua" || (f.status === "ok" ? t.cs === "ok" : f.status === "bad" ? t.cs === "bad" : !t.cs));
+  CK.ctx = { f, ids, lolos }; CK.rend = {}; CK.grup = {};
+  const perHari = {}; ids.forEach(cid => { const m = perHari[cid] = {}; trxList(cid).forEach(t => { if (t.tgl >= f.a && t.tgl <= f.b) (m[t.tgl] = m[t.tgl] || []).push(t); }); });
+  const total = hs.length * ids.length, ikS = { Pagi: ic("sun"), Sore: ic("moon"), Gabungan: ic("lapis") };
 
-  const bagianShift = (cid, sh) => {
-    const shs = sh === "Gabungan" ? ["Pagi", "Sore"] : [sh], a = angkaShift(cid, hs, shs), kS = "s:" + cid + sh, buka = adaBuka(kS, false);
-    const all = trxList(cid).filter(t => t.tgl >= f.a && t.tgl <= f.b && shs.includes(t.shift) && lolos(t));
-    const grup = {}; all.forEach(t => (grup[t.platform] = grup[t.platform] || []).push(t));
-    const nama = Object.keys(grup).sort((x, y) => jenis.indexOf(x) - jenis.indexOf(y));
-    let isi = "";
-    if (buka) isi = nama.length ? nama.map(p => {
-      const kG = "g:" + cid + sh + p, bk = adaBuka(kG, false), ur = urutCek[kG] || "waktu", kc = [cid, f.a, f.b, sh, p].join("|");
-      const L = grup[p].slice().sort((x, y) => ur === "bank" ? String(x.tujuan || "").localeCompare(String(y.tujuan || "")) || (x.waktu < y.waktu ? -1 : 1) : (x.waktu < y.waktu ? -1 : 1));
-      const okSemua = L.every(t => t.cs === "ok"); grupMap[kG] = [cid, L];
-      const tbl = bk ? `<div class="scroll"><table style="min-width:600px"><thead><tr><th>Waktu</th>${sh === "Gabungan" ? "<th>Shift</th>" : ""}<th>Tujuan</th><th class="r">Nominal</th><th class="r">Admin</th><th class="c">Sesuai</th><th class="c">Tidak Sesuai</th><th>Keterangan</th></tr></thead><tbody>
-        ${L.map(t => `<tr><td style="white-space:nowrap">${banyak ? '<span class="mu">' + fmtTgl(t.tgl) + "</span><br>" : ""}${jamDari(t.waktu)}</td>${sh === "Gabungan" ? `<td><span class="tag">${esc(t.shift)}</span></td>` : ""}
-          <td>${t.kasir === "Owner" ? '<span class="tag" style="display:block;width:max-content;margin-bottom:2px">OWNER</span>' : ""}${esc(p === "Transfer Bank" ? (t.tujuan || "-") + (t.nama ? " - " + t.nama : "") : (t.tujuan || t.ket || t.nama || "-"))}</td>
-          <td class="r">${rp(t.nominal)}</td><td class="r">${t.admin ? rp(t.admin) : "-"}</td>
-          <td class="c"><button class="cb ${t.cs === "ok" ? "on ok" : ""}" data-cb="ok" data-c="${cid}" data-t="${t.id}" aria-label="Sesuai">${t.cs === "ok" ? "✓" : ""}</button></td>
-          <td class="c"><button class="cb ${t.cs === "bad" ? "on bad" : ""}" data-cb="bad" data-c="${cid}" data-t="${t.id}" aria-label="Tidak sesuai">${t.cs === "bad" ? "✕" : ""}</button></td>
-          <td><input class="kt" data-c="${cid}" data-t="${t.id}" placeholder="-" value="${kutipan(esc(t.ketCek || t.cekKet || ""))}"></td></tr>`).join("")}</tbody></table></div>` : "";
-      return `<div class="grp"><div class="gh"><button class="gt" data-tg="${kG}">${ic("saldo")}<b>${esc(p).toUpperCase()}</b><span class="tag">${L.length}</span><span class="mu">${bk ? "▴" : "▾"}</span></button>
-        <button class="cb ${okSemua ? "on ok" : ""}" data-ga="${kG}" title="${okSemua ? "Semua sesuai (klik untuk hapus centang)" : "Tandai semua Sesuai"}" aria-label="Tandai semua sesuai">${okSemua ? "✓" : ""}</button>
-        <span class="seg"><button class="${ur === "waktu" ? "on" : ""}" data-ur="${kG}|waktu">Waktu</button><button class="${ur === "bank" ? "on" : ""}" data-ur="${kG}|bank">Bank</button></span>
-        <input class="cat" data-kc="${kutipan(esc(kc))}" placeholder="+ Keterangan, mis. ada transaksi yang belum diinput…" value="${kutipan(esc(catNote(kc)))}"></div>${tbl}</div>`;
-    }).join("") : '<div class="mu" style="padding:8px 4px">Tidak ada transaksi pada filter ini</div>';
-    return `<div class="shc"><button class="shh" data-tg="${kS}"><span class="shn"><span class="shi">${ikS[sh]}</span><b>${sh === "Gabungan" ? "Gabungan Harian" : "Shift " + sh}</b></span>
-      <span class="shk">${kotak("UANG SISTEM", a.sis)}${kotak("UANG TUNAI", a.tun)}${kotak("SELISIH", a.sel, a.sel)}</span><span class="mu">${buka ? "▴" : "▾"}</span></button>${buka ? '<div class="shb">' + isi + "</div>" : ""}</div>`;
+  const chipCek = L => {
+    if (!L.length) return ""; let ok = 0, bad = 0; L.forEach(t => t.cs === "ok" ? ok++ : t.cs === "bad" ? bad++ : 0);
+    const n = L.length, dc = ok + bad, nm = esc(f.jenis === "Semua" ? "Semua jenis" : f.jenis);
+    if (bad) return `<span class="chip bad">${nm}: ${bad} tidak sesuai</span>`;
+    if (dc === n) return `<span class="chip ok">${ic("cek")}${nm}: lengkap</span>`;
+    if (dc) return `<span class="chip warn">${ic("load")}${nm}: baru sebagian</span>`;
+    return "";
   };
-
-  $("isi").innerHTML = `
-  <div class="card"><div class="fl">
-    <div><label>Jenis Transaksi</label><select id="kJ">${sel(f.jenis, [["Semua", "Semua Jenis"]].concat(jenis.map(j => [j, j])))}</select></div>
-    <div><label>Sumber Rekening</label><select id="kS">${sel(f.sumber, [["Semua", "Semua Sumber Rekening"]].concat(sumber.map(j => [j, j])))}</select></div>
-    <div><label>Status</label><select id="kT">${sel(f.status, [["Semua", "Semua Status"], ["ok", "Sesuai"], ["bad", "Tidak Sesuai"], ["belum", "Belum Dicek"]])}</select></div>
-    <div><label>Cabang</label><select id="kC">${optCab(f.cab, true)}</select></div>
-    <div><label>Dari tanggal</label><input type="date" id="kA" value="${f.a}"></div>
-    <div><label>Sampai tanggal</label><input type="date" id="kB" value="${f.b}"></div></div>
-    <div class="fb"><button class="btn gr sm" id="kF">${ic("filter")}Filter</button><button class="btn gh sm" id="kR" title="Reset" aria-label="Reset">${ic("refresh")}</button><button class="btn gh sm" id="kX">${ic("unduh")}Unduh Excel (CSV)</button><button class="btn gh sm" id="kP">${ic("laporan")}Cetak / PDF</button></div></div>
-  <div style="margin-top:12px">${ids.map(cid => { const c = CABANG.find(x => x.id === cid), kC = "c:" + cid, buka = adaBuka(kC, true);
-    return `<div class="card cck"><button class="cch" data-tg="${kC}"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${ic("cabang")}<b>${esc(c.nama)}</b>${cip("Pagi", stRent(cid, hs, ["Pagi"]))}${cip("Sore", stRent(cid, hs, ["Sore"]))}${cip("Gabungan", stRent(cid, hs, ["Pagi", "Sore"]))}</span><span class="mu">${buka ? "▴" : "▾"}</span></button>
-      ${buka ? '<div class="ccb">' + ["Pagi", "Sore", "Gabungan"].map(sh => bagianShift(cid, sh)).join("") + "</div>" : ""}</div>`; }).join("")}</div>`;
-
-  $("kF").onclick = () => { f.jenis = $("kJ").value; f.sumber = $("kS").value; f.status = $("kT").value; f.cab = $("kC").value; f.a = $("kA").value || f.a; f.b = $("kB").value || f.b; if (f.b < f.a) f.b = f.a; render(); };
-  $("kR").onclick = () => { Object.assign(f, { jenis: "Transfer Bank", sumber: "Semua", status: "Semua", cab: "Semua", a: hariIni(), b: hariIni() }); render(); };
-  const q = s => $("isi").querySelectorAll(s);
-  q("[data-tg]").forEach(b => b.onclick = () => { const k = b.dataset.tg; bukaCek[k] = !adaBuka(k, k[0] === "c"); render(); });
-  q("[data-ur]").forEach(b => b.onclick = () => { const [k, v] = b.dataset.ur.split("|"); urutCek[k] = v; render(); });
-  q("[data-cb]").forEach(b => b.onclick = async () => {
-    const t = D[b.dataset.c].trx[b.dataset.t]; if (!t) return;
-    const lama = t.cs, lamaCek = t.cek; t.cs = lama === b.dataset.cb ? "" : b.dataset.cb; t.cek = t.cs === "ok"; render();
-    try { await simpanTrx(b.dataset.c, t); } catch (e) { console.error(e); t.cs = lama; t.cek = lamaCek; D[b.dataset.c].arr = null; toast(e && e.code === "permission-denied" ? "Akun ini belum diizinkan menulis (cek Security Rules)" : "Gagal menyimpan pengecekan"); render(); }
-  });
-  q(".kt").forEach(i => i.onchange = async () => {
-    const t = D[i.dataset.c].trx[i.dataset.t]; if (!t) return; const lama = t.ketCek, lama2 = t.cekKet, v = i.value.trim(); t.ketCek = v; t.cekKet = v; if (!v) { delete t.ketCek; delete t.cekKet; }
-    try { await simpanTrx(i.dataset.c, t); toast("Keterangan disimpan"); } catch (e) { console.error(e); t.ketCek = lama; t.cekKet = lama2; toast("Gagal menyimpan keterangan"); }
-  });
-  q(".cat").forEach(i => i.onchange = async () => {
-    const kc = i.dataset.kc, cid = kc.split("|")[0], c = CABANG.find(x => x.id === cid), m = D[cid].meta, lama = m.catCek, v = i.value.trim();
-    const baru = Object.assign({}, lama || {}); if (v) baru[kc] = v; else delete baru[kc];
-    m.catCek = baru; delete catCek[kc];
-    try { if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_catCek: JSON.stringify(baru) }, { merge: true }); toast("Catatan disimpan"); }
-    catch (e) { console.error(e); m.catCek = lama; toast("Gagal menyimpan catatan"); }
-  });
-  q("[data-ga]").forEach(b => b.onclick = async () => {
-    const g = grupMap[b.dataset.ga]; if (!g) return; const [cid, L] = g;
-    const semuaOk = L.every(t => t.cs === "ok"), n = semuaOk ? "" : "ok";
-    if (!confirm(semuaOk ? `Hapus centang ${L.length} transaksi?` : `Tandai ${L.length} transaksi sebagai Sesuai?`)) return;
-    const lama = L.map(t => [t.cs, t.cek]); L.forEach(t => { t.cs = n; t.cek = n === "ok"; }); render();
-    try { await Promise.all(L.map(t => simpanTrx(cid, t))); toast(n ? `${L.length} transaksi ditandai Sesuai` : "Centang dihapus"); }
-    catch (e) { console.error(e); L.forEach((t, k) => { t.cs = lama[k][0]; t.cek = lama[k][1]; }); D[cid].arr = null; toast("Gagal menyimpan pengecekan"); render(); }
-  });
-  $("kP").onclick = () => window.print();
-  $("kX").onclick = () => {
-    const rows = [["Cabang", "Tanggal", "Jam", "Shift", "Jenis", "Tujuan", "Nama Penerima", "Sumber Rekening", "Nominal", "Admin", "Metode", "Status", "Keterangan"]];
-    ids.forEach(cid => { const nm = CABANG.find(x => x.id === cid).nama; trxList(cid).filter(t => t.tgl >= f.a && t.tgl <= f.b && lolos(t)).sort((x, y) => x.waktu < y.waktu ? -1 : 1).forEach(t => rows.push([nm, t.tgl, jamDari(t.waktu), t.shift, t.platform, t.tujuan || t.ket || "", t.nama || "", t.sumber || "", t.nominal || 0, t.admin || 0, t.metode || "", t.cs === "ok" ? "Sesuai" : t.cs === "bad" ? "Tidak sesuai" : "Belum dicek", t.ketCek || t.cekKet || ""])); });
-    if (rows.length < 2) return toast("Tidak ada data untuk diunduh");
-    unduh("pengecekan-" + f.a + "_" + f.b + ".csv", rows);
+  const kartuShift = (cid, d, sh, Ld) => {
+    const shs = sh === "Gabungan" ? ["Pagi", "Sore"] : [sh], a = angkaDay(cid, d, shs, Ld), kS = `s~${cid}~${d}~${sh}`, buka = adaBuka(kS, false);
+    const isi = () => {
+      const grup = {}; Ld.filter(t => shs.includes(t.shift) && lolos(t)).forEach(t => (grup[t.platform] = grup[t.platform] || []).push(t));
+      const nama = Object.keys(grup).sort((x, y) => jenis.indexOf(x) - jenis.indexOf(y));
+      return nama.length ? `<div class="ckgs">${nama.map(p => ckKelompok(cid, d, sh, p, grup[p])).join("")}</div>` : '<div class="ckkos">Tidak ada transaksi pada filter ini</div>';
+    };
+    return `<div class="cks ${sh === "Gabungan" ? "gab" : ""}"><button class="cksh ${buka ? "on" : ""}" data-tg="${kS}" data-df="" aria-expanded="${buka}"><span class="shn"><span class="shi">${ikS[sh]}</span><b>${sh === "Gabungan" ? "Gabungan Harian" : "Shift " + sh}</b>${a.ada ? "" : `<span class="car">${ic("panah")}</span>`}</span>
+      ${a.ada ? `<span class="shk">${ckKotak("UANG SISTEM", a.sis)}${ckKotak("UANG TUNAI", a.tun)}${ckKotak("SELISIH", a.sel, a.sel)}</span><span class="car">${ic("panah")}</span>` : ""}</button>${ckCl(kS, isi, buka)}</div>`;
   };
+  const kartuCab = (cid, d) => {
+    const c = CABANG.find(x => x.id === cid), Ld = perHari[cid][d] || [], kC = `c~${cid}~${d}`, df = total <= 4 || d === hs[hs.length - 1], buka = adaBuka(kC, df);
+    const isi = () => `<div class="ckkb">${["Pagi", "Sore", "Gabungan"].map(sh => kartuShift(cid, d, sh, Ld)).join("")}</div>`;
+    return `<div class="card ckk"><button class="ckkh ${buka ? "on" : ""}" data-tg="${kC}" data-df="${df ? 1 : ""}" aria-expanded="${buka}">${ic("cabang")}<b>${esc(c.nama)}</b><span class="chs">${ckCip("Pagi", statusShift(cid, d, "Pagi"))}${ckCip("Sore", statusShift(cid, d, "Sore"))}${ckCip("Gabungan", stRent(cid, [d], ["Pagi", "Sore"]))}${chipCek(Ld.filter(t => f.jenis === "Semua" || t.platform === f.jenis))}</span><span class="car">${ic("panah")}</span></button>${ckCl(kC, isi, buka)}</div>`;
+  };
+  const hasil = hs.map(d => `<div class="ckhr"><div class="ckh">${ic("bulanan")}<span>${esc(fmtTglPanjang(d))}</span></div>${ids.length ? ids.map(cid => kartuCab(cid, d)).join("") : '<div class="ckkos">Cabang tidak ditemukan</div>'}</div>`).join("");
+
+  const html = `
+  <div class="card ckfc"><div class="ckf">
+    <div><label for="kJ">Jenis Transaksi</label><select id="kJ">${sel(P.jenis, [["Semua", "Semua Jenis"]].concat(jenis.map(j => [j, j])))}</select></div>
+    <div id="kSw" class="${P.jenis === "Transfer Bank" ? "" : "hid"}"><label for="kS">Sumber Rekening</label><select id="kS">${sel(P.sumber, [["Semua", "Semua Sumber Rekening"]].concat(sumber.map(j => [j, j])))}</select></div>
+    <div><label for="kT">Status</label><select id="kT">${sel(P.status, [["Semua", "Semua Status"], ["ok", "Sesuai"], ["bad", "Tidak Sesuai"], ["belum", "Belum Dicek"]])}</select></div>
+    <div><label for="kC">Cabang</label><select id="kC">${optCab(P.cab, true)}</select></div>
+    <div><label for="kTgl">Tanggal</label><button type="button" class="ckdb" id="kTgl" aria-haspopup="dialog">${ic("bulanan")}<span>${ckLabel(P.a, P.b)}</span></button></div></div>
+    <div class="ckfb"><button class="btn sm" id="kF">${ic("filter")}Filter</button><button class="btn gh sm" id="kR" title="Reset" aria-label="Reset">${ic("refresh")}</button><span class="sp"></span><button class="btn gh sm" id="kX">${ic("unduh")}<span class="ckhp">Unduh Excel (CSV)</span></button><button class="btn gh sm" id="kP">${ic("laporan")}<span class="ckhp">Cetak / PDF</span></button></div></div>
+  <div id="ckHasil" class="ckhasil ${CK.masuk ? "masuk" : ""}">${hasil}</div>`;
+  CK.masuk = false;
+  if (CK.paksa || html !== CK.last) { const y = window.scrollY; $("isi").innerHTML = html; CK.last = html; if (window.scrollY !== y) window.scrollTo(0, y); }
+  CK.paksa = false; ckSegarSemua(); ckFilterUI();
 }
 
 /* --- Bantuan --- */
@@ -1010,7 +1377,7 @@ function vBantuan() {
     ["cabang", "Cabang", "Daftar cabang beserta ringkasan hari ini."],
     ["saldo", "Saldo Bank", "Klik kartu bank untuk melihat pembagian saldo per cabang. Klik nama cabang untuk rincian rekeningnya. Halaman ini hanya untuk melihat; mengubah saldo lewat <b>Transfer Online</b>."],
     ["transfer", "Transfer Online & Saldo Rekening", "Mencatat transfer lewat rekening owner ke cabang pilihan. Admin dihitung otomatis dan boleh diubah.<br><br>Klik <b>kartu rekening</b> untuk <b>menambah</b> atau <b>mengurangi</b> saldo, mengubah saldo langsung (ikon pensil), atau menghapus rekening. Semua perubahan tercatat di <b>Riwayat Saldo</b>. Tombol <b>Tambah rekening</b> membuat rekening baru."],
-    ["cek", "Pengecekan", "Cocokkan transaksi tiap cabang dengan laporan shift. Buka cabang lalu Shift Pagi, Shift Sore, atau Gabungan Harian; centang <b>Sesuai</b> atau <b>Tidak Sesuai</b> di tiap transaksi dan isi Keterangan bila perlu. Kotak centang di judul tiap jenis menandai semua transaksinya Sesuai sekaligus. Catatan per jenis tersimpan di Firebase, hasilnya bisa diunduh CSV atau dicetak. Filter jenis, sumber rekening, status, cabang, dan tanggal ada di atas."],
+    ["cek", "Pengecekan", "Cocokkan transaksi tiap cabang dengan laporan shift. Pilih jenis transaksi, cabang, dan rentang tanggal, lalu tekan <b>Filter</b>. Hasil dikelompokkan per tanggal: buka cabang, lalu Shift Pagi, Shift Sore, atau Gabungan Harian, dan klik judul jenis transaksi untuk melihat tabelnya. Centang <b>Sesuai</b> atau <b>Tidak Sesuai</b> di tiap baris (atau pakai <b>Semua Sesuai</b> / <b>Semua Tidak</b>), isi Keterangan bila perlu, lalu tekan <b>Simpan</b> pada kelompok itu atau <b>Simpan semua</b> di bar bawah. Perubahan yang belum disimpan ditandai garis oranye di barisnya. Hasil bisa diunduh CSV atau dicetak."],
     ["sun", "Mode Siang / Malam", "Ikon matahari / bulan di menu kiri bawah mengganti tema terang atau gelap. Pilihan tersimpan di perangkat ini."],
     ["panel", "Menu Samping", "Tombol paling atas di menu kiri menampilkan nama menu atau menyembunyikannya (<b>Sembunyikan menu</b>). Pilihanmu diingat di perangkat ini."],
     ["warna", "Tema Kasir", "Menu <b>Tema Kasir</b> mengganti warna aplikasi kasir di semua cabang sekaligus. Pilih tema lalu konfirmasi; aplikasi kasir yang sedang terbuka ikut berubah tanpa muat ulang."]
