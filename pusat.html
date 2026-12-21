@@ -305,8 +305,8 @@ html[data-theme=light]{--bg:#eef3fb;--side:#fff;--card:#fff;--card2:#e9f0fb;--in
   <form class="lg" id="fLogin" autocomplete="on">
     <div class="logo"></div>
     <h2>Office<i class="nv">Noval</i> · Pusat</h2>
-    <p>Masuk dengan akun pemilik untuk melihat semua cabang.</p>
-    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <p>Masuk dengan akun yang sama seperti di aplikasi kasir.</p>
+    <label for="em">Username atau Email</label><input id="em" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
     <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
     <div class="err" id="lgErr"></div>
     <div class="mu" id="muat" style="margin-bottom:10px">Memuat sistem…</div>
@@ -322,6 +322,7 @@ html[data-theme=light]{--bg:#eef3fb;--side:#fff;--card:#fff;--card2:#e9f0fb;--in
       <div class="aksi">
         <span class="aksi" id="aksiX"></span><span class="pill" id="jam"></span>
         <span class="pill" id="pAkun" hidden><span id="akun" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></span>
+        <a class="btn gh sm" href="index.html?kasir" title="Buka aplikasi kasir" style="text-decoration:none">Kasir</a>
         <button class="btn gh sm" id="bKeluarAtas" hidden title="Keluar dari akun">Keluar</button>
         <span class="pill"><span class="dot" id="dotS"></span><span id="status">Menghubungkan…</span></span>
       </div>
@@ -1527,6 +1528,7 @@ else {
   const app = initializeApp(firebaseConfig); db = getFirestore(app); auth = getAuth(app);
   let jalan = false;
   onAuthStateChanged(auth, u => {
+    if (!u || (u.email || "").endsWith("@" + DOMAIN_AKUN)) { location.replace("index.html"); return; }
     $("splash").hidden = true; $("login").hidden = !!u; $("app").hidden = !u;
     $("akun").textContent = u ? (u.email || "Akun") : ""; $("pAkun").hidden = !u;
     if (u && !jalan) { jalan = true; gambarRail(); mulaiData(); render(); }
@@ -1534,8 +1536,8 @@ else {
   });
   $("fLogin").onsubmit = async e => {
     e.preventDefault(); $("lgErr").textContent = ""; $("lgBtn").disabled = true;
-    try { await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value); }
-    catch (er) { $("lgErr").textContent = ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"].includes(er.code) ? "Email atau password salah." : "Gagal masuk (" + (er.code || "error") + ")."; }
+    try { const _v = $("em").value.trim(); await signInWithEmailAndPassword(auth, _v.includes("@") ? _v : _v.toLowerCase() + "@" + DOMAIN_AKUN, $("pw").value); }
+    catch (er) { $("lgErr").textContent = ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"].includes(er.code) ? "Username/email atau password salah." : "Gagal masuk (" + (er.code || "error") + ")."; }
     $("lgBtn").disabled = false;
   };
 }
