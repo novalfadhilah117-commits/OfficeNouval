@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>try{var _w=localStorage.getItem("noval_warna5");if(["irid","biru"].indexOf(_w)<0)_w="irid";document.documentElement.dataset.warna=_w}catch(e){document.documentElement.dataset.warna="irid"}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+<!doctype html><html><head><style>html:not(.siap) body::after{content:"Memuat\2026"!important;position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;width:auto!important;height:auto!important;opacity:1!important;visibility:visible!important;background:#08080b!important;color:#9a9aae!important;font:14px system-ui,sans-serif!important}</style><script>try{var _w=localStorage.getItem("noval_warna5");if(["irid","biru"].indexOf(_w)<0)_w="irid";document.documentElement.dataset.warna=_w}catch(e){document.documentElement.dataset.warna="irid"}</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
@@ -2881,6 +2881,7 @@ document.body.appendChild(out);
 const $l = id => document.getElementById(id);
 /* ---------- akun dari Kelola Akun (pusat): login pakai username, nonaktif & paksa logout ---------- */
 const DOMAIN_AKUN = "akun.officenoval.app";   // harus sama dengan DOMAIN_AKUN di pusat.html
+const EMAIL_PUSAT = "novalfadilah403@gmail.com";   // harus sama dengan di pusat.html
 const keEmail = v => v.includes("@") ? v : v.toLowerCase() + "@" + DOMAIN_AKUN;
 let _jaga = null;
 function jagaAkun(user){
@@ -3040,7 +3041,7 @@ function mulaiSinkron(){
 /* akun kasir: nama diambil dari akun, jadi tidak ada layar "ketik nama" lagi */
 async function namaOtomatis(user){
   try{
-    const em = user.email || ""; if (!em.endsWith("@" + DOMAIN_AKUN)) return;
+    const em = user.email || ""; if (!em) return;
     const un = em.split("@")[0]; let nama = un;
     try{ const d = await getDoc(doc(db, "akun_cabang", un)); if (d.exists() && d.data().nama) nama = String(d.data().nama); }catch(e){}
     if (S.user === nama.toLowerCase() && S.users && S.users[S.user]) return;
@@ -3058,7 +3059,8 @@ function keluarAkun(){
 onAuthStateChanged(auth, user => {
   // akun utama (email biasa) -> otomatis ke halaman Pusat; akun kasir (username@akun.officenoval.app) tetap di sini
   // tambahkan ?kasir di alamat kalau akun utama ingin membuka aplikasi kasir
-  if (user && !(user.email || "").endsWith("@" + DOMAIN_AKUN) && !new URLSearchParams(location.search).has("kasir")) { location.replace("pusat.html"); return; }
+  if (user && (user.email || "").toLowerCase() === EMAIL_PUSAT && !new URLSearchParams(location.search).has("kasir")) { location.replace("pusat.html"); return; }
+  setTimeout(() => document.documentElement.classList.add("siap"), 0); // buka layar setelah akun selesai dicek
   if (user) { lg.style.display = "none"; out.style.display = "block"; mulaiSinkron(); jagaAkun(user); namaOtomatis(user); }
   else { lg.style.display = "flex"; out.style.display = "none"; jagaAkun(null); }
 });

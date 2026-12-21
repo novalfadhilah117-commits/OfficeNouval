@@ -364,6 +364,7 @@ const DAFTAR_CABANG = [
   { id: "noval", nama: "Office Noval", prefix: "" }
 ];
 const DOMAIN_AKUN = "akun.officenoval.app";   // username "dika1" -> email login "dika1@akun.officenoval.app"
+const EMAIL_PUSAT = "novalfadilah403@gmail.com";   // hanya email ini yang boleh di Pusat
 const MUAT_HARI = 62;      // data yang dimuat: 62 hari terakhir (hemat bacaan Firebase)
 const DEMO = new URLSearchParams(location.search).has("demo");  // ?demo = data contoh, tanpa Firebase
 
@@ -1528,7 +1529,7 @@ else {
   const app = initializeApp(firebaseConfig); db = getFirestore(app); auth = getAuth(app);
   let jalan = false;
   onAuthStateChanged(auth, u => {
-    if (!u || (u.email || "").endsWith("@" + DOMAIN_AKUN)) { location.replace("index.html"); return; }
+    if (!u || (u.email || "").toLowerCase() !== EMAIL_PUSAT) { location.replace("index.html"); return; }
     $("splash").hidden = true; $("login").hidden = !!u; $("app").hidden = !u;
     $("akun").textContent = u ? (u.email || "Akun") : ""; $("pAkun").hidden = !u;
     if (u && !jalan) { jalan = true; gambarRail(); mulaiData(); render(); }
