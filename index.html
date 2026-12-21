@@ -2190,6 +2190,7 @@ function getSel(id){const v=$(id).value;return v===MAN?$(id+"Manual").value.trim
 function setSel(id,val){const el=$(id);val=val||"";if(!val||[...el.options].some(o=>o.value===val)){el.value=val;$(id+"Manual").value=""}else{el.value=MAN;$(id+"Manual").value=val}togManual2(id)}
 function togManual2(id){$(id+"Manual").style.display=$(id).value===MAN?"block":"none"}
 $("sumber").addEventListener("change",()=>togManual("sumber"));$("tujuan").addEventListener("change",()=>togManual("tujuan"));
+["change","input"].forEach(ev=>["tujuan","tujuanManual"].forEach(id=>$(id).addEventListener(ev,()=>{autoAdmin();ringkas()})));
 function rInput(){
   $("iShift").textContent="Shift "+shiftNow().n+" aktif";
   $("tabs").innerHTML=PLATFORM.map(p=>`<button class="tab ${p===S.platform?"on":""}" onclick="setPlat('${p}')">${p}</button>`).join("");
@@ -2226,7 +2227,11 @@ function autoAdmin(){
   const h=$("admHint");
   if(adminManual){h.textContent="(diubah manual)";return}
   const n=num($("nominal").value);
-  if(ADMIN_PLATFORM.includes(S.platform)&&n){$("admin").value=rp(hitungAdmin(n,S.platform));h.textContent="(otomatis, bisa diubah)"}
+  // Tarif dari Pusat (per bank tujuan, khusus Transfer Bank); yang terakhir ditambahkan dipakai
+  const bank=S.platform==="Transfer Bank"?getSel("tujuan"):"";
+  const tp=bank&&[...(S.tarif||[])].reverse().find(x=>x.bank.toLowerCase()===bank.trim().toLowerCase());
+  if(tp&&n){$("admin").value=rp(tp.biaya);h.textContent="("+tp.nama+", bisa diubah)"}
+  else if(ADMIN_PLATFORM.includes(S.platform)&&n){$("admin").value=rp(hitungAdmin(n,S.platform));h.textContent="(otomatis, bisa diubah)"}
   else{$("admin").value="";h.textContent="(opsional)"}
 }
 function fmt(e){

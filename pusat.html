@@ -343,7 +343,7 @@ setTimeout(function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { runTransaction, getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
@@ -778,7 +778,7 @@ function vRiwayat() {
 const bukaSaldo = {};
 const bukaBank = {};
 function vSaldo() {
-  $("sub").textContent = "Klik nama cabang buat lihat rekeningnya (hanya lihat)";
+  $("sub").textContent = "Klik nama cabang, lalu ✎ untuk tambah atau kurangi saldo";
   const S = c => D[c.id].meta.saldo || {}, gabung = {}, per = {};
   CABANG.forEach(c => Object.entries(S(c)).forEach(([b, v]) => { gabung[b] = (gabung[b] || 0) + (Number(v) || 0); (per[b] = per[b] || []).push([c.nama, Number(v) || 0]); }));
   const total = Object.values(gabung).reduce((s, v) => s + v, 0);
@@ -790,7 +790,9 @@ function vSaldo() {
   <div class="card" style="margin:12px 0"><h3>Rincian per sumber rekening</h3>
     <div class="grid g3">${Object.entries(gabung).sort((a, b) => b[1] - a[1]).map(([b, v]) => `<div class="stat clk" data-b="${esc(b)}"><b>${rp(v)}</b><span class="mu">${esc(b)} ${bukaBank[b] ? "▴" : "▾"}</span>${bukaBank[b] ? per[b].map(([n, x]) => `<div class="row2"><span class="mu">${esc(n)}</span><span>${rp(x)}</span></div>`).join("") : ""}</div>`).join("") || '<div class="kosong">Belum ada data saldo</div>'}</div></div>
   ${CABANG.map(c => { const o = bukaSaldo[c.id], s = S(c), t = Object.values(s).reduce((a, v) => a + (Number(v) || 0), 0);
-    return `<div class="acc"><button data-s="${c.id}"><span style="display:flex;gap:8px;align-items:center">${ic("saldo")}${esc(c.nama)}</span><span class="mu">${o ? "▴" : "▾"}</span></button>${o ? `<div class="bd"><div class="grid g3">${Object.entries(s).map(([b, v]) => `<div class="stat"><span class="mu">${esc(b)}</span><b style="font-size:17px;margin:2px 0 0">${rp(v)}</b></div>`).join("")}</div>${Object.keys(s).length ? "" : ""} || '<div class="mu">Belum ada data</div>'}</div>` : ""}</div>`; }).join("")}`;
+    return `<div class="acc"><button data-s="${c.id}"><span style="display:flex;gap:8px;align-items:center">${ic("saldo")}${esc(c.nama)}</span><span class="mu">${o ? "▴" : "▾"}</span></button>${o ? `<div class="bd"><div class="grid g3">${Object.entries(s).map(([b, v]) => `<div class="stat"><span class="mu">${esc(b)}</span><b style="font-size:17px;margin:2px 0 0">${rp(v)}</b><button class="ib" data-rk="${esc(b)}" title="Ubah saldo" aria-label="Ubah saldo ${esc(b)}">${ic("edit")}</button></div>`).join("")}</div>${Object.keys(s).length ? "" : '<div class="mu">Belum ada data</div>'}<button class="btn gh sm" data-baru style="margin-top:10px">+ Tambah Rekening</button></div>` : ""}</div>`; }).join("")}`;
+  $("isi").querySelectorAll("[data-rk]").forEach(b => b.onclick = () => mdlSaldo(b.dataset.rk));
+  $("isi").querySelectorAll("[data-baru]").forEach(b => b.onclick = () => mdlBaru());
   $("isi").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { bukaSaldo[b.dataset.s] = !bukaSaldo[b.dataset.s]; render(); });
   $("isi").querySelectorAll("[data-b]").forEach(b => b.onclick = () => { bukaBank[b.dataset.b] = !bukaBank[b.dataset.b]; render(); });
 }
@@ -804,9 +806,10 @@ function vCabang() {
   vCabangDaftar();
   $("isi").querySelectorAll("tbody tr").forEach((tr, i) => {
     const td = tr.lastElementChild, id = CABANG[i].id;
-    [["lihat", "👁 Lihat"], ["edit", "✎ Edit"]].forEach(([mode, label]) => {
-      const b = document.createElement("button"); b.className = "btn gh sm"; b.textContent = label; b.style.marginLeft = "6px";
-      b.onclick = () => { const m = D[id].meta; F.kc = { mode, id, tgl: hariIni(), d: { nama: CABANG[i].nama, awal: /awal/i.test(m.jadwal || ""), modal: Number(m.modal) || 0 } }; render(); window.scrollTo(0, 0); };
+    td.innerHTML = ""; td.style.whiteSpace = "nowrap";
+    [["lihat", "👁"], ["edit", "✎"]].forEach(([mode, label]) => {
+      const b = document.createElement("button"); b.className = "btn gh sm"; b.textContent = label; b.title = mode === "lihat" ? "Lihat laporan" : "Edit cabang"; b.style.marginLeft = "6px";
+      b.onclick = () => { const m = D[id].meta; F.kc = { mode, id, tgl: hariIni(), d: { nama: CABANG[i].nama, awal: /awal/i.test(m.jadwal || ""), modal: Number(m.modal) || 0, foto: m.foto || "", fastpay: !!m.fastpay, sumber: [...(m.sumber || [])], tarif: [...(m.tarif || [])], libur: m.libur || "" } }; render(); window.scrollTo(0, 0); };
       td.appendChild(b);
     });
   });
@@ -828,18 +831,42 @@ function vCabangEdit(c) {
   $("isi").innerHTML = `<div class="card" style="max-width:480px"><h3>Edit Cabang</h3>
   <label>Nama Cabang</label><input id="kcNama" value="${esc(d.nama)}">
   <label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="kcAwal" style="width:auto" ${d.awal ? "checked" : ""}> Jadwal Lebih Awal (tanda di daftar cabang)</label>
+  <label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" id="kcFast" style="width:auto" ${d.fastpay ? "checked" : ""}> Pakai FastPay</label>
+  <label style="margin-top:12px">Foto Cabang</label>${d.foto ? `<img src="${esc(d.foto)}" alt="Foto cabang" style="max-width:120px;border-radius:8px;display:block;margin-bottom:6px">` : ""}<input id="kcFoto" type="file" accept="image/*">
   <label style="margin-top:12px">Modal Hari Ini (Rp)</label><input id="kcModal" type="number" min="0" inputmode="numeric" value="${d.modal}">
+  <h3 style="margin-top:18px">Sumber Rekening Bank</h3>
+  ${d.sumber.map((b, i) => `<div class="row2"><span>${esc(b)}</span><button class="btn gh sm" data-hs="${i}">Hapus</button></div>`).join("") || '<div class="mu">Belum ada</div>'}
+  <select id="kcBank"><option value="">- Pilih bank -</option>${BANK_TUJUAN.map(b => `<option>${b}</option>`).join("")}</select><button class="btn gh sm" id="kcTbSumber" style="margin-top:6px">+ Tambah Sumber Rekening</button>
+  <h3 style="margin-top:18px">Admin Bank</h3>
+  ${d.tarif.map((t, i) => `<div class="row2"><span>${esc(t.bank)} · ${esc(t.nama)} · ${rp(t.biaya)}</span><button class="btn gh sm" data-ht="${i}">Hapus</button></div>`).join("") || '<div class="mu">Belum ada tarif</div>'}
+  <select id="kcTBank"><option value="">- Pilih bank -</option>${BANK_TUJUAN.map(b => `<option>${b}</option>`).join("")}</select><input id="kcTNama" placeholder="Nama tarif, mis. Admin Standar" style="margin-top:6px"><input id="kcTBiaya" type="number" min="0" inputmode="numeric" placeholder="Biaya admin (Rp)" style="margin-top:6px"><button class="btn gh sm" id="kcTbTarif" style="margin-top:6px">+ Tambah Tarif Admin</button>
+  <label style="margin-top:18px">Ubah Jadwal (hari tutup / jam khusus)</label><input id="kcLibur" value="${esc(d.libur)}" placeholder="mis. Tutup tiap Minggu">
   <div class="fb" style="margin-top:14px"><button class="btn gh sm" id="kcBalik">← Kembali</button><button class="btn sm" id="kcSimpan">Simpan</button></div></div>`;
   $("kcNama").oninput = e => d.nama = e.target.value;
   $("kcAwal").onchange = e => { d.awal = e.target.checked; e.target.blur(); };
   $("kcModal").oninput = e => d.modal = Number(e.target.value) || 0;
+  const ulang = () => { document.activeElement.blur(); vCabangEdit(c); };
+  $("kcFast").onchange = e => { d.fastpay = e.target.checked; e.target.blur(); };
+  $("kcLibur").oninput = e => d.libur = e.target.value;
+  $("kcFoto").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 480 / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = img.width * k; cv.height = img.height * k; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); d.foto = cv.toDataURL("image/jpeg", .7); URL.revokeObjectURL(img.src); ulang(); };
+    img.onerror = () => toast("Foto tidak bisa dibaca");
+    img.src = URL.createObjectURL(f);
+  };
+  $("kcTbSumber").onclick = () => { const b = $("kcBank").value; if (!b || d.sumber.includes(b)) return toast("Pilih bank yang belum ada"); d.sumber.push(b); ulang(); };
+  $("kcTbTarif").onclick = () => { const bank = $("kcTBank").value, nama = $("kcTNama").value.trim(), v = $("kcTBiaya").value; if (!bank || !nama || v === "" || Number(v) < 0) return toast("Lengkapi bank, nama, dan biaya"); d.tarif.push({ bank, nama, biaya: Number(v) }); ulang(); };
+  $("isi").querySelectorAll("[data-hs]").forEach(b => b.onclick = () => { d.sumber.splice(+b.dataset.hs, 1); ulang(); });
+  $("isi").querySelectorAll("[data-ht]").forEach(b => b.onclick = () => { d.tarif.splice(+b.dataset.ht, 1); ulang(); });
   $("kcBalik").onclick = kembaliCab;
   $("kcSimpan").onclick = async () => {
     const nama = d.nama.trim(), jadwal = d.awal ? "Lebih Awal" : "Standard", modal = Math.max(0, d.modal);
     if (!nama) return toast("Nama cabang wajib diisi");
+    const baru = { nama, jadwal, modal, foto: d.foto, fastpay: d.fastpay, sumber: d.sumber, tarif: d.tarif, libur: d.libur.trim() };
     try {
-      if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_nama: JSON.stringify(nama), k_jadwal: JSON.stringify(jadwal), k_modal: JSON.stringify(modal) }, { merge: true });
-      c.nama = nama; Object.assign(D[c.id].meta, { nama, jadwal, modal }); toast("Tersimpan"); document.activeElement.blur(); kembaliCab();
+      if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), Object.fromEntries(Object.entries(baru).map(([k, v]) => ["k_" + k, JSON.stringify(v)])), { merge: true });
+      c.nama = nama; Object.assign(D[c.id].meta, baru); toast("Tersimpan"); document.activeElement.blur(); kembaliCab();
     } catch (e) { toast("Gagal menyimpan, cek internet"); }
   };
 }
@@ -920,14 +947,26 @@ const adminTf = n => n < 10000 ? 0 : n <= 100000 ? 3000 : n <= 500000 ? 4000 : n
 F.tf = { rek: "", cab: "", bank: "", nama: "", ket: "", nom: 0, adm: 0, manual: false };
 
 /* rekening owner: ubah / tambah saldo dari pusat */
-const effRek = c => D[c.id].meta.rekOwner || D[c.id].meta.saldo || {};
+const effRek = c => D[c.id].meta.saldo || {};
 function semuaRek() { const r = {}; CABANG.forEach(c => Object.entries(effRek(c)).forEach(([b, v]) => r[b] = (r[b] || 0) + (Number(v) || 0))); return r; }
 const logDari = c => Array.isArray(D[c.id].meta.rekLog) ? D[c.id].meta.rekLog : [];
 async function tulisRek(c, rek, log) {
-  const m = D[c.id].meta, r0 = m.rekOwner, l0 = m.rekLog;
-  m.rekOwner = rek; m.rekLog = log;
-  try { if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_rekOwner: JSON.stringify(rek), k_rekLog: JSON.stringify(log) }, { merge: true }); }
-  catch (e) { m.rekOwner = r0; m.rekLog = l0; throw e; }
+  const m = D[c.id].meta, r0 = Object.assign({}, m.saldo || {});
+  let hasil = rek;
+  if (!DEMO) {
+    const ref = doc(db, (c.prefix || "") + "kasir_meta", "utama");
+    await runTransaction(db, async tx => {
+      const data = (await tx.get(ref)).data() || {};
+      const sv = data.k_saldo ? JSON.parse(data.k_saldo) : Object.assign({}, r0);
+      new Set([...Object.keys(r0), ...Object.keys(rek)]).forEach(k => {
+        if (!(k in rek)) delete sv[k];
+        else if (!(k in r0) || rek[k] !== r0[k]) sv[k] = (Number(sv[k]) || 0) + (Number(rek[k]) - (Number(r0[k]) || 0));
+      });
+      hasil = sv;
+      tx.set(ref, { k_saldo: JSON.stringify(sv), k_rekLog: JSON.stringify(log) }, { merge: true });
+    });
+  }
+  m.saldo = hasil; m.rekLog = log;
 }
 async function ubahRek(b, jenis, baru, jml, ket) {
   const lama = semuaRek()[b] || 0;
