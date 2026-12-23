@@ -1672,7 +1672,7 @@ html[data-theme] body #v-input .sum b,html[data-theme] body #v-input .card h3{fo
 
 
 <aside id="side">
-  <div class="brand">Office<i class="nv">Noval</i></div>
+  <div class="brand"><span class="nbt">Office<i class="nv">Noval</i><small>Web Kasir</small></span></div>
   <select id="shiftSel"></select>
   <div class="grp">Shift aktif</div>
   <button class="nav" data-v="dashboard"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span>Beranda</button>
@@ -2793,7 +2793,7 @@ ikonTema();
 /* ===== FIREBASE: login + sinkron data antar perangkat ===== */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, collection, getDoc, writeBatch, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { initializeAuth, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBo9cIvfy_1qRC5T5Wvx3nNeDMdq-fSCHg",
@@ -2806,7 +2806,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: browserSessionPersistence }); // login terpisah per tab
 
 /* ---------- halaman login: sederhana (sama seperti Pusat) ---------- */
 const css = document.createElement("style");
@@ -3029,18 +3029,45 @@ function mulaiSinkron(){
 
 /* akun kasir: nama diambil dari akun, jadi tidak ada layar "ketik nama" lagi */
 async function namaOtomatis(user){
-  try{
-    const em = user.email || ""; if (!em) return;
-    const un = em.split("@")[0]; let nama = un;
-    try{ const d = await getDoc(doc(db, "akun_cabang", un)); if (d.exists() && d.data().nama) nama = String(d.data().nama); }catch(e){}
-    if (S.user === nama.toLowerCase() && S.users && S.users[S.user]) return;
-    document.getElementById("lgUser").value = nama;
-    window.masuk();
-  }catch(e){ console.error("namaOtomatis:", e); }
+  let p = null;
+  try{ p = JSON.parse(sessionStorage.getItem("noval_jaga")); }catch(e){}
+  if (p && p.tgl === today() && p.uid === user.uid) return pakaiJaga(p);
+  pilihJaga(user);
 }
+function pilihJaga(user){
+  if (document.getElementById("jg")) return;
+  const d = document.createElement("div"); d.id = "jg";
+  d.style.cssText = "position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:#0c0d0f";
+  const f = "width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border-radius:12px;background:#1b1c20;color:#fff;border:1px solid #333;font:inherit";
+  d.innerHTML = `<div style="width:100%;max-width:340px;color:#fff;background:#111214;border:1px solid #2a2b30;border-radius:20px;padding:24px">
+    <h3 style="margin:0 0 16px">Siapa yang jaga?</h3>
+    <label style="color:#fff!important">Nama</label><select id="jgN" style="${f}"><option value="">Pilih nama</option><option>Noval</option><option>Sita</option></select>
+    <label style="color:#fff!important">Shift</label><select id="jgS" style="${f}">${SHIFTS.map(x=>`<option value="${x.n}">Shift ${x.n} (${x.a}–${x.b})</option>`).join("")}</select>
+    <button id="jgB" type="button" style="${f};margin:0;background:#c6f24e;color:#111;font-weight:800;border:0">Mulai</button></div>`;
+  document.body.appendChild(d);
+  document.getElementById("jgS").value = shiftNow().n;
+  document.getElementById("jgB").onclick = () => {
+    const nama = document.getElementById("jgN").value; if (!nama) { document.getElementById("jgB").textContent = "Pilih nama dulu"; return; }
+    const p = { uid: user.uid, tgl: today(), nama, shift: document.getElementById("jgS").value };
+    try{ sessionStorage.setItem("noval_jaga", JSON.stringify(p)); }catch(e){}
+    d.remove(); pakaiJaga(p); catatJaga(nama, p.shift);
+  };
+}
+function pakaiJaga(p){
+  document.getElementById("lgUser").value = p.nama;
+  isiLoginShift(); document.getElementById("lgShift").value = p.shift;
+  window.masuk();
+}
+/* kirim ke Pusat: siapa yang jaga di shift ini */
+function catatJaga(nama, shift){
+  const b = writeBatch(db);
+  b.set(META, { ["k_jaga_" + shift]: JSON.stringify({ tgl: today(), nama }) }, { merge: true });
+  b.commit().catch(() => toast("Nama jaga belum terkirim ke Pusat", true));
+}
+
 /* tombol Keluar di aplikasi = keluar dari akun sebenarnya */
 function keluarAkun(){
-  const jalan = async () => { try{ await signOut(auth); }catch(e){} try{ S.user = ""; save(); }catch(e){} location.reload(); };
+  const jalan = async () => { try{ sessionStorage.removeItem("noval_jaga"); await signOut(auth); }catch(e){} try{ S.user = ""; save(); }catch(e){} location.reload(); };
   if (window.ask) window.ask("Keluar dari akun?", jalan); else if (confirm("Keluar dari akun?")) jalan();
 }
 ["logout","pbKeluar"].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = keluarAkun; });
@@ -3360,4 +3387,16 @@ a.addEventListener("click",function(e){var n=e.target.closest(".nav");if(n&&n!==
 gambar()})();</script>
 <style>html[data-theme] body:not(#fk) aside#side #shiftSel{padding:0 10px!important;line-height:normal!important;box-sizing:border-box!important;text-overflow:ellipsis}</style>
 <style>/* menu samping rapat: tombol bawah menyambung setelah menu */html[data-theme] body:not(#fk) aside#side .sp{flex:0 0 1px!important;min-height:1px!important;height:1px!important;align-self:stretch;margin:6px 8px!important;background:var(--line)}</style>
+<style>/* sidebar disamakan dengan pusat.html */
+html[data-theme] body:not(#fk):not(#fk2) aside#side{gap:6px!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side .brand{display:flex!important;justify-content:flex-start!important;border:0!important;align-items:center!important;gap:10px!important;height:38px!important;min-height:38px!important;flex:none!important;margin:0 0 4px!important;padding:0 3px!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side .brand::before{width:38px!important;height:38px!important;flex:none!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side .brand .nbt{display:none;margin:0!important;padding:0!important;width:auto!important;text-align:left!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side .brand::after{display:none!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side.lebar .brand .nbt{display:block;font-size:14px!important;font-weight:800;line-height:1.1;white-space:nowrap}
+html[data-theme] body:not(#fk):not(#fk2) aside#side.lebar .brand .nbt i{font-size:14px!important;font-style:normal}
+html[data-theme] body:not(#fk):not(#fk2) aside#side.lebar .brand .nbt small{display:block;font-size:11px!important;font-weight:500;color:var(--mute)}
+html[data-theme] body:not(#fk):not(#fk2) aside#side :is(.nav,.tools .nav,#bEC,#railBtn,#sideTema,#sideKeluar){height:42px!important;min-height:42px!important;flex:none!important;margin-top:0!important;margin-bottom:0!important}
+html[data-theme] body:not(#fk):not(#fk2) aside#side #railBtn{margin-bottom:6px!important}
+</style>
 </body></html>

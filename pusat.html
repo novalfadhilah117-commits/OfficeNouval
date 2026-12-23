@@ -372,7 +372,7 @@ setTimeout(function(){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { runTransaction, getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, initializeAuth, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
 if (new URLSearchParams(location.search).has("demo")) document.getElementById("splash").hidden = true;
@@ -616,7 +616,7 @@ function kartuCabang(c, r, tgl) {
   const ada = r.L.length > 0;
   const SEG = [["multi", "#f59e0b"], ["tf", "#6c9518"], ["tt", "#c9f250"], ["fp", "#facc15"], ["qasir", "#2dd4bf"]], bar = `<div class="sb">${SEG.filter(([k]) => r[k] > 0).map(([k, w]) => `<i style="flex:${r[k]};background:${w}"></i>`).join("") || '<i style="flex:1;background:var(--card2)"></i>'}</div>`;
   return `<div class="card cab">${D[c.id].meta.foto ? `<img class="fotoc" src="${esc(D[c.id].meta.foto)}" alt="">` : ""}
-    <div class="hd"><div style="display:flex;gap:10px;align-items:center"><span class="av">${esc(c.nama.slice(0, 2).toUpperCase())}</span><div><h4>${esc(c.nama)}</h4><div class="mu">${esc(r.kasir)}</div></div></div><span class="chip ${ada ? "ok" : "mu2"}">${ada ? "Sedang berjalan" : "Belum ada transaksi"}</span></div>
+    <div class="hd"><div style="display:flex;gap:10px;align-items:center"><span class="av">${esc(c.nama.slice(0, 2).toUpperCase())}</span><div><h4>${esc(c.nama)}</h4><div class="mu">${["Pagi", "Sore"].map(n => { const j = D[c.id].meta["jaga_" + n]; return n + ": " + esc(j && j.tgl === hariIni() ? j.nama : "-"); }).join(" · ")}</div></div></div><span class="chip ${ada ? "ok" : "mu2"}">${ada ? "Sedang berjalan" : "Belum ada transaksi"}</span></div>
     <div class="tu"><div><div class="mu">Total uang</div><div class="tot" style="margin:2px 0 0">${rp(r.totalUang)}</div></div><div style="text-align:right"><div class="mu">Modal</div><b>${rp(r.modal)}</b></div></div>${bar}
     <div class="mini"><div>Trx Multi<b>${r.multi}</b></div><div>Trx TF<b>${r.tf}</b></div><div>Trx Tarik Tunai<b>${r.tt}</b></div>
       <div>Trx FastPay<b>${r.fp}</b></div><div>Trx Qasir<b>${r.qasir}</b></div><div class="hl">Total trx<b>${r.L.length}</b></div></div>
@@ -1733,7 +1733,7 @@ const h0 = location.hash.slice(1); if (MENU.some(m => m[0] === h0)) layar = h0;
 
 if (DEMO) isiDemo();
 else {
-  const app = initializeApp(firebaseConfig); db = getFirestore(app); auth = getAuth(app);
+  const app = initializeApp(firebaseConfig); db = getFirestore(app); auth = initializeAuth(app, { persistence: browserSessionPersistence });
   let jalan = false;
   onAuthStateChanged(auth, u => {
     if (!u || (u.email || "").toLowerCase() !== EMAIL_PUSAT) { location.replace("index.html"); return; }
