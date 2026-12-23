@@ -257,7 +257,7 @@ body.ckbar-on #toast{bottom:84px}
 .gdt b{color:var(--text)}
 .gd:not(.open) .gdi{visibility:hidden;transition:visibility 0s .26s}
 
-/* ===== TEMA BIRU NAVY + ORANYE ===== */
+/* ===== TEMA HIJAU HITAM ===== */
 :root{--ungu:#6c9518;--ungu2:#699118;--ungu3:#5e8315;--or:#c6f24e;--kaca:linear-gradient(135deg,#c6f24e 0%,#c6f24e 55%,#c6f24e 100%);--hero:linear-gradient(120deg,#3f580e 0%,#4c6911 55%,#577914 100%)}
 html[data-theme=dark]{--bg:#17181b;--side:#1e1f23;--card:#24262b;--card2:#303239;--inp:#1f2025;--line:rgba(201,242,80,.14);--text:#f6f7f2;--mute:#a7a8af;--glow:radial-gradient(520px 360px at 6% 0%,rgba(105,145,24,.24),transparent 70%),radial-gradient(560px 400px at 100% 100%,rgba(198,242,78,.10),transparent 70%)}
 html[data-theme=light]{--bg:#f6f7f2;--side:#fff;--card:#fff;--card2:#f3f5ef;--inp:#fff;--line:rgba(60,62,70,.14);--text:#1e1f24;--mute:#6e717a;--glow:radial-gradient(520px 360px at 6% 0%,rgba(105,145,24,.12),transparent 70%),radial-gradient(560px 400px at 100% 100%,rgba(198,242,78,.14),transparent 70%)}
@@ -406,6 +406,7 @@ const fmtTgl = t => new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day:
 const fmtTglPanjang = t => new Date(t + "T00:00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const jamDari = iso => { const d = new Date(iso); return isNaN(d) ? "-" : pad(d.getHours()) + ":" + pad(d.getMinutes()); };
 const IKON = {
+  absensi: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 11l2 2 4-4"/>',
   dashboard: '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
   laporan: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/>',
   bulanan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -494,7 +495,7 @@ const SHIFT = { Pagi: { batas: 900 }, Sore: { batas: 1380 } };   // batas kirim 
 /* ====== PENYIMPANAN DATA DI MEMORI ====== */
 let CABANG = DAFTAR_CABANG;
 const D = {};   // D[idCabang] = { trx:{}, lap:{}, meta:{}, arr:null }
-function siapkanData() { CABANG.forEach(c => D[c.id] = { trx: {}, lap: {}, meta: {}, arr: null }); }
+function siapkanData() { CABANG.forEach(c => D[c.id] = { trx: {}, lap: {}, absen: {}, meta: {}, arr: null }); }
 const trxList = id => D[id].arr || (D[id].arr = Object.values(D[id].trx).sort((a, b) => (a.waktu < b.waktu ? 1 : -1)));
 const modalHari = (id, tgl) => tgl === hariIni() ? Number(D[id].meta.modal) || 0 : 0;
 
@@ -532,7 +533,7 @@ const LABEL_ST = { sesuai: "sesuai", selisih: "ada selisih", belum: "belum dikir
 const MENU = [
   ["dashboard", "Monitor"], ["laporan", "Laporan"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"],
   ["riwayat", "Riwayat Transaksi"], ["akun", "Kelola Akun"], ["cabang", "Cabang"], ["saldo", "Saldo Bank"],
-  ["transfer", "Transfer Online"], ["cek", "Pengecekan"], ["warna", "Tema Kasir"], ["bantuan", "Bantuan"]
+  ["transfer", "Transfer Online"], ["cek", "Pengecekan"], ["absensi", "Absensi"], ["warna", "Tema Kasir"], ["bantuan", "Bantuan"]
 ];
 let layar = "dashboard";
 const F = {   // pilihan filter tiap halaman
@@ -566,7 +567,7 @@ const optCab = (cur, semua) => (semua ? `<option value="Semua">Semua Cabang</opt
 const sel = (cur, arr) => arr.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(n)}</option>`).join("");
 
 function render() {
-  const fn = { dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang, rekap: vRekap, akun: vAkun, transfer: vTransfer, cek: vCek, warna: vWarna, bantuan: vBantuan }[layar];
+  const fn = { dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang, rekap: vRekap, akun: vAkun, transfer: vTransfer, cek: vCek, absensi: vAbsensi, warna: vWarna, bantuan: vBantuan }[layar];
   const ae = document.activeElement;
   if (ae && /^(INPUT|SELECT)$/.test(ae.tagName) && layar !== "dashboard") return;   // jangan ganggu saat sedang mengisi filter
   $("judul").textContent = layar === "dashboard" ? "Monitor Semua Cabang" : (MENU.find(m => m[0] === layar) || ["", ""])[1]; $("aksiX").innerHTML = "";
@@ -1508,29 +1509,14 @@ function vCek() {
 
 /* --- Tema aplikasi kasir (dikirim ke semua cabang lewat Firebase) --- */
 const WARNA = [
-  ["biru", "Biru Navy + Oranye", "background:#17181b", "background:linear-gradient(120deg,#3f580e,#577914)", "background:#c6f24e"],
-  ["irid", "Ungu Aurora (lama)", "background:#09090a", "background:linear-gradient(135deg,#537313,#6c9518)", "background:#c9f250"]
+  ["biru", "Hijau Hitam", "background:#17181b", "background:linear-gradient(120deg,#3f580e,#577914)", "background:#c6f24e"]
 ];
-const warnaCab = c => D[c.id].meta.warnaPusat || "irid";
-async function pasangWarna(n) {
-  const nama = (WARNA.find(w => w[0] === n) || [])[1] || n;
-  if (!confirm(`Ganti tema aplikasi kasir semua cabang menjadi "${nama}"?`)) return;
-  let gagal = 0;
-  await Promise.all(CABANG.map(async c => {
-    try {
-      if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_warnaPusat: JSON.stringify(n) }, { merge: true });
-      D[c.id].meta.warnaPusat = n;
-    } catch (e) { console.error(e); gagal++; }
-  }));
-  toast(gagal ? (gagal === CABANG.length ? "Gagal mengganti tema (cek Security Rules)" : `Sebagian cabang gagal (${gagal})`) : "Tema kasir diganti, langsung berlaku di semua cabang");
-  if (document.activeElement) document.activeElement.blur(); render();
-}
+const warnaCab = () => "biru";
 function vWarna() {
-  $("sub").textContent = "Pilih warna aplikasi kasir. Berlaku untuk semua cabang dan langsung berubah tanpa muat ulang.";
+  $("sub").textContent = "Aplikasi kasir semua cabang memakai tema Hijau Hitam.";
   const pakai = n => CABANG.filter(c => warnaCab(c) === n).length;
-  $("isi").innerHTML = `<div class="card"><h3>${ic("warna")}Tema Aplikasi Kasir</h3><div class="wp">${WARNA.map(([k, n, a, b, c]) => `<button class="wk ${pakai(k) === CABANG.length ? "on" : ""}" data-w="${k}"><div class="pv" style="${a}"><i style="${b};flex:1.6"></i><i style="${c};flex:1"></i></div><b>${n}${pakai(k) === CABANG.length ? '<span class="chip ok">Dipakai</span>' : pakai(k) ? `<span class="chip warn">${pakai(k)} cabang</span>` : ""}</b><div class="mu" style="margin-top:3px">${pakai(k) === CABANG.length ? "Sedang dipakai semua cabang" : "Klik untuk terapkan ke semua cabang"}</div></button>`).join("")}</div></div>
-  <div class="card" style="margin-top:12px"><h3>Status per cabang</h3>${CABANG.map(c => `<div class="row2"><span>${esc(c.nama)}</span><span class="mu">${esc((WARNA.find(w => w[0] === warnaCab(c)) || ["", warnaCab(c)])[1])}</span></div>`).join("")}<p class="mu" style="margin-bottom:0">Perubahan dikirim lewat Firebase. Aplikasi kasir yang sedang terbuka ikut berubah otomatis; yang sedang offline ikut begitu tersambung lagi.</p></div>`;
-  $("isi").querySelectorAll("[data-w]").forEach(b => b.onclick = () => pasangWarna(b.dataset.w));
+  $("isi").innerHTML = `<div class="card"><h3>${ic("warna")}Tema Aplikasi Kasir</h3><div class="wp">${WARNA.map(([k, n, a, b, c]) => `<div class="wk ${pakai(k) === CABANG.length ? "on" : ""}" ><div class="pv" style="${a}"><i style="${b};flex:1.6"></i><i style="${c};flex:1"></i></div><b>${n}${pakai(k) === CABANG.length ? '<span class="chip ok">Dipakai</span>' : pakai(k) ? `<span class="chip warn">${pakai(k)} cabang</span>` : ""}</b><div class="mu" style="margin-top:3px">${pakai(k) === CABANG.length ? "Sedang dipakai semua cabang" : "Klik untuk terapkan ke semua cabang"}</div></div>`).join("")}</div></div>
+  <div class="card" style="margin-top:12px"><h3>Status per cabang</h3>${CABANG.map(c => `<div class="row2"><span>${esc(c.nama)}</span><span class="mu">${esc((WARNA.find(w => w[0] === warnaCab(c)) || ["", warnaCab(c)])[1])}</span></div>`).join("")}</div>`;
 }
 
 const bukaBantuan = {};
@@ -1551,7 +1537,7 @@ function vBantuan() {
     ["cek", "Pengecekan", "Cocokkan transaksi tiap cabang dengan laporan shift. Pilih jenis transaksi, cabang, dan rentang tanggal, lalu tekan <b>Filter</b>. Hasil dikelompokkan per tanggal: buka cabang, lalu Shift Pagi, Shift Sore, atau Gabungan Harian, dan klik judul jenis transaksi untuk melihat tabelnya. Centang <b>Sesuai</b> atau <b>Tidak Sesuai</b> di tiap baris (atau pakai <b>Semua Sesuai</b> / <b>Semua Tidak</b>), isi Keterangan bila perlu, lalu tekan <b>Simpan</b> pada kelompok itu atau <b>Simpan semua</b> di bar bawah. Perubahan yang belum disimpan ditandai garis oranye di barisnya. Hasil bisa diunduh CSV atau dicetak."],
     ["sun", "Mode Siang / Malam", "Ikon matahari / bulan di menu kiri bawah mengganti tema terang atau gelap. Pilihan tersimpan di perangkat ini."],
     ["panel", "Menu Samping", "Tombol paling atas di menu kiri menampilkan nama menu atau menyembunyikannya (<b>Sembunyikan menu</b>). Pilihanmu diingat di perangkat ini."],
-    ["warna", "Tema Kasir", "Menu <b>Tema Kasir</b> mengganti warna aplikasi kasir di semua cabang sekaligus. Pilih tema lalu konfirmasi; aplikasi kasir yang sedang terbuka ikut berubah tanpa muat ulang."]
+    ["warna", "Tema Kasir", "Semua cabang memakai satu tema kasir, yaitu <b>Hijau Hitam</b>."]
   ];
   const semua = () => B.every((_, i) => bukaBantuan[i]);
   $("isi").innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">${ic("bantuan")}Panduan Lengkap untuk Pusat</h3><button class="btn gh sm" id="gAll"></button></div>
@@ -1566,6 +1552,71 @@ function vBantuan() {
     const buka = !semua();
     $("isi").querySelectorAll("[data-g]").forEach(b => { b.parentElement.classList.toggle("open", buka); bukaBantuan[b.dataset.g] = buka; b.setAttribute("aria-expanded", buka); });
     label();
+  };
+}
+
+/* ====== LAPORAN ABSENSI (hanya baca) ====== */
+const FA = { cab: "Semua", kasir: "Semua", a: hariIni().slice(0, 8) + "01", b: hariIni() };
+const durAbs = m => m >= 60 ? Math.floor(m / 60) + " j " + pad(m % 60) + " m" : m + " m";
+const kerja = x => x.pulang ? Math.max(0, Math.round((new Date(x.pulang) - new Date(x.masuk)) / 60000)) : 0;
+const fotoOk = f => typeof f === "string" && f.startsWith("data:image/");
+const petaLink = l => l && isFinite(l.lat) && isFinite(l.lng) ? `<a href="https://maps.google.com/?q=${Number(l.lat)},${Number(l.lng)}" target="_blank" rel="noopener">Peta</a>` : "";
+function dataAbsen() {
+  return CABANG.filter(c => FA.cab === "Semua" || c.id === FA.cab)
+    .flatMap(c => Object.values(D[c.id].absen).map(x => ({ ...x, cabang: c.nama })))
+    .filter(x => x.tgl >= FA.a && x.tgl <= FA.b)
+    .sort((x, y) => x.masuk < y.masuk ? 1 : -1);
+}
+function vAbsensi() {
+  const semua = dataAbsen(), nama = [...new Set(semua.map(x => x.kasir))].sort();
+  if (FA.kasir !== "Semua" && !nama.includes(FA.kasir)) nama.push(FA.kasir);
+  const L = semua.filter(x => FA.kasir === "Semua" || x.kasir === FA.kasir);
+  const G = {};
+  L.forEach(x => {
+    const g = G[x.cabang + "|" + x.kasir] || (G[x.cabang + "|" + x.kasir] = { kasir: x.kasir, cabang: x.cabang, hari: new Set(), shift: 0, telat: 0, mnt: 0, kerja: 0, buka: 0 });
+    g.hari.add(x.tgl); g.shift++; g.kerja += kerja(x);
+    if (x.telat > 0) { g.telat++; g.mnt += Number(x.telat); }
+    if (!x.pulang) g.buka++;
+  });
+  const foto = (x, i, k) => fotoOk(x[k]) ? `<br><img src="${esc(x[k])}" data-f="${i}" data-k="${k}" alt="Foto ${k === "foto" ? "masuk" : "pulang"}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;cursor:pointer">` : "";
+  const stat = (t, v) => `<div class="stat"><b>${v}</b><span class="mu">${t}</span></div>`;
+  $("sub").textContent = `${fmtTgl(FA.a)} sampai ${fmtTgl(FA.b)} · data ${MUAT_HARI} hari terakhir`;
+  $("isi").innerHTML = `
+  <div class="card"><div class="fb" style="margin:0;align-items:end">
+    <label>Cabang<br><select id="aCab">${optCab(FA.cab, true)}</select></label>
+    <label>Kasir<br><select id="aKas">${sel(FA.kasir, [["Semua", "Semua Kasir"], ...nama.map(n => [n, n])])}</select></label>
+    <label>Dari<br><input type="date" id="aA" value="${FA.a}"></label>
+    <label>Sampai<br><input type="date" id="aB" value="${FA.b}"></label>
+    <button class="btn sm" id="aOk">Tampilkan</button></div></div>
+  <div class="grid g3" style="margin:12px 0">${stat("Total shift hadir", L.length)}${stat("Kali telat", L.filter(x => x.telat > 0).length)}${stat("Belum absen pulang", L.filter(x => !x.pulang).length)}${stat("Total jam kerja", durAbs(L.reduce((s, x) => s + kerja(x), 0)))}</div>
+  ${!L.length ? `<div class="card mu">Belum ada absen pada pilihan ini.</div>` : `
+  <div class="card" style="overflow-x:auto"><h3>Rekap per kasir</h3><table><thead><tr><th>Kasir</th><th>Cabang</th><th>Hari</th><th>Shift</th><th>Telat</th><th>Total telat</th><th>Jam kerja</th><th>Belum pulang</th></tr></thead><tbody>
+    ${Object.values(G).map(g => `<tr><td>${esc(g.kasir)}</td><td>${esc(g.cabang)}</td><td>${g.hari.size}</td><td>${g.shift}</td><td>${g.telat}×</td><td>${durAbs(g.mnt)}</td><td>${durAbs(g.kerja)}</td><td>${g.buka}</td></tr>`).join("")}</tbody></table></div>
+  <div class="card" style="overflow-x:auto;margin-top:12px"><h3>Rincian absen</h3><table style="min-width:820px"><thead><tr><th>Tanggal</th><th>Kasir</th><th>Shift</th><th>Masuk</th><th>Pulang</th><th>Durasi</th><th>Status</th><th>Catatan</th></tr></thead><tbody>
+    ${L.map((x, i) => `<tr><td>${fmtTgl(x.tgl)}</td><td>${esc(x.kasir)}<div class="mu">${esc(x.cabang)}</div></td><td>${esc(x.shift)}</td>
+      <td>${jamDari(x.masuk)} ${petaLink(x.lokasi)}${foto(x, i, "foto")}${x.tanpaFoto ? '<div class="mu">tanpa foto</div>' : ""}</td>
+      <td>${x.pulang ? jamDari(x.pulang) + " " + petaLink(x.lokasiPulang) + foto(x, i, "fotoPulang") : "-"}</td>
+      <td>${x.pulang ? durAbs(kerja(x)) : "-"}</td>
+      <td><span class="chip ${x.telat > 0 ? "bad" : "ok"}">${x.telat > 0 ? "Telat " + durAbs(Number(x.telat)) : "Tepat waktu"}</span></td>
+      <td>${esc([x.ket, x.lokManual].filter(Boolean).join(" · "))}</td></tr>`).join("")}</tbody></table></div>`}`;
+  $("aksiX").innerHTML = L.length ? `<button class="btn sm" id="aCsv">${ic("unduh")}Unduh Excel (CSV)</button>` : "";
+  $("aOk").onclick = () => {
+    Object.assign(FA, { cab: $("aCab").value, kasir: $("aKas").value, a: $("aA").value || FA.a, b: $("aB").value || FA.b });
+    vAbsensi();
+  };
+  $("isi").querySelectorAll("[data-f]").forEach(el => el.onclick = () => {
+    const o = document.createElement("div");
+    o.style.cssText = "position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px";
+    const g = new Image(); g.src = L[el.dataset.f][el.dataset.k]; g.style.cssText = "width:min(420px,100%);border-radius:12px";
+    o.appendChild(g); o.onclick = () => o.remove(); document.body.appendChild(o);
+  });
+  if ($("aCsv")) $("aCsv").onclick = () => {
+    const q = v => { let t = String(v == null ? "" : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const R = [["Tanggal", "Cabang", "Kasir", "Shift", "Masuk", "Pulang", "Menit kerja", "Menit telat", "Catatan"],
+      ...L.map(x => [x.tgl, x.cabang, x.kasir, x.shift, jamDari(x.masuk), x.pulang ? jamDari(x.pulang) : "", x.pulang ? kerja(x) : "", x.telat || 0, [x.ket, x.lokManual].filter(Boolean).join(" - ")])];
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + R.map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv" }));
+    a.download = `absensi_${FA.a}_${FA.b}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 }
 
@@ -1590,6 +1641,10 @@ function mulaiData() {
     }, gagal); };
     pasang(d.trx, query(kol("kasir_trx"), where(documentId(), ">=", String(dari))), x => JSON.parse(x.json));
     pasang(d.lap, query(kol("kasir_laporan"), where(documentId(), ">=", dariTgl)), x => JSON.parse(x.json));
+    onSnapshot(query(kol("kasir_absen"), where(documentId(), ">=", String(dari))), s => {
+      s.docChanges().forEach(ch => { if (ch.type === "removed") delete d.absen[ch.doc.id]; else { try { d.absen[ch.doc.id] = JSON.parse(ch.doc.data().json); } catch (e) { } } });
+      ubah();
+    }, gagal);
     let p = true;
     onSnapshot(doc(db, (c.prefix || "") + "kasir_meta", "utama"), s => {
       const m = s.data() || {}; Object.keys(m).forEach(k => { if (k.indexOf("k_") === 0) { try { d.meta[k.slice(2)] = JSON.parse(m[k]); } catch (e) { } } });
@@ -1626,6 +1681,12 @@ function isiDemo() {
       });
     }
   });
+  CABANG.forEach((c, ci) => { for (let h = 0; h < 12; h++) ["Pagi", "Sore"].forEach((sh, j) => {
+    const m = new Date(); m.setDate(m.getDate() - h); m.setHours(j ? 15 : 6, j ? (h % 4) * 4 : 25 + (h % 4) * 4, 0, 0);
+    if (m > new Date()) return;
+    const p = new Date(m.getTime() + 8 * 36e5), id = m.getTime() + ci;
+    D[c.id].absen[id] = { id, tgl: tglDari(m), shift: sh, kasir: [["NOVAL", "ANDI", "REVA"], ["DIKA", "SARI", "BIMA"]][j ? 1 : 0][ci], masuk: m.toISOString(), pulang: p > new Date() ? null : p.toISOString(), telat: Math.max(0, m.getHours() * 60 + m.getMinutes() - (j ? 900 : 390)), ket: "" };
+  }); });
   $("app").hidden = false; setStatus("Mode contoh · data tiruan", true);
   gambarRail(); render();
 }
