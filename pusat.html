@@ -295,6 +295,7 @@ html[data-theme=light]{--bg:#f6f7f2;--side:#fff;--card:#fff;--card2:#f3f5ef;--in
 .wk .pv i{display:block;border-radius:9px}
 .wk b{display:flex;justify-content:space-between;align-items:center;gap:8px}
 @media print{html[data-theme]{--bg:#fff;--side:#fff;--card:#fff;--card2:#f6f7f3;--inp:#fff;--text:#111;--mute:#555;--line:#ccc;--glow:none}body{background:#fff!important}.rail,.aksi,.fl,.fb,#toast,.mdl{display:none!important}.card{break-inside:avoid}}
+#isi .cb:disabled,#isi .ckchip:disabled,#isi input:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <style>/* Logo OfficeNoval */.nv{font-style:normal;font-weight:800;background:linear-gradient(90deg,#c6f24e,#c6f24e);-webkit-background-clip:text;background-clip:text;color:transparent}.lg .logo,.rail .logo{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%2334363e'/%3E%3Cstop%20offset='1'%20stop-color='%2317181c'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='o'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23c6f24e'/%3E%3Cstop%20offset='1'%20stop-color='%23c6f24e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='url(%23b)'/%3E%3Cpath%20d='M21%2045V19M43%2045V19'%20stroke='%23fff'%20stroke-width='7'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M21%2019L43%2045'%20stroke='url(%23o)'%20stroke-width='7'%20stroke-linecap='round'%20fill='none'/%3E%3C/svg%3E") center/contain no-repeat!important;color:transparent!important;font-size:0!important;box-shadow:none!important;border:0!important}.lg .logo{width:56px;height:56px}.rail .rt i{font-size:inherit}</style><style>html[data-theme=light] .nv{background-image:linear-gradient(90deg,#4d6a0a,#6f9217)!important}</style></head>
 <body>
@@ -1179,7 +1180,9 @@ const ckCip = (n, st) => `<span class="chip ${CK_KLS[st]}">${n}: ${CK_LBL[st]}</
 const ckKotak = (n, v, merah) => `<div class="ckq"><span>${n}</span><b class="${merah ? "bad" : ""}">${v === null ? "-" : rp(v)}</b></div>`;
 const ckCl = (k, isi, buka) => { CK.rend[k] = isi; return `<div class="ckc ${buka ? "open" : ""}" data-cl="${k}"><div class="cki">${buka ? isi() : ""}</div></div>`; };
 const ckOwner = t => t.kasir === "Owner" ? '<span class="tag own">OWNER</span> ' : "";
-const ckNom = t => `<td class="r">${rp(t.nominal)}</td>`;
+// Pengecekan: tarik tunai ditampilkan bersih (nominal input dikurangi admin)
+const nomCek = t => t.platform === "Tarik Tunai" ? (Number(t.nominal) || 0) - (Number(t.admin) || 0) : t.nominal;
+const ckNom = t => `<td class="r">${rp(nomCek(t))}</td>`;
 const ckAdm = t => `<td class="r">${t.admin ? rp(t.admin) : "-"}</td>`;
 function ckKolom(p) {   // kolom tabel berbeda tiap jenis transaksi
   if (p === "Transfer Bank") return { h: [["Tujuan", ""], ["Nominal", "r"], ["Admin", "r"]], r: t => `<td>${ckOwner(t)}${esc((t.tujuan || "-") + (t.nama ? " - " + t.nama : ""))}${t.sumber ? `<div class="mu sm">dari ${esc(t.sumber)}</div>` : ""}</td>${ckNom(t)}${ckAdm(t)}` };
@@ -1192,9 +1195,9 @@ const byWaktu = (x, y) => x.waktu < y.waktu ? -1 : x.waktu > y.waktu ? 1 : 0;
 function ckBaris1(cid, t, sh, K, o) {
   const k = ckKunci(cid, t.id), cs = csEf(cid, t), kotor = k in DR.cs || k in DR.ket;
   return `<tr data-r="${k}" class="${cs === "ok" ? "rk-ok" : cs === "bad" ? "rk-bad" : ""}${kotor ? " dirty" : ""}"><td class="wk">${jamDari(t.waktu)}</td>${sh === "Gabungan" ? `<td><span class="tag ${t.shift === "Sore" ? "sore" : ""}">${esc(t.shift)}</span></td>` : ""}${K.r(t, o)}
-    <td class="c"><button class="cb ${cs === "ok" ? "on ok" : ""}" data-cb="ok" data-k="${k}" aria-label="Sesuai" aria-pressed="${cs === "ok"}">${cs === "ok" ? "✓" : ""}</button></td>
-    <td class="c"><button class="cb ${cs === "bad" ? "on bad" : ""}" data-cb="bad" data-k="${k}" aria-label="Tidak sesuai" aria-pressed="${cs === "bad"}">${cs === "bad" ? "✕" : ""}</button></td>
-    <td><input class="ket" data-ket="${k}" placeholder="-" aria-label="Keterangan" value="${esc(ketEf(cid, t))}"></td></tr>`;
+    <td class="c"><button class="cb ${cs === "ok" ? "on ok" : ""}" data-cb="ok" data-k="${k}"${mati(cid, t.tgl)} aria-label="Sesuai" aria-pressed="${cs === "ok"}">${cs === "ok" ? "✓" : ""}</button></td>
+    <td class="c"><button class="cb ${cs === "bad" ? "on bad" : ""}" data-cb="bad" data-k="${k}"${mati(cid, t.tgl)} aria-label="Tidak sesuai" aria-pressed="${cs === "bad"}">${cs === "bad" ? "✕" : ""}</button></td>
+    <td><input class="ket" data-ket="${k}"${mati(cid, t.tgl)} placeholder="-" aria-label="Keterangan" value="${esc(ketEf(cid, t))}"></td></tr>`;
 }
 function ckTabel(cid, sh, p, ur, L0) {
   const L = L0.slice().sort(ur === "bank" ? (x, y) => String(x.tujuan || "").localeCompare(String(y.tujuan || "")) || byWaktu(x, y) : byWaktu), K = ckKolom(p), o = { gab: {} };
@@ -1217,9 +1220,9 @@ function ckKelompok(cid, d, sh, p, L0) {
     <button class="ckgt ${bk ? "on" : ""}" data-tg="${kG}" data-df="" aria-expanded="${bk}">${ic(CK_IKG[p] || "saldo")}<b>${esc(p).toUpperCase()}</b><span class="tag">${L0.length}</span><span class="car">${ic("panah")}</span></button>
     <span class="gp"></span>
     ${p === "Transfer Bank" ? `<span class="seg"><button data-ur="${kG}" data-v="waktu" class="${ur === "waktu" ? "on" : ""}">Waktu</button><button data-ur="${kG}" data-v="bank" class="${ur === "bank" ? "on" : ""}">Bank</button></span>` : ""}
-    <span class="ckgc"><button class="ckchip" data-ga="${kG}" data-v="ok">${ic("cek")}Semua Sesuai</button><button class="ckchip bad" data-ga="${kG}" data-v="bad">${ic("tutup")}Semua Tidak</button><button class="ckS" data-sv="${kG}" disabled><span>Simpan</span></button></span>
+    <span class="ckgc"><button class="ckchip" data-ga="${kG}" data-v="ok"${mati(cid, d)}>${ic("cek")}Semua Sesuai</button><button class="ckchip bad" data-ga="${kG}" data-v="bad"${mati(cid, d)}>${ic("tutup")}Semua Tidak</button><button class="ckS" data-sv="${kG}" disabled><span>Simpan</span></button></span>
   </div>
-  <input class="cat" data-kc="${esc(kc)}" placeholder="+ Keterangan, mis. ada transaksi yang belum diinput…" aria-label="Keterangan ${esc(p)}" value="${esc(catEf(kc))}">
+  <input class="cat" data-kc="${esc(kc)}"${mati(cid, d)} placeholder="+ Keterangan, mis. ada transaksi yang belum diinput…" aria-label="Keterangan ${esc(p)}" value="${esc(catEf(kc))}">
   ${ckCl(kG, () => ckTabel(cid, sh, p, urutCek[kG] || "waktu", L0), bk)}</div>`;
 }
 
@@ -1285,12 +1288,40 @@ function ckSemua(b) {
   g.L.forEach(t => setCs(g.cid, t, to)); g.L.forEach(t => ckBaris(ckKunci(g.cid, t.id), false)); ckSegarSemua(); CK.last = null;
 }
 
+/* ---------- kunci pengecekan per cabang per tanggal (semua jenis transaksi) ---------- */
+const hariKunci = (cid, d) => !!(((D[cid] || {}).meta || {}).kunciCek || {})[d];
+const mati = (cid, d) => hariKunci(cid, d) ? " disabled" : "";
+function ckKunciHari(v) {
+  const [cid, d] = v.split("~"), kunci = hariKunci(cid, d), L = trxList(cid).filter(t => t.tgl === d);
+  const nama = esc(CABANG.find(x => x.id === cid).nama);
+  if (!kunci) {
+    const draf = Object.keys(DR.cs).concat(Object.keys(DR.ket)).some(k => { const tt = ckTrx(k); return tt && tt[0] === cid && tt[1].tgl === d; })
+      || Object.keys(DR.cat).some(kc => kc.startsWith(cid + "|" + d + "|"));
+    if (draf) return toast("Simpan dulu perubahannya, baru dikunci");
+    const belum = L.filter(t => !t.cs).length;
+    if (!L.length) return toast("Belum ada transaksi untuk dikunci");
+    if (belum) return toast("Masih " + belum + " transaksi belum dicek");
+  }
+  konfirmasi(`${kunci ? "Buka kunci" : "Kunci"} pengecekan ${nama}, ${fmtTgl(d)}?`, async () => {
+    const m = D[cid].meta, lama = m.kunciCek, baru = Object.assign({}, lama || {});
+    if (kunci) delete baru[d]; else baru[d] = Date.now();
+    try {
+      if (!DEMO) await setDoc(doc(db, (CABANG.find(x => x.id === cid).prefix || "") + "kasir_meta", "utama"), { k_kunciCek: JSON.stringify(baru) }, { merge: true });
+      m.kunciCek = baru; CK.paksa = true; render(); toast(kunci ? "Kunci dibuka" : "Pengecekan dikunci");
+    } catch (e) { console.error(e); toast("Gagal, coba lagi"); }
+  });
+}
+
 /* ---------- simpan sekaligus (satu kelompok atau semua) ---------- */
 async function ckSimpan(cakup, btn) {
   if (CK.sibuk) return;
   const ks = new Set(), cats = [];
   if (cakup.g) { const g = CK.grup[cakup.g]; if (!g) return; g.L.forEach(t => { const k = ckKunci(g.cid, t.id); if (k in DR.cs || k in DR.ket) ks.add(k); }); if (g.kc in DR.cat) cats.push(g.kc); }
   else { Object.keys(DR.cs).concat(Object.keys(DR.ket)).forEach(k => ks.add(k)); Object.keys(DR.cat).forEach(kc => cats.push(kc)); }
+  let ditolak = 0;
+  ks.forEach(k => { const tt = ckTrx(k); if (tt && hariKunci(tt[0], tt[1].tgl)) { ks.delete(k); delete DR.cs[k]; delete DR.ket[k]; ditolak++; } });
+  for (let i = cats.length - 1; i >= 0; i--) { const [cid, d] = cats[i].split("|"); if (hariKunci(cid, d)) { delete DR.cat[cats[i]]; cats.splice(i, 1); ditolak++; } }
+  if (ditolak) { toast("Tanggal sudah dikunci, perubahan dibatalkan"); CK.paksa = true; render(); }
   if (!ks.size && !cats.length) return;
   CK.sibuk = true; if (btn) btn.classList.add("busy"); ckSegarSemua();
   const snap = [], perCab = {}, tulis = [];
@@ -1403,7 +1434,7 @@ function ckReset() {
 function ckCsv() {
   const { f, ids, lolos } = CK.ctx;
   const rows = [["Cabang", "Tanggal", "Jam", "Shift", "Jenis", "Tujuan", "Nama Penerima", "Sumber Rekening", "Nominal", "Admin", "Metode", "Status", "Keterangan"]];
-  ids.forEach(cid => { const nm = CABANG.find(x => x.id === cid).nama; trxList(cid).filter(t => t.tgl >= f.a && t.tgl <= f.b && lolos(t)).sort(byWaktu).forEach(t => rows.push([nm, t.tgl, jamDari(t.waktu), t.shift, t.platform, t.tujuan || t.ket || "", t.nama || "", t.sumber || "", t.nominal || 0, t.admin || 0, t.metode || "", t.cs === "ok" ? "Sesuai" : t.cs === "bad" ? "Tidak sesuai" : "Belum dicek", ketAsli(t)])); });
+  ids.forEach(cid => { const nm = CABANG.find(x => x.id === cid).nama; trxList(cid).filter(t => t.tgl >= f.a && t.tgl <= f.b && lolos(t)).sort(byWaktu).forEach(t => rows.push([nm, t.tgl, jamDari(t.waktu), t.shift, t.platform, t.tujuan || t.ket || "", t.nama || "", t.sumber || "", nomCek(t) || 0, t.admin || 0, t.metode || "", t.cs === "ok" ? "Sesuai" : t.cs === "bad" ? "Tidak sesuai" : "Belum dicek", ketAsli(t)])); });
   if (rows.length < 2) return toast("Tidak ada data untuk diunduh");
   unduh("pengecekan-" + f.a + "_" + f.b + ".csv", rows);
 }
@@ -1423,6 +1454,7 @@ function ckPasang() {
     if (b.dataset.tg) return ckToggle(b);
     if (b.dataset.ur) return ckUrut(b);
     if (b.dataset.cb) return ckCentang(b);
+    if (b.dataset.kunci) return ckKunciHari(b.dataset.kunci);
     if (b.dataset.ga) return ckSemua(b);
     if (b.dataset.sv) return ckSimpan({ g: b.dataset.sv }, b);
   });
@@ -1487,7 +1519,7 @@ function vCek() {
   const kartuCab = (cid, d) => {
     const c = CABANG.find(x => x.id === cid), Ld = perHari[cid][d] || [], kC = `c~${cid}~${d}`, df = total <= 4 || d === hs[hs.length - 1], buka = adaBuka(kC, df);
     const isi = () => `<div class="ckkb">${["Pagi", "Sore", "Gabungan"].map(sh => kartuShift(cid, d, sh, Ld)).join("")}</div>`;
-    return `<div class="card ckk"><button class="ckkh ${buka ? "on" : ""}" data-tg="${kC}" data-df="${df ? 1 : ""}" aria-expanded="${buka}">${ic("cabang")}<b>${esc(c.nama)}</b><span class="chs">${ckCip("Pagi", statusShift(cid, d, "Pagi"))}${ckCip("Sore", statusShift(cid, d, "Sore"))}${ckCip("Gabungan", stRent(cid, [d], ["Pagi", "Sore"]))}${chipCek(Ld.filter(t => f.jenis === "Semua" || t.platform === f.jenis))}</span><span class="car">${ic("panah")}</span></button>${ckCl(kC, isi, buka)}</div>`;
+    return `<div class="card ckk"><button class="ckkh ${buka ? "on" : ""}" data-tg="${kC}" data-df="${df ? 1 : ""}" aria-expanded="${buka}">${ic("cabang")}<b>${esc(c.nama)}</b><span class="chs">${hariKunci(cid, d) ? '<span class="chip ok">🔒 Terkunci</span>' : ""}${ckCip("Pagi", statusShift(cid, d, "Pagi"))}${ckCip("Sore", statusShift(cid, d, "Sore"))}${ckCip("Gabungan", stRent(cid, [d], ["Pagi", "Sore"]))}${chipCek(Ld.filter(t => f.jenis === "Semua" || t.platform === f.jenis))}</span><span class="car">${ic("panah")}</span></button><div style="display:flex;justify-content:flex-end;margin:8px 0"><button class="btn gh sm" data-kunci="${cid}~${d}">${hariKunci(cid, d) ? "🔓 Buka kunci" : "🔒 Kunci pengecekan"}</button></div>${ckCl(kC, isi, buka)}</div>`;
   };
   const hasil = hs.map(d => `<div class="ckhr"><div class="ckh">${ic("bulanan")}<span>${esc(fmtTglPanjang(d))}</span></div>${ids.length ? ids.map(cid => kartuCab(cid, d)).join("") : '<div class="ckkos">Cabang tidak ditemukan</div>'}</div>`).join("");
 
