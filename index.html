@@ -2865,15 +2865,41 @@ css.textContent = `
 #lg #lgB:disabled{opacity:.5}
 #lgout{position:fixed;right:10px;bottom:10px;z-index:9999;padding:6px 12px;border-radius:8px;border:1px solid #2a3047;background:#1c2133;color:#8a91aa;font-size:12px;cursor:pointer;display:none;opacity:.8}`;
 document.head.appendChild(css);
+document.head.insertAdjacentHTML("beforeend", `<style id="ob-css">
+html body :is(#lg,#login){padding:0!important;align-items:stretch!important;justify-content:flex-start!important;background:#081126!important;overflow:auto;min-height:100vh}
+html body #login:not([hidden]){display:flex!important}
+html body :is(#lg,#login) .ob-side{position:relative;flex:1.5;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:48px;color:#fff;isolation:isolate}
+.ob-wall{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px;z-index:-2;align-content:start}
+.ob-side::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,17,38,.94),rgba(12,35,88,.72))}
+.ob-c{animation:ob 45s linear infinite}.ob-c.b{animation-direction:reverse}
+@keyframes ob{to{transform:translateY(-50%)}}
+.ob-t{height:170px;margin-bottom:14px;padding:22px;border-radius:18px;background:linear-gradient(145deg,#1e4299,#10245a);border:1px solid rgba(255,255,255,.14)}
+.ob-t svg{width:42px;height:42px;fill:none;stroke:#8fb4ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ob-t b{display:block;margin:14px 0 10px;font-size:15px}.ob-t i{display:block;height:7px;width:75%;margin-top:7px;border-radius:4px;background:rgba(255,255,255,.14)}.ob-t i+i{width:45%}
+.ob-brand{font-size:28px;font-weight:800}.ob-brand span{color:#ffa630}
+.ob-side h1{font-size:clamp(24px,3.2vw,40px);line-height:1.2;margin:22px 0 12px;max-width:520px;color:#fff}
+.ob-side .ob-copy p{font-size:15px;color:#c5d3f3!important;max-width:440px;margin:0}
+.ob-side small{position:absolute;left:48px;bottom:24px;color:#9fb0d8}
+html body :is(#lg,#login) :is(.bx,.lg){flex:none;align-self:center;margin:24px auto!important;width:calc(100% - 40px);max-width:370px;padding:32px 28px;border-radius:22px;background:rgba(17,30,66,.82)!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(18px);color:#fff}
+html body :is(#lg,#login) :is(h2,label){color:#fff!important}html body :is(#lg,#login) :is(.bx,.lg) p{color:#aebde4!important}
+html body :is(#lg,#login) input{width:100%;min-height:46px;background:#0b1736!important;color:#fff!important;border:1px solid #2c4272!important;border-radius:11px}
+html body :is(#lg,#login) input:focus{border-color:#5b8cff!important;box-shadow:0 0 0 3px rgba(91,140,255,.3)!important}
+html body :is(#lg,#login) :is(#lgB,#lgBtn){width:100%;min-height:48px;background:#2563eb!important;border:0!important;border-radius:11px;color:#fff!important}
+.ob-eye{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:13px;color:#aebde4;cursor:pointer}
+html body :is(#lg,#login) .ob-eye input{width:16px;min-height:16px;margin:0;box-shadow:none!important}
+@media(max-width:760px){html body :is(#lg,#login){flex-direction:column}html body :is(#lg,#login) .ob-side{flex:none;min-height:310px;padding:32px 24px}.ob-side small{display:none}}
+@media(prefers-reduced-motion:reduce){.ob-c{animation:none}}
+</style>`);
 
 const lg = document.createElement("div");
 lg.id = "lg";
-lg.innerHTML = `<form class="bx" id="lgForm" autocomplete="on" onsubmit="return false">
+lg.innerHTML = `<div class="ob-side"><div class="ob-wall" aria-hidden="true"><div class="ob-c a"><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg><b>Pulsa</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg><b>Token listrik</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><b>Transfer uang</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 9a3 3 0 1 0 .1 0"/></svg><b>Tarik tunai</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg><b>Pulsa</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg><b>Token listrik</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><b>Transfer uang</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 9a3 3 0 1 0 .1 0"/></svg><b>Tarik tunai</b><i></i><i></i></div></div><div class="ob-c b"><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M5 20v-5M10 20V11M15 20V8M20 20V4"/></svg><b>Paket data</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 17v3h-3"/></svg><b>Pembayaran QRIS</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><b>Laporan shift</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 7v5l4 2"/></svg><b>Absensi kasir</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M5 20v-5M10 20V11M15 20V8M20 20V4"/></svg><b>Paket data</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 17v3h-3"/></svg><b>Pembayaran QRIS</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><b>Laporan shift</b><i></i><i></i></div><div class="ob-t"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 7v5l4 2"/></svg><b>Absensi kasir</b><i></i><i></i></div></div></div><div class="ob-copy"><div class="ob-brand">Office<span>Noval</span></div><h1>Transaksi dan laporan usaha dalam satu sistem.</h1><p>Catat transaksi, tutup shift, dan pantau rekap harian dengan rapi dan akurat.</p></div><small>© 2026 OfficeNoval. Hak cipta dilindungi.</small></div><form class="bx" id="lgForm" autocomplete="on" onsubmit="return false">
 <div class="logo"></div><h2>Office<i class="nv">Noval</i></h2><p>Masuk dengan akun kamu.</p>
 <label for="lgE">Username atau email</label>
 <input id="lgE" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
 <label for="lgP">Password</label>
 <input id="lgP" type="password" autocomplete="current-password">
+<label class="ob-eye"><input type="checkbox" onchange="document.getElementById('lgP').type=this.checked?'text':'password'"> Tampilkan password</label>
 <div class="er" id="lgR"></div><button id="lgB" type="submit">Masuk</button>
 </form>`;
 document.body.appendChild(lg);
