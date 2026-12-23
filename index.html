@@ -3107,7 +3107,7 @@ document.head.appendChild(gayaBawah);
 onAuthStateChanged(auth, user => {
   // akun utama (email biasa) -> otomatis ke halaman Pusat; akun kasir (username@akun.officenoval.app) tetap di sini
   // tambahkan ?kasir di alamat kalau akun utama ingin membuka aplikasi kasir
-  if (user && (user.email || "").toLowerCase() === EMAIL_PUSAT && !new URLSearchParams(location.search).has("kasir")) { location.replace("pusat.html"); return; }
+  if (user && (user.email || "").toLowerCase() === EMAIL_PUSAT && !new URLSearchParams(location.search).has("kasir")) { location.replace("pusat.html?v=2"); return; }
   setTimeout(() => document.documentElement.classList.add("siap"), 0); // buka layar setelah akun selesai dicek
   if (user) { lg.style.display = "none"; out.style.display = "block"; mulaiSinkron(); jagaAkun(user); namaOtomatis(user); }
   else { lg.style.display = "flex"; out.style.display = "none"; jagaAkun(null); }
