@@ -2866,8 +2866,7 @@ css.textContent = `
 #lgout{position:fixed;right:10px;bottom:10px;z-index:9999;padding:6px 12px;border-radius:8px;border:1px solid #34363d;background:#24262b;color:#95979f;font-size:12px;cursor:pointer;display:none;opacity:.8}`;
 document.head.appendChild(css);
 document.head.insertAdjacentHTML("beforeend", `<style id="ob-css">
-html body :is(#lg,#login){padding:0!important;align-items:stretch!important;justify-content:flex-start!important;background:#151619!important;overflow:auto;min-height:100vh}
-html body #login:not([hidden]){display:flex!important}
+html body #lg{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;background:#151619!important;overflow:auto;min-height:100vh}
 html body :is(#lg,#login) .ob-side{position:relative;flex:1.5;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:48px;color:#fff;isolation:isolate}
 .ob-wall{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px;z-index:-2;align-content:start}
 .ob-side::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,22,25,.94),rgba(46,48,54,.72))}
