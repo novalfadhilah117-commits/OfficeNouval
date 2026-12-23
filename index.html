@@ -3064,7 +3064,7 @@ async function editCabang(){
     catch(e) { toast("Gagal menyimpan, cek internet", true); }
   };
 }
-const bEC = document.createElement("button"); bEC.type = "button"; bEC.className = "nav"; bEC.textContent = "✎ Edit Cabang"; bEC.dataset.tip = "Edit Cabang"; bEC.onclick = editCabang;
+const bEC = document.createElement("button"); bEC.type = "button"; bEC.className = "nav"; bEC.id = "bEC"; bEC.textContent = "✎ Edit Cabang"; bEC.dataset.tip = "Edit Cabang"; bEC.onclick = editCabang;
 document.getElementById("side").appendChild(bEC);
 
 /* ---------- tombol bawah menu: Siang/Malam dan Keluar ---------- */
@@ -3307,6 +3307,45 @@ html[data-theme] body:not(#fk) main{padding:14px 12px 40px!important}
 html[data-theme] body:not(#fk) aside#side{width:54px}
 html[data-theme] body:not(#fk) aside#side .nav,html[data-theme] body:not(#fk) aside#side .tools .nav{width:38px!important;height:38px!important;min-height:38px}
 html[data-theme] body:not(#fk) aside#side.lebar{width:216px;margin-right:-162px!important;z-index:25;box-shadow:14px 0 40px -10px rgba(0,0,0,.65)!important}
+}
+
+/* rapikan: satu ukuran, satu garis, muat di layar laptop */
+@media screen{
+html[data-theme] body:not(#fk) aside#side{gap:4px;--h:40px}
+html[data-theme] body:not(#fk) aside#side :is(.nav,.tools .nav,#bEC){flex:none;height:var(--h)!important;min-height:var(--h)!important;width:42px!important;line-height:1}
+html[data-theme] body:not(#fk) aside#side .nav span{margin:0!important}
+html[data-theme] body:not(#fk) aside#side .tools{gap:4px}
+html[data-theme] body:not(#fk) aside#side #shiftSel{height:var(--h)!important;min-height:var(--h)!important}
+html[data-theme] body:not(#fk) aside#side .uinfo{order:20!important;height:var(--h);min-height:var(--h);margin:0!important;padding:0!important;border:0!important;width:42px;align-self:center}
+html[data-theme] body:not(#fk) aside#side .uinfo .av{width:32px;height:32px;margin:0!important}
+html[data-theme] body:not(#fk) aside#side .sp{order:10!important}
+html[data-theme] body:not(#fk) aside#side #bEC{order:11!important}
+html[data-theme] body:not(#fk) aside#side .g-tema,html[data-theme] body:not(#fk) aside#side .g-bantuan{display:none!important}
+html[data-theme] body:not(#fk) aside#side .tools{order:12!important}
+html[data-theme] body:not(#fk) aside#side #themeBtn{order:13!important}
+html[data-theme] body:not(#fk) aside#side #reset{order:14!important}
+html[data-theme] body:not(#fk) aside#side.lebar :is(.nav,.tools .nav,#bEC){width:100%!important;padding:0 12px!important}
+html[data-theme] body:not(#fk) aside#side.lebar #shiftSel{margin:0!important;width:100%}
+html[data-theme] body:not(#fk) aside#side.lebar .uinfo{width:100%;padding:0 5px!important}
+html[data-theme] body:not(#fk) aside#side.lebar #reset{height:28px!important;min-height:28px!important;padding:0 43px!important}
+}
+@media screen and (max-height:720px){
+html[data-theme] body:not(#fk) aside#side{--h:34px;gap:2px;padding-top:8px!important;padding-bottom:8px!important}
+html[data-theme] body:not(#fk) aside#side .tools{gap:2px}
+html[data-theme] body:not(#fk) aside#side .brand{margin-bottom:4px!important}
+}
+@media screen and (max-width:800px){html[data-theme] body:not(#fk) aside#side :is(.nav,.tools .nav,#bEC){width:38px!important}html[data-theme] body:not(#fk) aside#side.lebar :is(.nav,.tools .nav,#bEC){width:100%!important}}
+
+@media screen{
+html[data-theme] body:not(#fk) aside#side:not(.lebar){align-items:center!important;padding-left:0!important;padding-right:0!important}
+html[data-theme] body:not(#fk) aside#side:not(.lebar) .tools{align-self:center;width:42px}
+html[data-theme] body:not(#fk) aside#side:not(.lebar) .brand{gap:0!important;justify-content:center;align-self:center;width:42px}
+html[data-theme] body:not(#fk) aside#side.lebar{align-items:stretch!important}
+}
+@media screen and (max-height:720px){
+html[data-theme] body:not(#fk) aside#side{--h:32px}
+html[data-theme] body:not(#fk) aside#side #reset{height:22px!important;min-height:22px!important}
+html[data-theme] body:not(#fk) aside#side .brand::before{width:32px!important;height:32px!important}
 }
 </style>
 <script>(function(){
