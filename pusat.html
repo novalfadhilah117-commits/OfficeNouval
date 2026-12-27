@@ -445,6 +445,7 @@ const IKON = {
   simpan: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
   kiri: '<path d="M15 6l-6 6 6 6"/>',
   kanan: '<path d="M9 6l6 6-6 6"/>',
+  kunci: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M16 7l3 3M18.5 4.5l2 2"/>',
   jeda: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
   main: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',
   orang: '<circle cx="10" cy="8" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>'
@@ -1023,7 +1024,7 @@ function vAkun() {
   const baris = urutAkun().map((a, i) => { const c = CABANG.find(x => x.id === a.cabang), on = c && st(c.id), nonaktif = a.aktif === false;
     return `<tr><td>${i + 2}</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="av" style="width:28px;height:28px">${esc((a.nama || "?").slice(0, 2).toUpperCase())}</span><b>${esc(a.nama)}</b></span></td><td><code>${esc(a.username)}</code></td><td><span class="tag">${esc(c ? c.nama : a.cabang)}</span></td>
     <td><span class="chip ${nonaktif ? "warn" : "ok"}">${nonaktif ? "Nonaktif" : "Aktif"}</span><div class="mu" style="margin-top:4px">${on && !nonaktif ? "● Online" : "○ Sudah logout"}</div></td>
-    <td style="white-space:nowrap"><button class="ib" data-j="${esc(a.username)}" title="${nonaktif ? "Aktifkan" : "Nonaktifkan"}">${ic(nonaktif ? "main" : "jeda")}</button> <button class="btn gh sm" data-p="${esc(a.username)}">Ganti PW</button> <button class="ib" data-o="${esc(a.username)}" title="Paksa logout">${ic("out")}</button> <button class="ib bad" data-h="${esc(a.username)}" title="Hapus akun">${ic("hapus")}</button></td></tr>`; }).join("");
+    <td style="white-space:nowrap"><button class="ib" data-j="${esc(a.username)}" title="${nonaktif ? "Aktifkan" : "Nonaktifkan"}">${ic(nonaktif ? "main" : "jeda")}</button> <button class="ib" data-p="${esc(a.username)}" title="Ganti password" aria-label="Ganti password">${ic("kunci")}</button> <button class="ib" data-o="${esc(a.username)}" title="Paksa logout">${ic("out")}</button> <button class="ib bad" data-h="${esc(a.username)}" title="Hapus akun">${ic("hapus")}</button></td></tr>`; }).join("");
   $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table style="min-width:640px"><thead><tr><th>No</th><th>Nama</th><th>Username</th><th>Cabang</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
   <tr><td>1</td><td><b>Owner</b> <span class="tag">OWNER</span></td><td class="mu">disembunyikan</td><td>Semua cabang</td><td><span class="chip ok">Aktif</span></td><td></td></tr>${baris}</tbody></table></div></div>
   <p class="mu" style="margin-top:10px">Online = ada transaksi dalam 30 menit terakhir. Nonaktif dan paksa logout dibaca oleh web kasir cabang.</p>`;
