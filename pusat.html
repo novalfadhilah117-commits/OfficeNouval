@@ -924,8 +924,21 @@ async function muatCabang() {
   try { const s = await getDoc(doc(db, "kasir_meta", "cabang")); CABANG = DAFTAR_CABANG.concat((s.exists() && s.data().daftar) || []); }
   catch (e) { console.error(e); toast("Daftar cabang gagal dimuat, refresh halaman"); }
 }
+function tanyaCabang() {
+  return new Promise(selesai => {
+    const d = document.createElement("dialog");
+    d.style.cssText = "border:1px solid var(--line);border-radius:14px;padding:20px;width:min(360px,90vw);background:var(--card);color:var(--text)";
+    d.innerHTML = `<form><h3 style="margin:0 0 12px">Tambah Cabang</h3><label for="cbNama">Nama cabang</label><input id="cbNama" placeholder="Contoh: Office Noval 3" autocomplete="off"><div role="alert" style="color:var(--bad,#f87171);min-height:20px;margin:6px 0"></div><div style="display:flex;gap:8px"><button type="button" class="btn gh">Batal</button><button type="submit" class="btn" style="flex:1">Simpan</button></div></form>`;
+    document.body.appendChild(d);
+    const i = d.querySelector("input"), tutup = v => { d.close(); d.remove(); selesai(v); };
+    d.querySelector("form").onsubmit = e => { e.preventDefault(); const v = i.value.trim(); if (v) tutup(v); else { d.querySelector("[role=alert]").textContent = "Nama cabang belum diisi"; i.focus(); } };
+    d.querySelector("[type=button]").onclick = () => tutup("");
+    d.oncancel = () => tutup("");
+    d.showModal(); i.focus();
+  });
+}
 async function tambahCabang() {
-  const nama = (prompt("Nama cabang baru:") || "").trim(); if (!nama) return;
+  const nama = await tanyaCabang(); if (!nama) return;
   if (CABANG.some(c => c.nama.toLowerCase() === nama.toLowerCase())) return toast("Nama cabang sudah ada");
   if (DEMO) return toast("Mode contoh: tidak disimpan");
   const id = "c" + Date.now().toString(36);
@@ -1169,6 +1182,9 @@ function vTransfer() {
     <p class="mu">Admin terisi otomatis dari nominal (bisa diubah manual). Transaksi tersimpan sebagai Transfer Bank oleh Owner di cabang terpilih.</p>
     <div class="fb"><button class="btn" id="tS">${ic("transfer")}Simpan Transfer</button></div></div>
   <div class="card" style="margin-top:12px"><h3>Riwayat Transfer Hari Ini</h3>${L.slice(0, 40).map(([c, t]) => `<div class="hr"><div><b>${esc(t.tujuan || "-")}</b> <span class="mu">a.n. ${esc(t.nama || "-")}</span><div class="mu">${esc(c.nama)} · ${fmtTgl(t.tgl)} ${jamDari(t.waktu)} · ${esc(t.kasir || "-")}</div></div><div style="text-align:right"><b>${rp(t.nominal)}</b><div class="mu">${t.sumber ? "dari " + esc(t.sumber) : ""}</div>${t.admin ? `<div class="mu">admin ${rp(t.admin)}</div>` : ""}</div></div>`).join("") || '<div class="kosong">Belum ada transfer hari ini</div>'}</div>`;
+  const seen = new Set(), H = CABANG.flatMap(c => D[c.id].meta.tfCabang || []).filter(r => !seen.has(r.id) && seen.add(r.id)).sort((a, b) => b.id - a.id).slice(0, 40);
+  $("isi").insertAdjacentHTML("beforeend", `<div class="card" style="margin-top:12px"><h3>Riwayat TF Antar Cabang (bukan TF online pelanggan)</h3>${H.map(r => `<div class="hr"><div><b>${esc(r.dari)} → ${esc(r.ke)}</b><div class="mu">${esc(r.rekDari)} → ${esc(r.rekKe)} · ${new Date(r.id).toLocaleString("id-ID")} · ${esc(r.oleh || "-")}</div></div><div style="text-align:right"><b>${rp(r.nom)}</b><div>${r.batal ? "DIBATALKAN" : r.dp === undefined ? "" : `<button class="btn gh sm" data-tfb="${r.id}">Batalkan</button>`}</div></div></div>`).join("") || '<div class="kosong">Belum ada</div>'}</div>`);
+  $("isi").querySelectorAll("[data-tfb]").forEach(x => x.onclick = () => { const r = H.find(v => String(v.id) === x.dataset.tfb); konfirmasi(`Batalkan TF ${rp(r.nom)} dari ${esc(r.dari)} ke ${esc(r.ke)}?`, () => tfBatalPusat(r)); });
   $("isi").querySelectorAll("[data-rk]").forEach(b => b.onclick = () => mdlSaldo(b.dataset.rk));
   $("rkBaru").onclick = mdlBaru;
   const bind = (id, k) => $(id).oninput = $(id).onchange = () => { f[k] = $(id).value; };
@@ -1551,6 +1567,37 @@ function ckPasang() {
 }
 
 /* ---------- halaman ---------- */
+async function tfBatalPusat(r) {
+  if (DEMO) return toast("Mode contoh: tidak disimpan");
+  const ref = p => doc(db, p + "kasir_meta", "utama"), baca = (d, k) => d && d["k_" + k] ? JSON.parse(d["k_" + k]) : null;
+  try {
+    await runTransaction(db, async tx => {
+      const a = (await tx.get(ref(r.dp))).data(), b = (await tx.get(ref(r.kp))).data();
+      const A = baca(a, "tfCabang") || [], B = baca(b, "tfCabang") || [], x = A.find(v => v.id === r.id), y = B.find(v => v.id === r.id), sa = baca(a, "saldo"), sb = baca(b, "saldo");
+      if (!x || !y || !sa || !sb || !(r.rekDari in sa) || !(r.rekKe in sb)) throw Error("Data tidak ditemukan");
+      if (x.batal) throw Error("Sudah dibatalkan");
+      if (Number(sb[r.rekKe]) < r.nom) throw Error("Saldo penerima tidak cukup");
+      sa[r.rekDari] = Number(sa[r.rekDari]) + r.nom; sb[r.rekKe] = Number(sb[r.rekKe]) - r.nom;
+      x.batal = y.batal = { waktu: Date.now(), oleh: "Pusat" };
+      tx.set(ref(r.dp), { k_saldo: JSON.stringify(sa), k_tfCabang: JSON.stringify(A) }, { merge: true });
+      tx.set(ref(r.kp), { k_saldo: JSON.stringify(sb), k_tfCabang: JSON.stringify(B) }, { merge: true });
+    });
+    toast("Dibatalkan. Muat ulang jika saldo belum berubah");
+    CABANG.forEach(c => (D[c.id].meta.tfCabang || []).forEach(v => { if (v.id === r.id) v.batal = { oleh: "Pusat" }; })); render();
+  } catch (e) { console.error(e); toast(e.code === "permission-denied" ? "Ditolak aturan keamanan Firebase" : e.message); }
+}
+
+function tfMasukCek(ids, a, b) {
+  const L = CABANG.filter(c => ids.includes(c.id)).flatMap(c => (D[c.id].meta.tfCabang || []).filter(r => r.kp === (c.prefix || "") && tglDari(new Date(r.id)) >= a && tglDari(new Date(r.id)) <= b).map(r => [c, r])).sort((x, y) => y[1].id - x[1].id);
+  $("isi").insertAdjacentHTML("beforeend", `<div class="card" style="margin-top:12px"><h3>TF Antar Cabang · MASUK</h3><p class="mu">Uang diterima dari cabang lain. Bukan TF online pelanggan.</p>${L.map(([c, r]) => `<label class="hr" style="cursor:pointer"><div><b>${esc(c.nama)} menerima dari ${esc(r.dari)}</b><div class="mu">${esc(r.rekKe)} · ${new Date(r.id).toLocaleString("id-ID")}${r.ket ? " · " + esc(r.ket) : ""}</div></div><div style="text-align:right"><b>${rp(r.nom)}</b><div>${r.batal ? "DIBATALKAN" : `<input type="checkbox" style="width:auto" data-tfc="${r.id}" data-cid="${esc(c.id)}" ${(D[c.id].meta.tfCek || {})[r.id] ? "checked" : ""}> Sudah dicek`}</div></div></label>`).join("") || '<div class="kosong">Tidak ada TF masuk pada tanggal ini</div>'}</div>`);
+  $("isi").querySelectorAll("[data-tfc]").forEach(x => x.onchange = async () => {
+    const c = CABANG.find(v => v.id === x.dataset.cid), m = D[c.id].meta, baru = Object.assign({}, m.tfCek);
+    if (x.checked) baru[x.dataset.tfc] = Date.now(); else delete baru[x.dataset.tfc];
+    try { if (!DEMO) await setDoc(doc(db, (c.prefix || "") + "kasir_meta", "utama"), { k_tfCek: JSON.stringify(baru) }, { merge: true }); m.tfCek = baru; toast("Tersimpan"); }
+    catch (e) { console.error(e); x.checked = !x.checked; toast("Gagal menyimpan"); }
+  });
+}
+
 function vCek() {
   ckBersih(); ckPasang();
   const f = F.cek, P = F.cekP, hs = hariRentang(f.a, f.b);
@@ -1600,6 +1647,7 @@ function vCek() {
   CK.masuk = false;
   if (CK.paksa || html !== CK.last) { const y = window.scrollY; $("isi").innerHTML = html; CK.last = html; if (window.scrollY !== y) window.scrollTo(0, y); }
   CK.paksa = false; ckSegarSemua(); ckFilterUI();
+  tfMasukCek(ids, f.a, f.b);
 }
 
 /* --- Bantuan --- */
