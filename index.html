@@ -1875,7 +1875,7 @@ const BLOK_SETELAH_BATAS=true; // true = submit ditolak setelah batas jam; false
 const CABANG=["Cabang 1","Cabang 2","Cabang 3"];
 // Pilihan tujuan pembayaran FastPay
 const FASTPAY_JENIS=["BPJS","Bayar listrik bulanan","Bayar WiFi","Bayar pajak","Bayar PDAM"];
-const KEY="officedika_kasir_v2";
+const KEY="officedika_kasir_v2"+(sessionStorage.getItem("noval_prefix")||"");
 let S={platform:PLATFORM[0],saldo:{...SALDO_AWAL},trx:[],laporan:[],modal:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 (function(){var t="light";try{t=localStorage.getItem("noval_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}document.documentElement.dataset.theme=t;try{var m0=document.querySelector('meta[name=theme-color]');if(m0&&t==="dark")m0.content="#0a0a0b"}catch(e){}try{var h=localStorage.getItem("noval_sb");if(h==="1"&&innerWidth>900)document.body.classList.add("sbhide")}catch(e){}})();
@@ -2903,7 +2903,7 @@ const status=(t,ok)=>{st.style.display=ok===false?"block":"none";st.style.color=
 
 const LOKAL=["tema","temaV","grad","gradV","kolaps","pin","user","users","shiftAktif","shiftTgl","platform"];
 // Awalan nama koleksi untuk cabang ini. Cabang pertama dikosongkan; cabang baru isi misalnya "dika2_"
-const PREFIX_CABANG = "";
+const PREFIX_CABANG = sessionStorage.getItem("noval_prefix") || "";  // diisi dari cabang akun yang login
 const KOL={
   trx:{c:PREFIX_CABANG+"kasir_trx",id:x=>String(x.id),urut:(p,q)=>q.id-p.id},
   laporan:{c:PREFIX_CABANG+"kasir_laporan",id:x=>x.tgl+"_"+x.shift,urut:(p,q)=>(q.tgl+" "+(q.jam||""))>(p.tgl+" "+(p.jam||""))?1:-1},
@@ -2992,7 +2992,7 @@ function terapkan(){
 async function migrasi(){
   if(migJalan) return; migJalan=true;
   const punya=(S.trx&&S.trx.length)||(S.laporan&&S.laporan.length)||(S.absen&&S.absen.length);
-  if(!punya){
+  if(!punya && !PREFIX_CABANG){
     try{
       const o=await getDoc(LAMA);   // data lama (1 dokumen besar)
       if(o.exists()){ const r=JSON.parse(o.data().json); LOKAL.forEach(k=>delete r[k]); Object.assign(S,r); }
@@ -3041,13 +3041,13 @@ function pilihJaga(user){
   const f = "width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border-radius:12px;background:#1b1c20;color:#fff;border:1px solid #333;font:inherit";
   d.innerHTML = `<div style="width:100%;max-width:340px;color:#fff;background:#111214;border:1px solid #2a2b30;border-radius:20px;padding:24px">
     <h3 style="margin:0 0 16px">Siapa yang jaga?</h3>
-    <label style="color:#fff!important">Nama</label><select id="jgN" style="${f}"><option value="">Pilih nama</option><option>Noval</option><option>Sita</option></select>
+    <label style="color:#fff!important">Nama</label><input id="jgN" list="jgL" placeholder="Pilih atau ketik nama" autocomplete="off" style="${f}"><datalist id="jgL">${PREFIX_CABANG ? "" : "<option>Noval</option><option>Sita</option>"}</datalist>
     <label style="color:#fff!important">Shift</label><select id="jgS" style="${f}">${SHIFTS.map(x=>`<option value="${x.n}">Shift ${x.n} (${x.a}–${x.b})</option>`).join("")}</select>
     <button id="jgB" type="button" style="${f};margin:0;background:#c6f24e;color:#111;font-weight:800;border:0">Mulai</button></div>`;
   document.body.appendChild(d);
   document.getElementById("jgS").value = shiftNow().n;
   document.getElementById("jgB").onclick = () => {
-    const nama = document.getElementById("jgN").value; if (!nama) { document.getElementById("jgB").textContent = "Pilih nama dulu"; return; }
+    const nama = document.getElementById("jgN").value.trim(); if (!nama) { document.getElementById("jgB").textContent = "Pilih nama dulu"; return; }
     const p = { uid: user.uid, tgl: today(), nama, shift: document.getElementById("jgS").value };
     try{ sessionStorage.setItem("noval_jaga", JSON.stringify(p)); }catch(e){}
     d.remove(); pakaiJaga(p); catatJaga(nama, p.shift);
@@ -3104,10 +3104,19 @@ const gayaBawah = document.createElement("style");
 gayaBawah.textContent = "#lgout,aside#side#side #panduan{display:none!important}html[data-theme] body aside#side#side :is(#themeBtn,#panduan,.g-tema,.g-bantuan,.tools){display:none!important}html body aside#side #sideTema,html body aside#side #sideKeluar{display:flex!important;flex-shrink:0;order:98!important}html body aside#side #sideTema{margin-top:auto!important}html body aside#side #sideKeluar{order:99!important}";
 document.head.appendChild(gayaBawah);
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   // akun utama (email biasa) -> otomatis ke halaman Pusat; akun kasir (username@akun.officenoval.app) tetap di sini
   // tambahkan ?kasir di alamat kalau akun utama ingin membuka aplikasi kasir
   if (user && (user.email || "").toLowerCase() === EMAIL_PUSAT && !new URLSearchParams(location.search).has("kasir")) { location.replace("pusat.html?v=2"); return; }
+  if (user) {   // cocokkan data dengan cabang milik akun ini
+    let px = "";
+    const em = (user.email || "").toLowerCase();
+    if (em.endsWith("@" + DOMAIN_AKUN)) {
+      try { const a = await getDoc(doc(db, "akun_cabang", em.split("@")[0])); px = (a.exists() && a.data().prefix) || ""; }
+      catch (e) { document.documentElement.classList.add("siap"); toast("Gagal membaca cabang akun. Cek internet lalu refresh.", true); return; }
+    }
+    if (px !== PREFIX_CABANG) { sessionStorage.setItem("noval_prefix", px); location.reload(); return; }
+  }
   setTimeout(() => document.documentElement.classList.add("siap"), 0); // buka layar setelah akun selesai dicek
   if (user) { lg.style.display = "none"; out.style.display = "block"; mulaiSinkron(); jagaAkun(user); namaOtomatis(user); }
   else { lg.style.display = "flex"; out.style.display = "none"; jagaAkun(null); }

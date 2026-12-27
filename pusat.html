@@ -371,7 +371,7 @@ setTimeout(function(){
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { runTransaction, getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getDoc, runTransaction, getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth, initializeAuth, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
@@ -849,6 +849,7 @@ function vSaldo() {
 F.kc = { mode: "", id: "", tgl: "", d: null };
 function vCabang() {
   const k = F.kc, c = CABANG.find(x => x.id === k.id);
+  if (!c || !k.mode || (k.mode !== "lihat" && k.mode !== "edit")) { $("aksiX").innerHTML = `<button class="btn sm" id="bTambahCab">+ Tambah Cabang</button>`; $("bTambahCab").onclick = tambahCabang; }
   if (k.mode === "lihat" && c) return vCabangLihat(c);
   if (k.mode === "edit" && c) return vCabangEdit(c);
   vCabangDaftar();
@@ -917,6 +918,23 @@ function vCabangEdit(c) {
       c.nama = nama; Object.assign(D[c.id].meta, baru); toast("Tersimpan"); document.activeElement.blur(); kembaliCab();
     } catch (e) { toast("Gagal menyimpan, cek internet"); }
   };
+}
+async function muatCabang() {
+  try { const s = await getDoc(doc(db, "kasir_meta", "cabang")); CABANG = DAFTAR_CABANG.concat((s.exists() && s.data().daftar) || []); }
+  catch (e) { console.error(e); toast("Daftar cabang gagal dimuat, refresh halaman"); }
+}
+async function tambahCabang() {
+  const nama = (prompt("Nama cabang baru:") || "").trim(); if (!nama) return;
+  if (CABANG.some(c => c.nama.toLowerCase() === nama.toLowerCase())) return toast("Nama cabang sudah ada");
+  if (DEMO) return toast("Mode contoh: tidak disimpan");
+  const id = "c" + Date.now().toString(36);
+  try {
+    await runTransaction(db, async tx => {
+      const ref = doc(db, "kasir_meta", "cabang"), s = await tx.get(ref);
+      tx.set(ref, { daftar: ((s.exists() && s.data().daftar) || []).concat({ id, nama, prefix: id + "_" }) });
+    });
+    location.reload();
+  } catch (e) { console.error(e); toast(e.code === "permission-denied" ? "Ditolak aturan keamanan Firebase" : "Gagal menambah cabang"); }
 }
 function vCabangDaftar() {
   $("sub").textContent = CABANG.length + " cabang";
@@ -1754,11 +1772,11 @@ if (DEMO) isiDemo();
 else {
   const app = initializeApp(firebaseConfig); db = getFirestore(app); auth = initializeAuth(app, { persistence: browserSessionPersistence });
   let jalan = false;
-  onAuthStateChanged(auth, u => {
+  onAuthStateChanged(auth, async u => {
     if (!u || (u.email || "").toLowerCase() !== EMAIL_PUSAT) { location.replace("index.html"); return; }
     $("splash").hidden = true; $("login").hidden = !!u; $("app").hidden = !u;
     $("akun").textContent = u ? (u.email || "Akun") : ""; $("pAkun").hidden = !u;
-    if (u && !jalan) { jalan = true; gambarRail(); mulaiData(); render(); }
+    if (u && !jalan) { jalan = true; await muatCabang(); gambarRail(); mulaiData(); render(); }
     if (!u) { jalan = false; }
   });
   $("fLogin").onsubmit = async e => {
