@@ -372,7 +372,7 @@ setTimeout(function(){
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDoc, runTransaction, getFirestore, doc, collection, query, where, documentId, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, initializeAuth, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, initializeAuth, browserSessionPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 window.__siap = true; document.getElementById("muat").hidden = true;
 if (new URLSearchParams(location.search).has("demo")) document.getElementById("splash").hidden = true;
@@ -974,6 +974,32 @@ async function buatAkun() {
   }
   render();
 }
+function gantiPassword(a) {
+  const o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px";
+  o.innerHTML = `<div class="card" style="max-width:340px;width:100%"><h3>Ganti Password</h3><p class="mu" style="margin:0 0 12px">Akun ${esc(a.nama)} (${esc(a.username)})</p>
+  <label>Password lama</label><input data-f="lama" autocapitalize="none" autocomplete="off" spellcheck="false">
+  <label style="margin-top:12px">Password baru</label><input data-f="baru" placeholder="Min. 6 karakter" autocapitalize="none" autocomplete="off" spellcheck="false">
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn gh sm" data-x="0">Batal</button><button class="btn sm" data-x="1">Simpan</button></div></div>`;
+  const tombol = o.querySelector('[data-x="1"]');
+  o.querySelector('[data-x="0"]').onclick = () => o.remove();
+  tombol.onclick = async () => {
+    const lama = o.querySelector('[data-f="lama"]').value, baru = o.querySelector('[data-f="baru"]').value;
+    if (!lama) return toast("Isi password lama");
+    if (baru.length < 6) return toast("Password baru minimal 6 karakter");
+    if (DEMO) { o.remove(); return toast("Mode demo: password tidak diubah"); }
+    tombol.disabled = true;
+    try {
+      sekunder = sekunder || initializeApp(firebaseConfig, "sekunder");
+      const a2 = getAuth(sekunder), cr = await signInWithEmailAndPassword(a2, a.email || a.username + "@" + DOMAIN_AKUN, lama);
+      try { await updatePassword(cr.user, baru); } finally { await signOut(a2); }
+      o.remove(); toast("Password " + a.nama + " sudah diganti");
+    } catch (e) {
+      console.error(e); tombol.disabled = false;
+      toast(["auth/invalid-credential", "auth/wrong-password"].includes(e.code) ? "Password lama salah" : e.code === "auth/too-many-requests" ? "Terlalu banyak percobaan, coba lagi nanti" : "Gagal mengganti password");
+    }
+  };
+  document.body.appendChild(o);
+}
 function vAkun() {
   const f = F.ak, now = Date.now(), tgl = hariIni();
   $("sub").textContent = f.form ? "" : (urutAkun().length + 1) + " akun terdaftar";
@@ -997,12 +1023,13 @@ function vAkun() {
   const baris = urutAkun().map((a, i) => { const c = CABANG.find(x => x.id === a.cabang), on = c && st(c.id), nonaktif = a.aktif === false;
     return `<tr><td>${i + 2}</td><td><span style="display:inline-flex;gap:8px;align-items:center"><span class="av" style="width:28px;height:28px">${esc((a.nama || "?").slice(0, 2).toUpperCase())}</span><b>${esc(a.nama)}</b></span></td><td><code>${esc(a.username)}</code></td><td><span class="tag">${esc(c ? c.nama : a.cabang)}</span></td>
     <td><span class="chip ${nonaktif ? "warn" : "ok"}">${nonaktif ? "Nonaktif" : "Aktif"}</span><div class="mu" style="margin-top:4px">${on && !nonaktif ? "● Online" : "○ Sudah logout"}</div></td>
-    <td style="white-space:nowrap"><button class="ib" data-j="${esc(a.username)}" title="${nonaktif ? "Aktifkan" : "Nonaktifkan"}">${ic(nonaktif ? "main" : "jeda")}</button> <button class="ib" data-o="${esc(a.username)}" title="Paksa logout">${ic("out")}</button> <button class="ib bad" data-h="${esc(a.username)}" title="Hapus akun">${ic("hapus")}</button></td></tr>`; }).join("");
+    <td style="white-space:nowrap"><button class="ib" data-j="${esc(a.username)}" title="${nonaktif ? "Aktifkan" : "Nonaktifkan"}">${ic(nonaktif ? "main" : "jeda")}</button> <button class="btn gh sm" data-p="${esc(a.username)}">Ganti PW</button> <button class="ib" data-o="${esc(a.username)}" title="Paksa logout">${ic("out")}</button> <button class="ib bad" data-h="${esc(a.username)}" title="Hapus akun">${ic("hapus")}</button></td></tr>`; }).join("");
   $("isi").innerHTML = `<div class="card" style="padding:0"><div class="scroll"><table style="min-width:640px"><thead><tr><th>No</th><th>Nama</th><th>Username</th><th>Cabang</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
   <tr><td>1</td><td><b>Owner</b> <span class="tag">OWNER</span></td><td class="mu">disembunyikan</td><td>Semua cabang</td><td><span class="chip ok">Aktif</span></td><td></td></tr>${baris}</tbody></table></div></div>
   <p class="mu" style="margin-top:10px">Online = ada transaksi dalam 30 menit terakhir. Nonaktif dan paksa logout dibaca oleh web kasir cabang.</p>`;
   const ubahAkun = (u, d, msg) => simpanAkun(u, d).then(() => { toast(msg); render(); }).catch(e => { console.error(e); toast("Gagal menyimpan"); });
   $("isi").querySelectorAll("[data-j]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.j], mati = a.aktif !== false; konfirmasi(`${mati ? "Nonaktifkan" : "Aktifkan"} ${esc(a.nama)}?`, () => ubahAkun(a.username, { aktif: !mati, paksaKeluar: mati ? Date.now() : a.paksaKeluar || 0 }, mati ? "Akun dinonaktifkan" : "Akun diaktifkan")); });
+  $("isi").querySelectorAll("[data-p]").forEach(b => b.onclick = () => gantiPassword(AKUN[b.dataset.p]));
   $("isi").querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.o]; konfirmasi(`Paksa logout ${esc(a.nama)}?`, () => ubahAkun(a.username, { paksaKeluar: Date.now() }, "Perintah logout dikirim")); });
   $("isi").querySelectorAll("[data-h]").forEach(b => b.onclick = () => { const a = AKUN[b.dataset.h]; konfirmasi(`Hapus akun ${esc(a.nama)}? Login Firebase-nya tetap ada sampai dihapus di Firebase Console.`, async () => { try { delete AKUN[a.username]; if (!DEMO) await deleteDoc(doc(db, "akun_cabang", a.username)); toast("Akun dihapus"); } catch (e) { console.error(e); toast("Gagal menghapus"); } render(); }); });
 }
