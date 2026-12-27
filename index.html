@@ -2911,6 +2911,11 @@ const KOL={
   absen:{c:PREFIX_CABANG+"kasir_absen",id:x=>String(x.id),urut:(p,q)=>p.id-q.id}
 };
 const META = doc(db,PREFIX_CABANG+"kasir_meta","utama"), LAMA = doc(db,"kasir","data");
+// nama cabang untuk Transfer Alternatif diambil dari Kelola Cabang
+getDoc(doc(db,"kasir_meta","cabang")).then(d=>{
+  let L=(d.exists()&&d.data().daftar)||[]; if(!L.some(c=>!c.prefix)) L=[{nama:"Office Noval",prefix:""}].concat(L);
+  const lain=L.filter(c=>(c.prefix||"")!==PREFIX_CABANG).map(c=>c.nama); if(lain.length) CABANG.splice(0,CABANG.length,...lain);
+}).catch(e=>console.error(e));
 const sk = {meta:{},trx:{},laporan:{},absen:{},log:{}};    // yang terakhir diketahui ada di cloud
 const jauh = {meta:{},trx:{},laporan:{},absen:{},log:{}};  // data terbaru dari cloud
 const awal = new Set();
@@ -3482,118 +3487,4 @@ if(t)Object.keys(N).reverse().forEach(function(k){var b=document.createElement("
 var s="ungu";try{s=localStorage.getItem("noval_konsep")||s}catch(e){}pakai(s)}
 addEventListener("storage",function(e){if(e.key=="noval_konsep")pakai(e.newValue)});
 document.readyState=="loading"?addEventListener("DOMContentLoaded",mulai):mulai()})();</script>
-<style>
-#tfDlg{border:1px solid var(--line);border-radius:16px;padding:20px;width:min(400px,92vw);max-height:90vh;box-sizing:border-box;background:var(--card);color:var(--text)}
-#tfDlg::backdrop{background:rgba(0,0,0,.6)}
-#tfDlg h3{margin:0;font-size:18px}#tfDlg h4{margin:18px 0 4px;font-size:14px}
-#tfDlg .sub{margin:4px 0 8px;font-size:13px;opacity:.75}
-#tfDlg label{display:block;margin:10px 0 4px;font-size:13px}
-#tfDlg :is(input,select){display:block;width:100%;box-sizing:border-box;height:44px;margin:0}
-#tfDlg .aksi{display:flex;gap:8px}#tfDlg .aksi button{min-height:44px}
-#tfDlg .baris{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
-#tfDlg .baris small{display:block;opacity:.7;margin-top:2px}#tfDlg .baris b:last-child{white-space:nowrap}
-</style>
-<script type="module">
-import { getFirestore, doc, getDoc, runTransaction, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-const rp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
-const me = () => sessionStorage.getItem("noval_prefix") || "";
-const meta = p => doc(getFirestore(), p + "kasir_meta", "utama");
-const baca = (d, k, x) => d && d["k_" + k] ? JSON.parse(d["k_" + k]) : x;
-const el = (t, teks) => { const e = document.createElement(t); if (teks) e.textContent = teks; return e; };
-async function daftar() {
-  const s = await getDoc(doc(getFirestore(), "kasir_meta", "cabang")), L = (s.exists() && s.data().daftar) || [];
-  return L.some(c => !c.prefix) ? L : [{ nama: "Office Noval", prefix: "" }].concat(L);
-}
-export async function kirimTf(dari, ke, rekDari, rekKe, nom, ket) {
-  if (dari.prefix === ke.prefix) throw Error("Cabang tujuan harus berbeda");
-  if (!(nom > 0) || !Number.isInteger(nom)) throw Error("Isi nominal dengan benar");
-  await runTransaction(getFirestore(), async tx => {
-    const a = (await tx.get(meta(dari.prefix))).data(), b = (await tx.get(meta(ke.prefix))).data();
-    const sa = baca(a, "saldo"), sb = baca(b, "saldo");
-    if (!sa || !(rekDari in sa)) throw Error("Rekening sumber tidak ditemukan");
-    if (!sb || !(rekKe in sb)) throw Error("Rekening tujuan tidak ditemukan");
-    if (Number(sa[rekDari]) < nom) throw Error("Saldo tidak cukup");
-    sa[rekDari] = Number(sa[rekDari]) - nom; sb[rekKe] = Number(sb[rekKe]) + nom;
-    const r = { id: Date.now(), dari: dari.nama, ke: ke.nama, kp: ke.prefix, dp: dari.prefix, rekDari, rekKe, nom, ket, oleh: (typeof S !== "undefined" && S.user) || "" };
-    const isi = (d, s) => ({ k_saldo: JSON.stringify(s), k_tfCabang: JSON.stringify([r].concat(baca(d, "tfCabang", [])).slice(0, 100)) });
-    tx.set(meta(dari.prefix), isi(a, sa), { merge: true });
-    tx.set(meta(ke.prefix), isi(b, sb), { merge: true });
-  });
-}
-export async function batalTf(r) {
-  await runTransaction(getFirestore(), async tx => {
-    const a = (await tx.get(meta(r.dp))).data(), b = (await tx.get(meta(r.kp))).data();
-    const A = baca(a, "tfCabang", []), B = baca(b, "tfCabang", []), x = A.find(v => v.id === r.id), y = B.find(v => v.id === r.id);
-    if (!x || !y) throw Error("Data transfer tidak ditemukan");
-    if (x.batal) throw Error("Sudah dibatalkan");
-    if (me() !== r.dp) throw Error("Hanya pengirim yang bisa membatalkan");
-    if (Date.now() - r.id > 3e5) throw Error("Lewat 5 menit, minta Pusat");
-    if (baca(b, "tfCek", {})[r.id]) throw Error("Sudah dicek, minta Pusat");
-    const sa = baca(a, "saldo"), sb = baca(b, "saldo");
-    if (!sa || !sb || !(r.rekDari in sa) || !(r.rekKe in sb)) throw Error("Rekening tidak ditemukan");
-    if (Number(sb[r.rekKe]) < r.nom) throw Error("Saldo penerima tidak cukup");
-    sa[r.rekDari] = Number(sa[r.rekDari]) + r.nom; sb[r.rekKe] = Number(sb[r.rekKe]) - r.nom;
-    x.batal = y.batal = { waktu: Date.now(), oleh: (typeof S !== "undefined" && S.user) || "Kasir" };
-    tx.set(meta(r.dp), { k_saldo: JSON.stringify(sa), k_tfCabang: JSON.stringify(A) }, { merge: true });
-    tx.set(meta(r.kp), { k_saldo: JSON.stringify(sb), k_tfCabang: JSON.stringify(B) }, { merge: true });
-  });
-}
-async function buka() {
-  const d = el("dialog");
-  d.id = "tfDlg";
-  d.innerHTML = `<h3>TF Antar Cabang</h3><p class="sub">Terpisah dari TF online pelanggan.</p><form>
-  <label>Cabang tujuan</label><select name="ke" required></select><label>Dari rekening</label><select name="a" required></select>
-  <label>Ke rekening</label><select name="b" required></select><label>Nominal (Rp)</label><input name="n" inputmode="numeric" required>
-  <label>Keterangan</label><input name="k" maxlength="80"><p role="alert" style="min-height:20px;margin:8px 0"></p>
-  <div class="aksi"><button type="button" class="btn gh">Tutup</button><button class="btn" style="flex:1" disabled>Kirim</button></div></form><h4>Riwayat</h4><div></div>`;
-  document.body.appendChild(d); d.showModal();
-  const f = d.querySelector("form"), pesan = d.querySelector("[role=alert]"), tbl = f.querySelector("button.btn:not(.gh)");
-  let stop = () => {}, yakin = false;
-  const tutup = () => { stop(); d.close(); d.remove(); };
-  f.querySelector("[type=button]").onclick = tutup; d.oncancel = tutup;
-  const rek = async (sel, p) => { sel.length = 0; const s = baca((await getDoc(meta(p))).data(), "saldo", {}); Object.keys(s).forEach(k => sel.add(new Option(k + (p === me() ? " · " + rp(s[k]) : ""), k))); };
-  try {
-    const L = await daftar(), saya = L.find(c => c.prefix === me()), lain = L.filter(c => c !== saya);
-    if (!saya || !lain.length) throw Error("Belum ada cabang lain");
-    lain.forEach(c => f.ke.add(new Option(c.nama, c.prefix)));
-    await rek(f.a, me()); await rek(f.b, f.ke.value); tbl.disabled = false;
-    f.ke.onchange = () => rek(f.b, f.ke.value);
-    f.oninput = e => { if (e.target === f.n) { const v = f.n.value.replace(/\D/g, ""); f.n.value = v ? Number(v).toLocaleString("id-ID") : ""; } yakin = false; tbl.textContent = "Kirim"; };
-    stop = onSnapshot(meta(me()), s => {
-      const h = d.lastElementChild; h.textContent = "";
-      const L = baca(s.data(), "tfCabang", []).slice(0, 15);
-      if (!L.length) h.appendChild(el("p", "Belum ada transfer"));
-      L.forEach(r => {
-        const keluar = r.dari === saya.nama, row = el("div"), kiri = el("div"); row.className = "baris";
-        kiri.append(el("b", keluar ? "KELUAR ke " + r.ke : "MASUK dari " + r.dari), el("small", new Date(r.id).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })));
-        const kanan = el("b", (keluar ? "− " : "+ ") + rp(r.nom)); row.append(kiri, kanan); h.appendChild(row);
-        if (r.batal) { kiri.append(el("small", "DIBATALKAN oleh " + r.batal.oleh)); kanan.style.textDecoration = "line-through"; }
-        else if (keluar && r.dp === me() && Date.now() - r.id <= 3e5) {
-          const x = el("button", "Batalkan"); x.type = "button"; x.className = "btn gh"; kiri.append(x);
-          x.onclick = async () => {
-            if (x.textContent === "Batalkan") { x.textContent = "Yakin batalkan?"; return; }
-            x.disabled = true;
-            try { if (!navigator.onLine) throw Error("Tidak ada internet"); await batalTf(r); x.remove(); pesan.textContent = "Dibatalkan ✓"; await rek(f.a, me()); }
-            catch (e) { x.disabled = false; x.textContent = "Batalkan"; pesan.textContent = e.code === "permission-denied" ? "Ditolak aturan keamanan Firebase" : e.message; }
-          };
-        }
-      });
-    });
-    f.onsubmit = async e => {
-      e.preventDefault();
-      const ke = lain.find(c => c.prefix === f.ke.value), nom = Number(f.n.value.replace(/[.\s]/g, ""));
-      if (!yakin) { yakin = true; tbl.textContent = `Yakin? ${rp(nom)} ke ${ke.nama}`; return; }
-      tbl.disabled = true; pesan.textContent = "Mengirim…";
-      try {
-        if (!navigator.onLine) throw Error("Tidak ada internet");
-        await kirimTf(saya, ke, f.a.value, f.b.value, nom, f.k.value.trim());
-        pesan.textContent = "Terkirim ✓"; f.n.value = ""; await rek(f.a, me());
-      } catch (x) { pesan.textContent = x.code === "permission-denied" ? "Ditolak aturan keamanan Firebase" : x.message; }
-      yakin = false; tbl.textContent = "Kirim"; tbl.disabled = false;
-    };
-  } catch (x) { pesan.textContent = x.message; }
-}
-const t = document.getElementById("themeBtn");
-if (t) { const b = el("button"); b.type = "button"; b.className = "nav"; b.id = "tfCabBtn"; b.title = "Transfer Antar Cabang"; b.innerHTML = "<span>⇄</span><b>TF Antar Cabang</b>"; b.onclick = buka; t.before(b); }
-</script>
 </body></html>
