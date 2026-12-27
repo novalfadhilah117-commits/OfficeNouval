@@ -539,7 +539,7 @@ const MENU = [
   ["laporan", "Laporan Shift", "LAPORAN"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"], ["riwayat", "Riwayat Transaksi"],
   ["rekening", "Cek per Rekening", "PENGECEKAN"], ["cek", "Pengecekan Server"],
   ["akun", "Kelola Akun", "MANAJEMEN"], ["cabang", "Kelola Cabang"], ["saldo", "Tambah Saldo Bank"], ["transfer", "Transfer Online"], ["absensi", "Absensi"],
-  ["warna", "Tema Kasir", "TEMA"], ["bantuan", "Panduan Penggunaan"]
+  ["warna", "Tema Warna", "TEMA"], ["bantuan", "Panduan Penggunaan"]
 ];
 function vRingkasan() {
   const t = hariIni(), R = CABANG.map(c => ({ c, r: rekap(c.id) }));
@@ -1610,10 +1610,9 @@ const WARNA = [
 ];
 const warnaCab = () => "biru";
 function vWarna() {
-  $("sub").textContent = "Aplikasi kasir semua cabang memakai tema Hijau Hitam.";
-  const pakai = n => CABANG.filter(c => warnaCab(c) === n).length;
-  $("isi").innerHTML = `<div class="card"><h3>${ic("warna")}Tema Aplikasi Kasir</h3><div class="wp">${WARNA.map(([k, n, a, b, c]) => `<div class="wk ${pakai(k) === CABANG.length ? "on" : ""}" ><div class="pv" style="${a}"><i style="${b};flex:1.6"></i><i style="${c};flex:1"></i></div><b>${n}${pakai(k) === CABANG.length ? '<span class="chip ok">Dipakai</span>' : pakai(k) ? `<span class="chip warn">${pakai(k)} cabang</span>` : ""}</b><div class="mu" style="margin-top:3px">${pakai(k) === CABANG.length ? "Sedang dipakai semua cabang" : "Klik untuk terapkan ke semua cabang"}</div></div>`).join("")}</div></div>
-  <div class="card" style="margin-top:12px"><h3>Status per cabang</h3>${CABANG.map(c => `<div class="row2"><span>${esc(c.nama)}</span><span class="mu">${esc((WARNA.find(w => w[0] === warnaCab(c)) || ["", warnaCab(c)])[1])}</span></div>`).join("")}</div>`;
+  const N = window.TEMA || {}, k0 = window.temaAktif ? window.temaAktif() : "ungu";
+  $("sub").textContent = "Pilih warna tampilan. Halaman login ikut warna yang dipilih.";
+  $("isi").innerHTML = `<div class="card"><h3>${ic("warna")}Pilihan Tema</h3><div class="wp">${Object.entries(N).map(([k, [n, a, b]]) => `<button type="button" class="wk ${k === k0 ? "on" : ""}" data-warnak="${k}" aria-pressed="${k === k0}" onclick="pilihTema('${k}')" style="text-align:left;color:inherit;font:inherit;cursor:pointer"><div class="pv" style="background:#15151b"><i style="background:${a};flex:1.6"></i><i style="background:${b};flex:1"></i></div><b>${n} <em style="font-style:normal">${k === k0 ? "✓" : ""}</em></b></button>`).join("")}</div></div>`;
 }
 
 const bukaBantuan = {};
@@ -1634,7 +1633,7 @@ function vBantuan() {
     ["cek", "Pengecekan", "Cocokkan transaksi tiap cabang dengan laporan shift. Pilih jenis transaksi, cabang, dan rentang tanggal, lalu tekan <b>Filter</b>. Hasil dikelompokkan per tanggal: buka cabang, lalu Shift Pagi, Shift Sore, atau Gabungan Harian, dan klik judul jenis transaksi untuk melihat tabelnya. Centang <b>Sesuai</b> atau <b>Tidak Sesuai</b> di tiap baris (atau pakai <b>Semua Sesuai</b> / <b>Semua Tidak</b>), isi Keterangan bila perlu, lalu tekan <b>Simpan</b> pada kelompok itu atau <b>Simpan semua</b> di bar bawah. Perubahan yang belum disimpan ditandai garis oranye di barisnya. Hasil bisa diunduh CSV atau dicetak."],
     ["sun", "Mode Siang / Malam", "Ikon matahari / bulan di menu kiri bawah mengganti tema terang atau gelap. Pilihan tersimpan di perangkat ini."],
     ["panel", "Menu Samping", "Tombol paling atas di menu kiri menampilkan nama menu atau menyembunyikannya (<b>Sembunyikan menu</b>). Pilihanmu diingat di perangkat ini."],
-    ["warna", "Tema Kasir", "Semua cabang memakai satu tema kasir, yaitu <b>Hijau Hitam</b>."]
+    ["warna", "Tema Warna", "Pilih Biru Samudra, Ungu Senja, atau Arang Tembaga."]
   ];
   const semua = () => B.every((_, i) => bukaBantuan[i]);
   $("isi").innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">${ic("bantuan")}Panduan Lengkap untuk Pusat</h3><button class="btn gh sm" id="gAll"></button></div>
@@ -1904,24 +1903,23 @@ html[data-theme][data-theme][data-theme] body .gc>.card.cab:only-child>.mini{gri
 html[data-theme][data-theme][data-theme] body .gc>.card.cab:only-child>.ft{grid-column:3;grid-row:3;align-self:end}
 }
 </style>
-<style>html[data-konsep=tembaga][data-theme=light] .nv{background:none!important;color:#8a3f1d!important;-webkit-text-fill-color:#8a3f1d!important}</style>
 <script id="konsepWarna">(function(){
-var M={"samudra": {"1b1233": "0b1b33", "110b22": "071224", "fbf7ff": "f2f6ff", "fb923c": "f5c451", "c3b5e0": "a9bbda", "6d28d9": "1d4ed8", "be185d": "22d3ee", "ffd7a8": "f5c451", "261a47": "12264a", "46327a": "21407a", "c4b5fd": "7dd3fc", "f9a8d4": "5eead4", "fdba74": "f5c451", "2a1206": "23170a", "21163f": "102140", "7c3aed": "2563eb", "ec4899": "22d3ee"}, "tembaga": {"1b1233": "bfc3cc", "110b22": "121419", "fbf7ff": "f7f5f2", "fb923c": "e8935a", "c3b5e0": "2a1508", "6d28d9": "1c1f26", "be185d": "8a3f1d", "ffd7a8": "ffd2ae", "261a47": "262a33", "46327a": "3a404c", "c4b5fd": "f0a36b", "f9a8d4": "93c5fd", "fdba74": "f7c59f", "2a1206": "2a1508", "21163f": "22262e", "7c3aed": "f7c59f", "ec4899": "e8935a"}},N={samudra:["Biru Samudra","#1D4ED8","#F5C451"],ungu:["Ungu Senja","#6D28D9","#FB923C"],tembaga:["Arang Tembaga","#8A3F1D","#E8935A"]},H=document.documentElement,A=[],now="ungu";
+var M={"samudra": {"1b1233": "0b1b33", "110b22": "071224", "fbf7ff": "f2f6ff", "fb923c": "f5c451", "c3b5e0": "a9bbda", "6d28d9": "1d4ed8", "be185d": "22d3ee", "ffd7a8": "f5c451", "261a47": "12264a", "46327a": "21407a", "c4b5fd": "7dd3fc", "f9a8d4": "5eead4", "fdba74": "f5c451", "2a1206": "23170a", "21163f": "102140", "7c3aed": "2563eb", "ec4899": "22d3ee"}, "tembaga": {"140d26": "17181d", "2a1a52": "1c1f26", "21163f": "22262e", "2d1f54": "2e333d", "1b1233": "14161b", "46327a": "3a404c", "fbf7ff": "f7f5f2", "c3b5e0": "bfc3cc", "d3c4f2": "d5d8de", "5a3f99": "4a515f", "f5f1fc": "f7f5f2", "eee8fa": "efebe6", "ddd2f2": "e0dad3", "211638": "1f2229", "655a80": "5d616b", "3b1d73": "262a33", "4c1d95": "262a33", "2e1065": "14161b", "6d28d9": "a0522d", "7c3aed": "a0522d", "be185d": "6b3a2a", "fb923c": "e8935a", "fdba74": "f7c59f", "fed7aa": "ffd2ae", "2a1206": "2a1508"}},N={samudra:["Biru Samudra","#1D4ED8","#F5C451"],ungu:["Ungu Senja","#6D28D9","#FB923C"],tembaga:["Arang Tembaga","#8A3F1D","#E8935A"]},H=document.documentElement,A=[],now="ungu";
 function h2(r,g,b){r/=255;g/=255;b/=255;var x=Math.max(r,g,b),n=Math.min(r,g,b),l=(x+n)/2,d=x-n,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=x==r?((g-b)/d+6)%6:x==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
 function rgb(h,s,l){var a=s*Math.min(l,1-l);return[0,8,4].map(function(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))})}
 function hex(c){return c.map(function(v){return(256+v).toString(16).slice(1)}).join("")}
-function conv(x,k){x=x.toLowerCase();if(M[k][x])return M[k][x];var c=h2.apply(0,[0,2,4].map(function(i){return parseInt(x.substr(i,2),16)})),h=c[0],s=c[1],l=c[2];
+function conv(x,k){x=x.toLowerCase();if(M[k]&&M[k][x])return M[k][x];var c=h2.apply(0,[0,2,4].map(function(i){return parseInt(x.substr(i,2),16)})),h=c[0],s=c[1],l=c[2];
 if(h<235||h>345||s<.08||l>.995)return x;
 if(k=="samudra")return hex(rgb(217,s,l));
-return hex(l<.3||l>.82?rgb(l>.82?30:222,Math.min(s,.15),l):s<.45?rgb(222,.08,l):rgb(19,Math.min(s,.65),l*.8))}
+return hex(l<.3||l>.82?rgb(l>.82?30:222,Math.min(s,.15),l):s<.45?rgb(222,.08,l):rgb(19,Math.min(s,.6),l*.85));}
 function ubah(t,k){return t.replace(/(#|%23)([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])/gi,function(m,p,v){var f=v.length==3?v.replace(/./g,"$&$&"):v,o=conv(f,k);return o==f.toLowerCase()?m:p+o})
 .replace(/(rgba?\(|--acr:\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,function(m,p,r,g,b){var o=conv(hex([+r,+g,+b]),k);return p+[0,2,4].map(function(i){return parseInt(o.substr(i,2),16)}).join(",")})}
 function pakai(k){if(!N[k])k="ungu";now=k;H.dataset.konsep=k;A.forEach(function(a){a[0].textContent=k=="ungu"?a[1]:ubah(a[1],k)});
-document.querySelectorAll("#pilihWarna button").forEach(function(b){var on=b.dataset.k==k;b.style.outline=on?"2px solid #fff":"0";b.setAttribute("aria-pressed",on)})}
+document.querySelectorAll("[data-warnak]").forEach(function(b){var on=b.dataset.warnak==k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);var t=b.querySelector("em");if(t)t.textContent=on?"✓":""})}
+function pilih(k){try{localStorage.setItem("noval_konsep",k)}catch(e){}pakai(k)}
+window.pilihTema=pilih;window.TEMA=N;window.temaAktif=function(){return now};
 function mulai(){document.querySelectorAll("style").forEach(function(e){A.push([e,e.textContent])});
-var d=document.createElement("div");d.id="pilihWarna";d.style.cssText="position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:100000;display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(15,15,20,.75)";
-Object.keys(N).forEach(function(k){var b=document.createElement("button");b.type="button";b.dataset.k=k;b.title=b.ariaLabel=N[k][0];b.style.cssText="width:28px;height:28px;border:0;border-radius:50%;cursor:pointer;outline-offset:2px;background:linear-gradient(135deg,"+N[k][1]+" 50%,"+N[k][2]+" 50%)";b.onclick=function(){try{localStorage.setItem("noval_konsep",k)}catch(e){}pakai(k)};d.appendChild(b)});
-document.body.appendChild(d);var s="ungu";try{s=localStorage.getItem("noval_konsep")||s}catch(e){}pakai(s)}
+var s="ungu";try{s=localStorage.getItem("noval_konsep")||s}catch(e){}pakai(s)}
 addEventListener("storage",function(e){if(e.key=="noval_konsep")pakai(e.newValue)});
 document.readyState=="loading"?addEventListener("DOMContentLoaded",mulai):mulai()})();</script>
 </body>
