@@ -433,6 +433,8 @@ const IKON = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   panah: '<path d="M6 9l6 6 6-6"/>',
   warna: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.3.2-2.8 1.8-2.8H18a3 3 0 0 0 3-3C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+  ringkasan: '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+  rekening: '<path d="M4 5h16M4 10h16M4 15h10M4 20h10"/>',
   panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
   hp: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   kartu: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
@@ -532,10 +534,23 @@ const LABEL_ST = { sesuai: "sesuai", selisih: "ada selisih", belum: "belum dikir
 
 /* ====== TAMPILAN ====== */
 const MENU = [
-  ["dashboard", "Monitor"], ["laporan", "Laporan"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"],
-  ["riwayat", "Riwayat Transaksi"], ["akun", "Kelola Akun"], ["cabang", "Cabang"], ["saldo", "Saldo Bank"],
-  ["transfer", "Transfer Online"], ["cek", "Pengecekan"], ["absensi", "Absensi"], ["warna", "Tema Kasir"], ["bantuan", "Bantuan"]
+  ["dashboard", "Dashboard", "DASHBOARD"], ["ringkasan", "Ringkasan"],
+  ["laporan", "Laporan Shift", "LAPORAN"], ["rekap", "Rekap Semua Cabang"], ["bulanan", "Laporan Bulanan"], ["riwayat", "Riwayat Transaksi"],
+  ["rekening", "Cek per Rekening", "PENGECEKAN"], ["cek", "Pengecekan Server"],
+  ["akun", "Kelola Akun", "MANAJEMEN"], ["cabang", "Kelola Cabang"], ["saldo", "Tambah Saldo Bank"], ["transfer", "Transfer Online"], ["absensi", "Absensi"],
+  ["warna", "Tema Kasir", "TEMA"], ["bantuan", "Panduan Penggunaan"]
 ];
+function vRingkasan() {
+  const t = hariIni(), R = CABANG.map(c => ({ c, r: rekap(c.id) }));
+  function rekap(id) { const L = trxList(id).filter(x => x.tgl === t); return { n: L.length, nom: L.reduce((s, x) => s + (x.nominal || 0), 0), adm: L.reduce((s, x) => s + (x.admin || 0), 0) }; }
+  $("isi").innerHTML = `<div class="card"><div class="scroll"><table><thead><tr><th>Cabang</th><th class="r">Transaksi</th><th class="r">Nominal</th><th class="r">Admin</th></tr></thead><tbody>${R.map(x => `<tr><td>${esc(x.c.nama)}</td><td class="r">${x.r.n}</td><td class="r">${rp(x.r.nom)}</td><td class="r">${rp(x.r.adm)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function vRekening() {
+  const t = hariIni(), G = {};
+  CABANG.forEach(c => trxList(c.id).filter(x => x.tgl === t && x.sumber).forEach(x => { const k = c.nama + "|" + x.sumber, g = G[k] || (G[k] = { c: c.nama, s: x.sumber, n: 0, nom: 0 }); g.n++; g.nom += x.nominal || 0; }));
+  const A = Object.values(G);
+  $("isi").innerHTML = `<div class="card"><h3>Transaksi hari ini per rekening</h3><div class="scroll"><table><thead><tr><th>Cabang</th><th>Rekening</th><th class="r">Transaksi</th><th class="r">Nominal</th></tr></thead><tbody>${A.map(g => `<tr><td>${esc(g.c)}</td><td>${esc(g.s)}</td><td class="r">${g.n}</td><td class="r">${rp(g.nom)}</td></tr>`).join("") || '<tr><td colspan="4" class="mu">Belum ada transaksi hari ini</td></tr>'}</tbody></table></div></div>`;
+}
 let layar = "dashboard";
 const F = {   // pilihan filter tiap halaman
   lap: { cab: "", tgl: hariIni(), shift: "Harian" },
@@ -545,16 +560,16 @@ const F = {   // pilihan filter tiap halaman
   lapTampil: false, rekapTampil: false
 };
 
-let railBuka = false; try { railBuka = localStorage.getItem("pusat_rail") === "1"; } catch (e) { }
+let railBuka = innerWidth >= 1100; try { if (innerWidth >= 1100) railBuka = localStorage.getItem("pusat_rail2") !== "0"; } catch (e) { }
 function gambarRail() {
   $("rail").classList.toggle("lebar", railBuka);
   $("rail").innerHTML = `<div class="rh"><div class="logo"></div><span class="rt">Office<i class="nv">Noval</i><small>Web Pusat</small></span></div><button id="bRail" class="rtg" title="${railBuka ? "Sembunyikan menu" : "Tampilkan menu"}" aria-label="Menu samping">${ic("panel")}<span>${railBuka ? "Sembunyikan menu" : "Tampilkan menu"}</span></button>` +
-    MENU.map(([k, n]) => `<button data-v="${k}" title="${n}" aria-label="${n}" class="${k === layar ? "on" : ""}">${ic(k)}<span>${n}</span></button>`).join("") +
+    MENU.map(([k, n, g]) => (g ? `<div class="gl">${g}</div>` : "") + (k === "warna" ? `<button id="bTema" title="Ganti tema">${ic(document.documentElement.dataset.theme === "dark" ? "sun" : "moon")}<span>${document.documentElement.dataset.theme === "dark" ? "Siang" : "Malam"}</span></button>` : "") + `<button data-v="${k}" title="${n}" aria-label="${n}" class="${k === layar ? "on" : ""}">${ic(k)}<span>${n}</span></button>`).join("") +
     '<div class="sp"></div>' +
-    `<button id="bTema" title="Ganti tema" aria-label="Ganti tema">${ic(document.documentElement.dataset.theme === "dark" ? "sun" : "moon")}<span>Siang / Malam</span></button>` +
-    (DEMO ? "" : `<button id="bKeluar" title="Keluar" aria-label="Keluar">${ic("out")}<span>Keluar</span></button>`);
+    `<div class="adm"><i class="logo"></i><span>Server Admin</span></div>` +
+    (DEMO ? "" : `<button id="bKeluar" title="Keluar" aria-label="Keluar">${ic("out")}<span>Logout</span></button>`);
   $("rail").querySelectorAll("[data-v]").forEach(b => b.onclick = () => buka(b.dataset.v));
-  $("bRail").onclick = () => { railBuka = !railBuka; try { localStorage.setItem("pusat_rail", railBuka ? "1" : "0"); } catch (e) { } gambarRail(); };
+  $("bRail").onclick = () => { railBuka = !railBuka; try { localStorage.setItem("pusat_rail2", railBuka ? "1" : "0"); } catch (e) { } gambarRail(); };
   $("bTema").onclick = () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = t; try { localStorage.setItem("pusat_tema", t) } catch (e) { }
@@ -568,7 +583,7 @@ const optCab = (cur, semua) => (semua ? `<option value="Semua">Semua Cabang</opt
 const sel = (cur, arr) => arr.map(([v, n]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(n)}</option>`).join("");
 
 function render() {
-  const fn = { dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang, rekap: vRekap, akun: vAkun, transfer: vTransfer, cek: vCek, absensi: vAbsensi, warna: vWarna, bantuan: vBantuan }[layar];
+  const fn = { ringkasan: vRingkasan, rekening: vRekening, dashboard: vDashboard, laporan: vLaporan, bulanan: vBulanan, riwayat: vRiwayat, saldo: vSaldo, cabang: vCabang, rekap: vRekap, akun: vAkun, transfer: vTransfer, cek: vCek, absensi: vAbsensi, warna: vWarna, bantuan: vBantuan }[layar];
   const ae = document.activeElement;
   if (ae && /^(INPUT|SELECT)$/.test(ae.tagName) && layar !== "dashboard") return;   // jangan ganggu saat sedang mengisi filter
   $("judul").textContent = layar === "dashboard" ? "Monitor Semua Cabang" : (MENU.find(m => m[0] === layar) || ["", ""])[1]; $("aksiX").innerHTML = "";
@@ -615,7 +630,7 @@ function chipSt(id, tgl, sh) {
 function kartuCabang(c, r, tgl) {
   const ada = r.L.length > 0;
   const SEG = [["multi", "#f59e0b"], ["tf", "#6c9518"], ["tt", "#c9f250"], ["fp", "#facc15"], ["qasir", "#2dd4bf"]], bar = `<div class="sb">${SEG.filter(([k]) => r[k] > 0).map(([k, w]) => `<i style="flex:${r[k]};background:${w}"></i>`).join("") || '<i style="flex:1;background:var(--card2)"></i>'}</div>`;
-  return `<div class="card cab">${D[c.id].meta.foto ? `<img class="fotoc" src="${esc(D[c.id].meta.foto)}" alt="">` : ""}
+  return `<div class="card cab">${D[c.id].meta.foto ? `<img class="fotoc" src="${esc(D[c.id].meta.foto)}" alt="">` : `<div class="fotoc ph">${esc(c.nama)}</div>`}
     <div class="hd"><div style="display:flex;gap:10px;align-items:center"><span class="av">${esc(c.nama.slice(0, 2).toUpperCase())}</span><div><h4>${esc(c.nama)}</h4><div class="mu">${["Pagi", "Sore"].map(n => { const j = D[c.id].meta["jaga_" + n]; return n + ": " + esc(j && j.tgl === hariIni() ? j.nama : "-"); }).join(" · ")}</div></div></div><span class="chip ${ada ? "ok" : "mu2"}">${ada ? "Sedang berjalan" : "Belum ada transaksi"}</span></div>
     <div class="tu"><div><div class="mu">Total uang</div><div class="tot" style="margin:2px 0 0">${rp(r.totalUang)}</div></div><div style="text-align:right"><div class="mu">Modal</div><b>${rp(r.modal)}</b></div></div>${bar}
     <div class="mini"><div>Trx Multi<b>${r.multi}</b></div><div>Trx TF<b>${r.tf}</b></div><div>Trx Tarik Tunai<b>${r.tt}</b></div>
@@ -1755,21 +1770,62 @@ html[data-theme][data-theme][data-theme]{--bg:#17181b;--g1:#17181b;--g2:#17181b;
 html[data-theme=light][data-theme][data-theme]{--bg:#f6f7f4;--g1:#f6f7f4;--g2:#f6f7f4;--tc:#f6f7f4;--side:#fff;--card:#fff;--card2:#f0f1ed;--inp:#fff;--pop:#fff;--line:#e0e2dc;--text:#1e1f24;--mute:#62656e;--bgfill:#f6f7f4}
 html[data-theme][data-theme][data-theme] body{background:var(--bg)!important}
 html[data-theme][data-theme][data-theme] .card{box-shadow:none!important}
-html[data-theme][data-theme][data-theme] .g2,html[data-theme][data-theme][data-theme] .g5{grid-template-columns:1fr!important;gap:0}
-html[data-theme][data-theme][data-theme] .g2>.glass,html[data-theme][data-theme][data-theme] .g2>.card.or{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-html[data-theme][data-theme][data-theme] .g2>.glass::before,html[data-theme][data-theme][data-theme] .g2>.glass::after{display:none!important}
-html[data-theme][data-theme][data-theme] .g2>.glass :is(.big,b){color:var(--text)!important;text-shadow:none!important}
-html[data-theme][data-theme][data-theme] .g2>.glass .mu,html[data-theme][data-theme][data-theme] .g2>.card.or .mu{color:var(--mute)!important}
-html[data-theme][data-theme][data-theme] .g2>.glass{border-radius:12px 12px 0 0!important}
-html[data-theme][data-theme][data-theme] .g2>.card.or{border-top:0!important;border-radius:0 0 12px 12px!important;flex-direction:row!important;justify-content:space-between!important;align-items:center;padding-top:12px!important;padding-bottom:12px!important}
-html[data-theme][data-theme][data-theme] .g2>.card.or .big{font-size:20px!important;color:var(--text)!important;order:2}
-html[data-theme][data-theme][data-theme] .g5{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-html[data-theme][data-theme][data-theme] .g5>.stat{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:12px 16px!important}
-html[data-theme][data-theme][data-theme] .g5>.stat:last-child{border-bottom:0!important}
-html[data-theme][data-theme][data-theme] .g5>.stat b{font-size:17px;color:var(--text)}
 html[data-theme][data-theme][data-theme] .chip.k1{background:#14532d!important;color:#bbf7d0!important}
 html[data-theme][data-theme][data-theme] .chip.k2{background:#713f12!important;color:#fde68a!important}
 html[data-theme][data-theme][data-theme] .chip.k3{background:#7f1d1d!important;color:#fecaca!important}
+</style>
+<style id="temaHijau">
+html[data-theme][data-theme][data-theme]{--bg:#06140f;--g1:#06140f;--g2:#06140f;--tc:#06140f;--bgfill:#06140f;--side:#0d3325;--card:#0d261c;--card2:#143628;--inp:#0a2017;--pop:#0d261c;--line:#1f4a37;--text:#f1faf4;--mute:#9fc3b0}
+html[data-theme=light][data-theme][data-theme]{--bg:#eef6f0;--g1:#eef6f0;--g2:#eef6f0;--tc:#eef6f0;--bgfill:#eef6f0;--side:#0d3325;--card:#fff;--card2:#e6f2ea;--inp:#fff;--pop:#fff;--line:#cfe3d6;--text:#10271c;--mute:#56705f}
+html[data-theme][data-theme][data-theme] body aside:is(aside){background:linear-gradient(180deg,#11432f,#0a271c)!important;--text:#f1faf4;--mute:#b4d6c3;--line:#2a5b45;color:#f1faf4}
+html[data-theme][data-theme][data-theme] body .g2>.glass.glass{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b7a4b,#10a866)!important;border:0!important;border-radius:16px!important;color:#fff!important}
+html[data-theme][data-theme][data-theme] body .g2>.glass.glass::after{content:""!important;display:block!important;position:absolute!important;pointer-events:none;width:300px!important;height:300px!important;right:30px!important;top:25px!important;left:auto!important;bottom:auto!important;border-radius:50%!important;background:transparent!important;border:34px solid rgba(198,242,78,.85);box-shadow:inset 0 0 0 26px #0f9a5e,inset 0 0 0 54px rgba(110,231,183,.8);opacity:.7}
+html[data-theme][data-theme][data-theme] body .g2>.glass.glass>*{position:relative;z-index:1}
+html[data-theme][data-theme][data-theme] body .g2>.glass.glass :is(small,b,.big,.mu){color:#fff!important}
+html[data-theme][data-theme][data-theme] body .g2>.card.or{background:linear-gradient(135deg,#d8fb6e,#b5e62f)!important;border:0!important;border-radius:16px!important}
+html[data-theme][data-theme][data-theme] body .g2>.card.or :is(.big,.mu){color:#10271c!important}
+html[data-theme][data-theme][data-theme] body .g2>.card.or .big{font-size:44px!important}
+html[data-theme][data-theme][data-theme] body .stat{border-radius:14px}
+html[data-theme][data-theme][data-theme] body .gc{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html[data-theme][data-theme][data-theme] body .card.cab{border-top:5px solid #c6f24e!important}
+html[data-theme][data-theme][data-theme] body .mini div.hl{background:#0f8f57!important;color:#fff!important}
+html[data-theme][data-theme][data-theme] body .mini div.hl b{color:#fff!important}
+</style>
+<style id="menuDika">
+html[data-theme][data-theme][data-theme] body #rail#rail{background:linear-gradient(180deg,#14573d,#0d3a29)!important;padding:10px 0 10px 8px!important;gap:3px!important;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;border:0!important;border-radius:0 18px 18px 0!important}
+html[data-theme][data-theme][data-theme] body #rail#rail .rh{flex:none;margin:0 8px 4px 0}
+html[data-theme][data-theme][data-theme] body #rail#rail button{flex:none!important;height:36px!important;min-height:36px!important;margin:0 8px 0 0!important;border:0!important;box-shadow:none!important;color:#fff!important;border-radius:999px!important}
+html[data-theme][data-theme][data-theme] body #rail#rail button:not(.on){background:transparent!important}
+html[data-theme][data-theme][data-theme] body #rail#rail button:hover:not(.on){background:rgba(255,255,255,.1)!important}
+html[data-theme][data-theme][data-theme] body #rail#rail #bRail{border:2px solid rgba(198,242,78,.7)!important;margin-bottom:6px!important}
+html[data-theme][data-theme][data-theme] body #rail#rail button.on{background:var(--bg)!important;color:var(--text)!important;margin-right:0!important;border-radius:999px 0 0 999px!important}
+html[data-theme][data-theme][data-theme] body #rail#rail button.on svg{color:#84b51c}
+html[data-theme][data-theme][data-theme] body #rail#rail .gl{flex:none;font-size:11px;font-weight:800;color:#b4d6c3;padding:10px 10px 3px}
+html[data-theme][data-theme][data-theme] body #rail#rail:not(.lebar) .gl{font-size:0;height:1px;padding:0;margin:6px 14px 6px 6px;background:rgba(255,255,255,.25)}
+html[data-theme][data-theme][data-theme] body #rail#rail .adm{flex:none;display:flex;align-items:center;gap:8px;margin:auto 8px 0 0;padding:10px 6px 4px;border-top:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px}
+html[data-theme][data-theme][data-theme] body #rail#rail .adm .logo{width:28px;height:28px;flex:none;border-radius:50%}
+html[data-theme][data-theme][data-theme] body #rail#rail:not(.lebar) .adm span{display:none}
+html[data-theme][data-theme][data-theme] body #rail#rail .sp{display:none}
+</style>
+<style id="ukuranDesktop">
+@media(min-width:1100px){
+html[data-theme][data-theme][data-theme] body #rail#rail.lebar{width:240px!important;min-width:240px!important;flex:0 0 240px!important}
+html[data-theme][data-theme][data-theme] body main{max-width:none!important;padding:20px 28px 36px!important}
+html[data-theme][data-theme][data-theme] body .g2{grid-template-columns:minmax(0,2fr) minmax(0,1.25fr)!important;gap:14px!important}
+html[data-theme][data-theme][data-theme] body .g2>.card{min-height:200px}
+html[data-theme][data-theme][data-theme] body .g5{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+html[data-theme][data-theme][data-theme] body .gc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html[data-theme][data-theme][data-theme] body .card.cab .fotoc{display:block;width:100%!important;max-width:none!important;margin:0 0 10px!important;height:120px;object-fit:cover;border-radius:10px;box-sizing:border-box}
+html[data-theme][data-theme][data-theme] body .card.cab .fotoc.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b7a4b,#14573d);color:#d8fb6e;font-weight:800;font-size:20px}
+}
+@media(min-width:1600px){html[data-theme][data-theme][data-theme] body .gc{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:1099px){.card.cab .fotoc.ph{display:none}}
+</style>
+<style id="modeTerang">
+html[data-theme=light][data-theme][data-theme] body #rail#rail button.on,html[data-theme=light][data-theme][data-theme] body #rail#rail button.on span{color:#10271c!important}
+@media(min-width:1100px) and (max-width:1599px){html[data-theme][data-theme][data-theme] body .gc{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}}
+html[data-theme=light][data-theme][data-theme] body:not(#fk):not(#fk2) #rail#rail .rh :is(.nbt,.rt){color:#fff!important}
+html[data-theme=light][data-theme][data-theme] body:not(#fk):not(#fk2) #rail#rail .rh small{color:#b4d6c3!important}
 </style>
 </body>
 </html>
