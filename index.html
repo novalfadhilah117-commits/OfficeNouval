@@ -1872,7 +1872,7 @@ const BLOK_SETELAH_BATAS=true; // true = submit ditolak setelah batas jam; false
 /* ============================================== */
 
 // Daftar cabang untuk Transfer Alternatif: ganti dengan nama cabang yang sebenarnya
-const CABANG=["Cabang 1","Cabang 2","Cabang 3"];
+const CABANG=[];  // diisi dari Kelola Cabang setelah login
 // Pilihan tujuan pembayaran FastPay
 const FASTPAY_JENIS=["BPJS","Bayar listrik bulanan","Bayar WiFi","Bayar pajak","Bayar PDAM"];
 const KEY="officedika_kasir_v2"+(sessionStorage.getItem("noval_prefix")||"");
@@ -2911,11 +2911,6 @@ const KOL={
   absen:{c:PREFIX_CABANG+"kasir_absen",id:x=>String(x.id),urut:(p,q)=>p.id-q.id}
 };
 const META = doc(db,PREFIX_CABANG+"kasir_meta","utama"), LAMA = doc(db,"kasir","data");
-// nama cabang untuk Transfer Alternatif diambil dari Kelola Cabang
-getDoc(doc(db,"kasir_meta","cabang")).then(d=>{
-  let L=(d.exists()&&d.data().daftar)||[]; if(!L.some(c=>!c.prefix)) L=[{nama:"Office Noval",prefix:""}].concat(L);
-  const lain=L.filter(c=>(c.prefix||"")!==PREFIX_CABANG).map(c=>c.nama); if(lain.length) CABANG.splice(0,CABANG.length,...lain);
-}).catch(e=>console.error(e));
 const sk = {meta:{},trx:{},laporan:{},absen:{},log:{}};    // yang terakhir diketahui ada di cloud
 const jauh = {meta:{},trx:{},laporan:{},absen:{},log:{}};  // data terbaru dari cloud
 const awal = new Set();
@@ -3016,6 +3011,13 @@ function lanjut(){
 
 let mulai1=false;
 function mulaiSinkron(){
+  // nama cabang untuk Transfer Alternatif diambil dari Kelola Cabang (setelah login)
+  onSnapshot(doc(db,"kasir_meta","cabang"), d=>{
+    let L=(d.exists()&&d.data().daftar)||[]; if(!L.some(c=>!c.prefix)) L=[{nama:"Office Noval",prefix:""}].concat(L);
+    CABANG.splice(0,CABANG.length,...L.filter(c=>(c.prefix||"")!==PREFIX_CABANG).map(c=>c.nama));
+    const el=document.getElementById("cabang");
+    if(el){ const v=el.value; el.replaceChildren(new Option("-- Pilih Cabang --",""),...CABANG.map(n=>new Option(n,n))); el.value=CABANG.includes(v)?v:""; }
+  }, e=>console.error("Daftar cabang gagal dimuat:",e));
   if(mulai1) return; mulai1=true;
   const gagal = e => { console.error("Firebase error:", e); status("Tidak tersambung (cek Rules)", false); };
   Object.keys(KOL).forEach(k=>{
