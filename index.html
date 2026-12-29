@@ -3026,7 +3026,7 @@ async function salinKeCabang(part){
       if(pre===PREFIX_CABANG)continue;
       const r=doc(db,pre+"kasir_trx",i), b=writeBatch(db);
       if(pre===tujuan){
-        b.set(r,{json:JSON.stringify({...t,platform:"Transfer Bank",masuk:true,dariPrefix:PREFIX_CABANG,cabang:"",kasir:"Dari "+asal,ket:("Dari "+asal+" "+(t.ket||"")).trim(),cs:""}),t:Date.now()});
+        b.set(r,{json:JSON.stringify({...t,platform:"Transfer Bank",masuk:true,dariPrefix:PREFIX_CABANG,cabang:"",kasir:"Dari "+asal,ket:("Dari "+asal+" "+(t.ket||"")).trim(),cs:""}),t:Date.now(),dari:PREFIX_CABANG});
       }else{
         const d=await getDoc(r); if(!d.exists())continue;
         const x=JSON.parse(d.data().json); if(!x.masuk||x.dariPrefix!==PREFIX_CABANG)continue;
