@@ -1947,7 +1947,7 @@ const RW_TAB=[["Transfer","Transfer",["Transfer Bank"]],["Tarik Tunai","Tarik Tu
 let histOpen={};
 function rRiwTrx(){
   const el=$("iRecent");if(!el)return;
-  const base=trxShift().filter(t=>!["OUT","OUT Lainnya","UM"].includes(t.platform));
+  const base=trxShift().filter(t=>!["OUT","OUT Lainnya","UM","Transfer Alternatif"].includes(t.platform));
   const WAJIB=["Transfer Bank","Transfer Alternatif","FastPay","Tarik Tunai"];
   const mu="font-size:12px;color:var(--mute);margin-top:4px;line-height:1.55";
   const rowFn=t=>{
@@ -2109,11 +2109,12 @@ function simpanJml(p){
 
 // dir=1 menerapkan efek transaksi ke saldo, dir=-1 membatalkannya
 function applySaldo(t,dir){
-  if(POTONG_SALDO.includes(t.platform)&&t.sumber in S.saldo)S.saldo[t.sumber]-=dir*t.nominal;
+  if(!t.masuk&&POTONG_SALDO.includes(t.platform)&&t.sumber in S.saldo)S.saldo[t.sumber]-=dir*t.nominal;
 }
 let editId=null;
 function editBank(id){
   const t=S.trx.find(x=>x.id===id);if(!t)return;
+  if(t.masuk)return toast("Kiriman dari cabang lain, hanya pengirim yang bisa mengubah");
   if(terkunci(t.shift))return kunciMsg(t.shift);
   editId=id;S.platform=t.platform;closeMod();show("input");
   setSel("sumber",t.sumber);setSel("tujuan",t.tujuan);$("cabang").value=t.cabang||"";
@@ -2239,7 +2240,7 @@ function hitungLaporan0(sh){
     {k:"OUT Lainnya",v:sum(L,["OUT Lainnya"]),p:["OUT Lainnya"],d:1},
     {k:"UM",v:sum(L,["UM"]),p:["UM"],d:1}
   ];
-  const total=L.reduce((s,t)=>s+efekKas(t),0),qris=L.filter(t=>t.metode==="QRIS"&&!["OUT","OUT Lainnya","UM"].includes(t.platform)).reduce((s,t)=>s+t.nominal+t.admin,0);
+  const total=L.reduce((s,t)=>s+efekKas(t),0),qris=L.filter(t=>t.metode==="QRIS"&&!["OUT","OUT Lainnya","UM","Transfer Alternatif"].includes(t.platform)).reduce((s,t)=>s+t.nominal+t.admin,0);
   const shn=sh||shiftNow().n;
   const cnt={c_tt:cntOf(L,["Tarik Tunai"]),c_multi:jmlOf("Multi",shn),c_qasir:jmlOf("Qasir",shn)};
   return {L,rows,total,tb,qris,cnt};
@@ -2360,6 +2361,7 @@ S.trx.forEach(t=>{if(t.platform==="FastPay")t.admin=0});S.kes=S.kes||{};
 S.akhir=S.akhir||{pec:{},bank:{},catat:""};
 // Efek transaksi ke uang tunai di laci
 function efekKas(t){
+  if(t.platform==="Transfer Alternatif")return 0;    // hanya mengirim: uang pelanggan ada di cabang tujuan
   if(TANDA[t.platform]===-1)return -t.nominal;      // Tarik Tunai, OUT, OUT Lainnya: uang keluar
   if(t.platform==="UM")return t.nominal;            // uang masuk
   return t.nominal+(t.platform==="FastPay"?0:t.admin);    // lainnya: Tunai dan QRIS sama-sama masuk laci
@@ -2942,6 +2944,7 @@ async function kirim(){
           else { const r=doc(db,KOL[k].c,i); if(j===null) b.delete(r); else b.set(r,{json:j,t:Date.now()}); }
         });
         await b.commit();
+        salinKeCabang(part).catch(e=>{console.error(e);toast(e.code==="permission-denied"?"Kiriman ke cabang tujuan ditolak Security Rules":"Kiriman ke cabang tujuan gagal");});
         part.forEach(([k,i,j])=>{ if(j===null) delete sk[k][i]; else sk[k][i]=j; });
       }
     }while(ulang);
@@ -3010,10 +3013,34 @@ function lanjut(){
 }
 
 let mulai1=false;
+// Transfer Alternatif: salin ke daftar transaksi cabang tujuan (dan hapus bila dibatalkan/diubah)
+async function salinKeCabang(part){
+  const peta=window.CAB_PREFIX||{};
+  for(const [k,i,j] of part){
+    if(k!=="trx")continue;
+    const t=j===null?null:JSON.parse(j);
+    if(t&&(t.masuk||t.platform!=="Transfer Alternatif"&&!t.pernahAlt))continue;
+    const tujuan=t&&t.platform==="Transfer Alternatif"?peta[t.cabang]:undefined;
+    const asal=Object.keys(peta).find(n=>peta[n]===PREFIX_CABANG)||"cabang lain";
+    for(const pre of Object.values(peta)){
+      if(pre===PREFIX_CABANG)continue;
+      const r=doc(db,pre+"kasir_trx",i), b=writeBatch(db);
+      if(pre===tujuan){
+        b.set(r,{json:JSON.stringify({...t,platform:"Transfer Bank",masuk:true,dariPrefix:PREFIX_CABANG,cabang:"",kasir:"Dari "+asal,ket:("Dari "+asal+" "+(t.ket||"")).trim(),cs:""}),t:Date.now()});
+      }else{
+        const d=await getDoc(r); if(!d.exists())continue;
+        const x=JSON.parse(d.data().json); if(!x.masuk||x.dariPrefix!==PREFIX_CABANG)continue;
+        b.delete(r);
+      }
+      await b.commit();
+    }
+  }
+}
 function mulaiSinkron(){
   // nama cabang untuk Transfer Alternatif diambil dari Kelola Cabang (setelah login)
   onSnapshot(doc(db,"kasir_meta","cabang"), d=>{
     let L=(d.exists()&&d.data().daftar)||[]; if(!L.some(c=>!c.prefix)) L=[{nama:"Office Noval",prefix:""}].concat(L);
+    window.CAB_PREFIX=Object.fromEntries(L.map(c=>[c.nama,c.prefix||""]));
     CABANG.splice(0,CABANG.length,...L.filter(c=>(c.prefix||"")!==PREFIX_CABANG).map(c=>c.nama));
     const el=document.getElementById("cabang");
     if(el){ const v=el.value; el.replaceChildren(new Option("-- Pilih Cabang --",""),...CABANG.map(n=>new Option(n,n))); el.value=CABANG.includes(v)?v:""; }
