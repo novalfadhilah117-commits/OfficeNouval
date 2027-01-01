@@ -480,4 +480,13 @@ $("kalender").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OfficeNoval//Absen//ID",...acara("Absen masuk",j.masuk),...acara("Absen pulang",j.pulang),"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));a.download="pengingat-absen.ics";a.click();
 };
 setInterval(()=>$("jam").textContent=new Date().toLocaleTimeString("id-ID"),1000);
-</script></body></html>
+</script><script>
+(()=>{let awal=null,ada=false;
+const ambil=()=>fetch(location.pathname+"?cek="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():null).catch(()=>null);
+async function cek(){if(ada)return;const t=await ambil();if(!t||!t.includes("</html>"))return;if(awal===null){awal=t;return}if(t===awal)return;ada=true;
+const d=document.createElement("div");d.style.cssText="position:fixed;top:12px;left:12px;right:12px;max-width:420px;margin:auto;z-index:99;background:#14284b;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 16px #0006";
+d.innerHTML='<b style="flex:1">Ada pembaruan</b><button style="width:auto;background:#eaa33f;color:#14284b">Perbarui</button>';
+d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+Date.now());document.body.appendChild(d)}
+cek();setInterval(cek,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cek()})})();
+</script>
+</body></html>
