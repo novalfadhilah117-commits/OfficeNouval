@@ -1,9 +1,10 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#0b1b33">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%2314284b%22/%3E%3Cpath%20d%3D%22M10%2010h6l13%2020h-6z%20M10%2010h5v20h-5z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M25%2010h5v20h-5z%22%20fill%3D%22%23eaa33f%22/%3E%3C/svg%3E">
+<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#14284b">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:15px "Plus Jakarta Sans",system-ui,sans-serif;background:#f4f6fb;color:#16181d;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px "IBM Plex Sans",system-ui,sans-serif;background:#f4f6fb;color:#16181d;-webkit-tap-highlight-color:transparent}
 main{max-width:440px;margin:auto;padding:18px 16px 112px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 header{display:flex;justify-content:space-between;align-items:center;min-height:44px}h2{margin:0;font-size:26px;font-weight:800}
 .logo{display:flex;align-items:center;gap:7px;font-weight:800;color:#0c2250}.logo svg{width:32px;height:32px}.logo b{color:#d98a2b}
@@ -65,9 +66,33 @@ body.pusat #pesan{left:auto;right:24px;bottom:24px}
 #navA button{font-size:11px;padding-inline:1px}
 @media(min-width:900px){#navA button{font-size:15px;padding-inline:18px}#aRekap{max-width:900px!important}}
 .cek{display:flex;align-items:center;gap:10px}.cek input{width:22px;height:22px}
+body.memuat #vAbsen,body.memuat nav{display:none!important}
+/* tema rapi: warna rata, sudut kecil, tanpa bayangan tebal */
+body{background:#eef0f3;color:#1b2330}
+h2{font-size:22px;font-weight:600}body.pusat h2{font-size:26px}
+.logo{font-weight:600;color:#14284b}.logo b{color:#a96512}
+.k,.hariK,#bulan{border:1px solid #d5dae2;border-radius:10px;box-shadow:none}
+input,select,textarea,button{border-radius:8px;border-color:#b9c1cd}
+button{background:#1d3a6b;font-weight:600}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #2f63b8}
+label{font-weight:600}
+.hero{background:#14284b;border-radius:12px;box-shadow:none}
+.atas{padding:18px 20px;gap:14px}.atas b{font-size:20px;font-weight:600}
+.av{width:52px;height:52px;border-radius:10px;font-size:22px;font-weight:600}
+.info{padding:12px 20px}
+.dua b,.waktu b{font-weight:600!important;font-variant-numeric:tabular-nums}
+.badge{border-radius:4px;font-weight:600;padding:2px 8px}
+#aksi{border-radius:8px;background:#eaa33f;color:#14284b;font-size:17px;padding:16px}
+.r,.surat{border-radius:8px}.r{background:#f3f5f8}.r img,.baris img,.baris .ph{border-radius:8px}
+#fab{border:1px solid #b9c1cd;box-shadow:0 2px 8px #0002}
+dialog{border-radius:12px}#pesan{border-radius:8px}
+.angka b{font-weight:600}.baris time{font-weight:600}
+nav button{border-radius:0;font-weight:500;border-top-width:3px}nav button.on{font-weight:600}
+@media(min-width:900px){#navA{background:#14284b}#navA button{border-radius:8px}#navA button.on{background:#fff;color:#14284b}}
+@media(min-width:900px){body.pusat header{justify-content:space-between}body.pusat header .logo{position:static;color:#14284b;font-size:20px}body.pusat #navA{padding-top:24px}}
 </style></head><body><main>
-<header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c2250"/><path d="M11 30V10h4l10 13V10" fill="none" stroke="#fff" stroke-width="4"/><path d="M25 10v20h-3" fill="none" stroke="#f8b566" stroke-width="4"/></svg><span>Office<b>Noval</b></span></span></header>
-<section id="vLogin" class="k"><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
+<header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
+<section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
 <section id="vAbsen" class="g" hidden>
 <div class="hero"><div class="atas"><span id="av" class="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
@@ -203,7 +228,7 @@ const isiJadwal=()=>{$("jadwal").innerHTML=jadwal.map((j,i)=>`<option value="${i
 const catat=d=>{const x=d.data(),a=JSON.parse(x.json);if(x.ket!==undefined)a.ket=x.ket;return a};
 const gagal=()=>pesan("Gagal membaca data. Cek internet lalu buka ulang.");
 onAuthStateChanged(auth,async user=>{
-  stop.forEach(f=>f());stop=[];R={};cabang=[];pegawai=[];tukar=[];semuaAju=[];lokasiK={};rosterKini={};document.querySelector("[data-v=vAtur]").hidden=true;stopR();document.body.classList.remove("pusat");siap=false;daftar=[];saya=null;
+  stop.forEach(f=>f());stop=[];document.body.classList.remove("memuat");R={};cabang=[];pegawai=[];tukar=[];semuaAju=[];lokasiK={};rosterKini={};document.querySelector("[data-v=vAtur]").hidden=true;stopR();document.body.classList.remove("pusat");siap=false;daftar=[];saya=null;
   $("navA").hidden=true;$("vTunggu").hidden=true;$("aHari").hidden=$("aTukar").hidden=$("aPegawai").hidden=$("aRoster").hidden=$("aRekap").hidden=$("aJadwal").hidden=true;
   $("vLogin").hidden=!!user;$("vAbsen").hidden=!user;$("vRiwayat").hidden=$("vTukar").hidden=$("vProfil").hidden=true;$("judul").textContent="Absen";document.querySelector("[data-v=vAbsen]").classList.add("on");document.querySelectorAll("[data-v]:not([data-v=vAbsen])").forEach(x=>x.classList.remove("on"));$("dlg").close();document.querySelector("nav").hidden=!user;
   if(!user)return;
@@ -229,10 +254,11 @@ $("masukAkun").onclick=async()=>{pesan("Memeriksa...");try{await signInWithEmail
 $("keluar").onclick=$("aKeluar").onclick=$("tKeluar").onclick=()=>signOut(auth);
 function pegawaiSendiri(user){
   $("vAbsen").hidden=true;document.querySelector("nav").hidden=true;$("vTunggu").hidden=false;$("tunggu").textContent="Memeriksa akun...";
-  let mulai=false;
+  let mulai=false,dimuat=false;
+  const selesai=()=>{dimuat=true;document.body.classList.remove("memuat");$("vTunggu").hidden=true};
   stop.push(onSnapshot(doc(db,"pendaftar",user.uid),s=>{
     const d=s.data()||{},ok=d.status==="disetujui";
-    $("vTunggu").hidden=ok;$("vAbsen").hidden=!ok;document.querySelector("nav").hidden=!ok;
+    $("vTunggu").hidden=ok&&dimuat;document.body.classList.toggle("memuat",ok&&!dimuat);if(ok&&!dimuat)$("tunggu").textContent="Memuat data...";$("vAbsen").hidden=!ok;document.querySelector("nav").hidden=!ok;
     if(!ok){$("vRiwayat").hidden=$("vTukar").hidden=$("vProfil").hidden=true;$("tunggu").textContent=d.status==="ditolak"?"Akunmu tidak disetujui. Hubungi pusat.":"Pendaftaran terkirim. Tunggu persetujuan pusat.";return}
     px=d.px;toko=d.toko||null;const pxs=[...new Set([d.px,...(d.lama||[])])];
     if(mulai&&(saya.px!==d.px||saya.nama!==d.nama||saya.spv!==(d.spv===true)))return location.reload();
@@ -242,7 +268,7 @@ function pegawaiSendiri(user){
     stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),j=>{if(j.exists()&&j.data().jadwal)jadwal=j.data().jadwal;isiJadwal();segarSpv()},gagal));isiJadwal();
     pantauTukar(user);pantauCabang();stop.push(onSnapshot(doc(db,"kasir_meta","pegawai_absen"),p=>{pegawai=(p.exists()&&p.data().daftar)||[];gambar();segarSpv()},()=>{}));
     const per={};
-    const pantau=c=>{if(c in per)return;per[c]=[];stop.push(onSnapshot(query(collection(db,c+"kasir_absen"),where("uid","==",user.uid)),q=>{per[c]=q.docs.map(x=>({...catat(x),kasir:saya.nama,_px:c}));daftar=Object.values(per).flat().sort((a,b)=>a.id-b.id);if(c===px)siap=!q.metadata.fromCache;gambar()},gagal))};
+    const pantau=c=>{if(c in per)return;per[c]=[];stop.push(onSnapshot(query(collection(db,c+"kasir_absen"),where("uid","==",user.uid)),q=>{per[c]=q.docs.map(x=>({...catat(x),kasir:saya.nama,_px:c}));daftar=Object.values(per).flat().sort((a,b)=>a.id-b.id);if(c===px)siap=!q.metadata.fromCache;gambar();if(c===px)selesai()},e=>{selesai();gagal(e)}))};
     pxs.forEach(pantau);pantauRoster(pantau);if(saya.spv)mulaiSpv();
   },gagal));
 }
