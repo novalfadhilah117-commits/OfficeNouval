@@ -3065,8 +3065,38 @@ function mulaiSinkron(){
 async function namaOtomatis(user){
   let p = null;
   try{ p = JSON.parse(sessionStorage.getItem("noval_jaga")); }catch(e){}
-  if (p && p.tgl === today() && p.uid === user.uid) return pakaiJaga(p);
-  pilihJaga(user);
+  if (p && !(p.tgl === today() && p.uid === user.uid)) p = null;
+  let jalan = false, stop = null;
+  const mulai = x => {
+    if (jalan) return; jalan = true; if (stop) stop();
+    ["tunggu","jg"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
+    pakaiJaga(x);
+  };
+  if (p) return mulai(p);
+  layarTunggu(user);
+  /* dashboard jalan begitu ada absen masuk (belum pulang, maks. 16 jam) */
+  stop = onSnapshot(collection(db, PREFIX_CABANG + "kasir_absen"), s => {
+    const ada = s.docs.map(d => { try{ return JSON.parse(d.data().json); }catch(e){ return null; } })
+      .filter(a => a && a.kasir && !a.pulang && Date.now() - new Date(a.masuk) < 16*3600e3)
+      .sort((x, y) => new Date(y.masuk) - new Date(x.masuk))[0];
+    if (!ada || jalan) return;
+    const x = { uid: user.uid, tgl: today(), nama: ada.kasir, shift: ada.shift };
+    try{ sessionStorage.setItem("noval_jaga", JSON.stringify(x)); }catch(e){}
+    mulai(x); catatJaga(x.nama, x.shift);
+  }, () => { const el = document.getElementById("tgInfo"); if (el) el.textContent = "Gagal membaca absen. Cek internet lalu refresh."; });
+}
+function layarTunggu(user){
+  if (document.getElementById("tunggu")) return;
+  const d = document.createElement("div"); d.id = "tunggu";
+  d.style.cssText = "position:fixed;inset:0;z-index:99997;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0813";
+  const f = "display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;font:inherit;text-align:center;text-decoration:none";
+  d.innerHTML = `<div style="width:100%;max-width:340px;color:#fff;background:#100b1a;border:1px solid #261b3f;border-radius:20px;padding:24px">
+    <h3 style="margin:0 0 8px">Absen dulu</h3>
+    <p id="tgInfo" style="color:#fff!important;margin:0 0 16px">Dashboard terbuka otomatis setelah absen masuk.</p>
+    <a href="absen.html" target="_blank" style="${f};background:#fdba74;color:#0e0a18;font-weight:800">Buka Absen</a>
+    <button id="tgM" type="button" style="${f};margin-top:10px;background:none;border:0;color:#aaa">Masuk manual (darurat)</button></div>`;
+  document.body.appendChild(d);
+  document.getElementById("tgM").onclick = () => pilihJaga(user);
 }
 function pilihJaga(user){
   if (document.getElementById("jg")) return;
@@ -3084,7 +3114,7 @@ function pilihJaga(user){
     const nama = document.getElementById("jgN").value.trim(); if (!nama) { document.getElementById("jgB").textContent = "Pilih nama dulu"; return; }
     const p = { uid: user.uid, tgl: today(), nama, shift: document.getElementById("jgS").value };
     try{ sessionStorage.setItem("noval_jaga", JSON.stringify(p)); }catch(e){}
-    d.remove(); pakaiJaga(p); catatJaga(nama, p.shift);
+    d.remove(); document.getElementById("tunggu")?.remove(); pakaiJaga(p); catatJaga(nama, p.shift);
   };
 }
 function pakaiJaga(p){
