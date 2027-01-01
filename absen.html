@@ -1,101 +1,219 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#0b1b33">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f2f6ff;color:#0b1b33}
-main{max-width:440px;margin:auto;padding:18px 16px 96px;display:grid;gap:14px}
-.k{background:#fff;border-radius:18px;padding:18px;display:grid;gap:12px}
-input,select,button{font:inherit;width:100%;padding:13px;border-radius:12px;border:1px solid #b7c6e6;background:#fff;color:inherit}
-button{background:#1d4ed8;color:#fff;border:0;font-weight:700}button:disabled{opacity:.45}
-#jam{font-size:46px;font-weight:800;text-align:center}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1b33}
-nav button{background:none;border-radius:0;opacity:.6;padding:18px}nav button.on{opacity:1;color:#f5c451}
-.r{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e3e9f7;padding-bottom:10px}.r img{width:48px;height:48px;border-radius:10px;object-fit:cover}
-[hidden]{display:none!important}
-body{background:#f3f6fb}h2{margin:4px 0}
-.g{display:grid;gap:14px}
-.hero{background:linear-gradient(160deg,#1e4488,#0c2250);color:#fff;border-radius:26px;padding:20px;display:grid;gap:14px}
-.hero b#hNama{display:block;font-size:24px}.garis{border-top:1px solid #ffffff30;padding-top:12px}
-#jam{font-size:18px;text-align:left}
-.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dua b{display:block;font-size:32px}
-#telat{color:#ffb4ab;font-size:14px}
-#aksi{background:#f8b566;color:#0c2250;padding:18px;font-size:18px;border-radius:18px}
-nav{background:#fff;border-top:1px solid #e3e9f7;padding-bottom:env(safe-area-inset-bottom)}
-nav button{color:#53627c;display:grid;justify-items:center;gap:2px;font-size:13px;padding:10px}
-nav button.on{color:#1e4488}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
-body{background:linear-gradient(#dfe9ff,#f4f7fd 320px);background-repeat:no-repeat;min-height:100vh}
-h2{color:#0c2250;font-size:28px}
-.k{box-shadow:0 6px 20px #1e448818;border:1px solid #e1e8f7}
-button{cursor:pointer}input:focus,select:focus,button:focus-visible{outline:3px solid #f8b566;outline-offset:1px}
-#masukAkun,#pTambah,#jTambah,#daftarAkun{background:linear-gradient(135deg,#2563eb,#1e4488)}
-.atas{display:flex;gap:14px;align-items:center}
-#av{width:56px;height:56px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
-.dua>div+div{border-left:1px solid #ffffff30;padding-left:14px}
-#telat:not(:empty){display:inline-block;background:#fde2e2;color:#b42318;border-radius:99px;padding:3px 10px;font-weight:700}
-#bulan{background:#fff;border-radius:18px;padding:16px;border-left:6px solid #f8b566}
-.r{background:#f5f8ff;border:0;border-radius:14px;padding:10px}
-nav{max-width:440px;margin:auto;border-radius:20px 20px 0 0;box-shadow:0 -4px 18px #1e448822}
-#navA button.on{background:#e8efff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px "Plus Jakarta Sans",system-ui,sans-serif;background:#f4f6fb;color:#16181d;-webkit-tap-highlight-color:transparent}
+main{max-width:440px;margin:auto;padding:18px 16px 112px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:44px}h2{margin:0;font-size:26px;font-weight:800}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;color:#0c2250}.logo svg{width:32px;height:32px}.logo b{color:#d98a2b}
+.g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.k{background:#fff;border:1px solid #e3e8f3;border-radius:22px;padding:18px;display:grid;gap:12px;box-shadow:0 8px 22px #1e448812}
+input,select,textarea,button{font:inherit;width:100%;padding:13px 16px;border-radius:16px;border:1px solid #c5cfe0;background:#fff;color:inherit}
+button{background:#1e4488;color:#fff;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #f8b566;outline-offset:1px}
+label{font-weight:700;display:grid;gap:6px}small{color:#5b6478}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:linear-gradient(160deg,#1e4488,#0c2250);color:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 26px #0c225040}
+.atas{display:flex;gap:16px;align-items:center;padding:22px}.atas b{display:block;font-size:24px}#sapa{color:#b9c9ea}
+.av{width:62px;height:62px;border-radius:50%;background:#ffffff25 center/cover;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:14px 22px;border-block:1px solid #ffffff26;color:#c9d6f0;font-size:14px}
+.dua{display:grid;grid-template-columns:1fr 1fr}.dua>div{padding:16px 22px;color:#b9c9ea}.dua>div+div{border-left:1px solid #ffffff26}
+.dua b{display:block;font-size:34px;font-weight:800;color:#fff;line-height:1.3}.dua b.kosong{font-size:22px;color:#b9c9ea;line-height:2}
+.badge{display:inline-block;border-radius:99px;padding:2px 11px;font-size:12px;font-weight:700;background:#eaf0fc;color:#1e4488}
+.badge.merah{background:#fde2e2;color:#b42318}.badge.hijau{background:#dcf5e4;color:#166534}
+#aksi{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 18px 18px;width:calc(100% - 36px);padding:19px;font-size:18px;background:#f8b566;color:#0c2250;border-radius:20px}
+#jam{font-variant-numeric:tabular-nums}
+#bulan{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#16181d;border:1px solid #e3e8f3;border-radius:22px;padding:18px;font-weight:400;text-align:left}
+.r{display:flex;gap:12px;align-items:center;background:#f5f8ff;border-radius:16px;padding:10px;margin-top:8px}.r img{width:50px;height:50px;border-radius:12px;object-fit:cover}.r>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.hariK{background:#fff;border:1px solid #e3e8f3;border-radius:22px;overflow:hidden}.hariK h3{margin:0;padding:15px 18px;font-size:15px;color:#0c2250}
+.baris{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid #e3e8f3}
+.baris img,.baris .ph{width:52px;height:52px;border-radius:14px;object-fit:cover}.baris .ph{background:#eef2fa;display:grid;place-items:center;color:#8a96ad}
+.baris time{font-size:20px;font-weight:800}
+.tab{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #e3e8f3}.tab b{text-align:right}
+#vProfil .tengah{justify-items:center;text-align:center}#av2{width:104px;height:104px;font-size:40px;background-color:#3f5e93;color:#fff}
+.garisB{background:#fff;color:#1e4488;border:1px solid #c5cfe0}.merahB{background:#b42318}
+#fab{position:fixed;right:max(16px,calc(50% - 204px));bottom:92px;width:auto;display:flex;gap:8px;align-items:center;background:#fff;color:#1e4488;box-shadow:0 6px 20px #0c225035;padding:16px 22px}
+dialog{border:0;border-radius:28px;padding:24px;width:min(92vw,400px)}dialog::backdrop{background:#0008}dialog form{display:grid;gap:14px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:auto;display:flex;background:#fff;border-top:1px solid #e3e8f3;padding-bottom:env(safe-area-inset-bottom)}
+nav button{display:grid;justify-items:center;gap:3px;background:none;color:#53596a;border-radius:0;padding:12px 4px 10px;font-size:12px;border-top:4px solid transparent}
+nav button.on{color:#1e4488;border-top-color:#2f5fb3}
+#pesan{position:fixed;left:16px;right:16px;bottom:96px;max-width:408px;margin:auto;background:#16181d;color:#fff;border-radius:14px;padding:12px 16px;z-index:5}#pesan:empty{display:none}
+details.r{display:block}summary{cursor:pointer}details .g{margin-top:12px}.r>.g{flex:1}
+summary{display:flex;align-items:center;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}
+.siapaR{flex:1;min-width:0;display:grid;overflow-wrap:anywhere}.kecilAv{width:42px;height:42px;font-size:18px;background:#3f5e93;color:#fff}
+.cabut{background:none;color:#b42318;padding:6px}
+.angka{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.angka .k{gap:2px;padding:14px}.angka b{font-size:30px;color:#0c2250}
+.kolom{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+@media(min-width:900px){
+body.pusat main{max-width:none;margin:0 0 0 240px;padding:28px 36px 60px;align-content:start}
+body.pusat header{justify-content:flex-start}body.pusat header .logo{position:fixed;left:24px;top:26px;z-index:3;color:#fff;font-size:18px}
+body.pusat h2{font-size:30px}
+#navA{top:0;right:auto;width:240px;margin:0;flex-direction:column;gap:6px;padding:90px 14px;border:0;background:linear-gradient(170deg,#1e4488,#0c2250)}
+#navA button{justify-items:start;color:#c9d6f0;font-size:15px;padding:14px 18px;border:0;border-radius:14px}
+#navA button.on{background:#f8b566;color:#0c2250}
+body.pusat section{max-width:1150px}
+#aPegawai:not([hidden]){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+#aPegawai>:first-child{grid-row:span 2}
+#aJadwal,#aTukar{max-width:640px!important}
+body.pusat #pesan{left:auto;right:24px;bottom:24px}
+}
+.waktu{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.dua>div{padding:16px 12px 16px 20px!important}.waktu b{font-size:32px!important}
+.hariR{display:grid;grid-template-columns:62px 1fr 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e3e8f3}.hariR select{padding:9px 8px;border-radius:12px;min-width:0}
+#aRoster:not([hidden]){max-width:640px!important}
+.gulir{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid #e3e8f3;text-align:left;white-space:nowrap}th{background:#f5f8ff;color:#0c2250}.surat{max-width:100%;max-height:260px;border-radius:12px}
+#navA button{font-size:11px;padding-inline:1px}
+@media(min-width:900px){#navA button{font-size:15px;padding-inline:18px}#aRekap{max-width:900px!important}}
+.cek{display:flex;align-items:center;gap:10px}.cek input{width:22px;height:22px}
 </style></head><body><main>
-<h2 id="judul">Absen Office Noval</h2>
+<header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0c2250"/><path d="M11 30V10h4l10 13V10" fill="none" stroke="#fff" stroke-width="4"/><path d="M25 10v20h-3" fill="none" stroke="#f8b566" stroke-width="4"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k"><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
 <section id="vAbsen" class="g" hidden>
-<div class="hero"><div class="atas"><span id="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
-<div class="garis"><span id="hTgl"></span><div id="jam"></div></div>
-<div class="dua garis"><div>Masuk<b id="hMasuk">-</b><span id="telat"></span></div><div>Pulang<b id="hPulang">-</b></div></div>
-<button id="aksi">Absen Masuk</button></div>
-<div class="k"><select id="nama" aria-label="Nama pegawai"></select><select id="jadwal" aria-label="Jadwal"></select><div id="status"></div></div>
-<div id="bulan"></div>
+<div class="hero"><div class="atas"><span id="av" class="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
+<div class="info"><span id="hTgl"></span><span id="hCabang"></span><span id="jam" hidden></span></div>
+<div class="dua"><div>Masuk<span class="waktu"><b id="hMasuk"></b><span id="telat"></span></span></div><div>Pulang<b id="hPulang"></b></div></div>
+<button id="aksi"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><span id="aksiT">Absen Masuk</span></button></div>
+<div class="k" id="kNama"><select id="nama" aria-label="Nama pegawai"></select></div><select id="jadwal" hidden></select><small id="status" hidden></small>
+<div class="k" id="kTelat" hidden><label>Keterangan telat (opsional)<input id="ket" maxlength="200" placeholder="Kenapa telat? (boleh dikosongkan)"></label><button id="simpanKet" style="width:auto;justify-self:end">Simpan</button></div>
+<button id="bulan"></button>
 <input id="foto" type="file" accept="image/*" capture="user" hidden></section>
-<section id="vRiwayat" class="k" hidden></section>
-<section id="vProfil" class="k" hidden><b id="siapa"></b><button id="keluar">Keluar dari akun</button></section>
-<section id="aHari" class="k" hidden></section>
-<section id="aPegawai" class="k" hidden><b>Daftarkan pegawai</b><input id="pNama" placeholder="Nama pegawai"><select id="pCabang" aria-label="Cabang"></select><button id="pTambah">Daftarkan</button><div id="pList"></div><b>Akun yang daftar</b><small>Pilih cabang di atas, lalu tekan Setujui.</small><div id="rList"></div></section>
-<section id="aJadwal" class="k" hidden><b>Jadwal absen</b><div id="jList"></div><input id="jNama" placeholder="Nama jadwal baru"><input id="jMasuk" type="time" aria-label="Jam masuk"><input id="jPulang" type="time" aria-label="Jam pulang"><button id="jTambah">Tambah jadwal</button><button id="aKeluar">Keluar dari akun</button></section>
+<section id="vRiwayat" class="g" hidden></section>
+<section id="vTukar" class="g" hidden><b style="font-size:19px">Pengajuanku</b><div id="tList"></div><button id="fab"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Ajukan</button></section>
+<section id="vAtur" hidden></section>
+<section id="vProfil" class="g" hidden>
+<div class="k tengah"><span id="av2" class="av">?</span><button id="gantiFoto" class="garisB" style="width:auto">Ganti foto</button><input id="fotoProfil" type="file" accept="image/*" hidden><b id="pfNama" style="font-size:24px"></b><small id="siapa"></small><span class="badge">Aktif</span></div>
+<div class="k" style="gap:0"><small><b>Pekerjaan</b></small><div id="kerja"></div></div>
+<div class="k" style="gap:0"><small><b>Jadwal kerja bulan ini</b></small><div id="roster"></div></div>
+<div class="k"><small><b>Pengingat absen</b></small><div id="ingat"></div><button id="kalender" class="garisB">Pasang pengingat di kalender</button></div>
+<button id="keluar" class="merahB">Keluar dari akun</button></section>
+<dialog id="dlg"><form method="dialog"><b style="font-size:20px">Pengajuan baru</b><label>Jenis<select id="tJenis"><option>Libur</option><option>Tukar shift</option><option>Tukar libur</option><option>Izin</option><option>Sakit</option><option>Cuti</option></select></label><label id="lDengan">Tukar dengan<select id="tDengan"></select></label><label><span id="jTgl">Tanggal</span><input id="tTgl" type="date"></label><label id="lSampai"><span id="jSampai">Sampai tanggal</span><input id="tSampai" type="date"></label><label id="lSurat">Foto surat (opsional)<input id="tSurat" type="file" accept="image/*"></label><label>Catatan<textarea id="tCatatan" rows="3" maxlength="500"></textarea></label><button type="button" id="tKirim">Ajukan</button><button class="garisB">Batal</button></form></dialog>
+<section id="aHari" class="g" hidden></section>
+<section id="aTukar" class="k" hidden><b>Pengajuan masuk</b><div id="atList"></div></section>
+<section id="aPegawai" class="g" hidden><div class="k"><b>Akun yang daftar</b><div id="rList"></div></div><div class="k"><b>Pegawai tanpa akun</b><div id="pList"></div></div><div class="k"><b>Tambah pegawai</b><input id="pNama" placeholder="Nama pegawai"><label>Konter<select id="pCabang"></select></label><label>Shift<select id="pJadwal"></select></label><label>Hari libur<select id="pLibur"></select></label><button id="pTambah">Tambah</button></div></section>
+<section id="aRoster" class="k" hidden><b>Jadwal kerja bulanan</b><label>Bulan<input id="rBulan" type="month"></label><label>Pegawai<select id="rSiapa"></select></label><div id="rHari"></div><button id="rSimpan">Simpan jadwal bulan ini</button></section>
+<section id="aRekap" class="g" hidden><div class="k"><label>Bulan<input id="kBulan" type="month"></label><div class="gulir" id="kTabel"></div><button id="kUnduh">Unduh untuk Excel</button></div><div class="k"><b>Koreksi absen</b><label>Pegawai<select id="kSiapa"></select></label><div id="kDaftar"></div></div></section>
+<section id="aJadwal" class="k" hidden><b>Jam kerja</b><div id="jList"></div><input id="jNama" placeholder="Nama jadwal baru"><input id="jMasuk" type="time" aria-label="Jam masuk"><input id="jPulang" type="time" aria-label="Jam pulang"><button id="jTambah">Tambah jadwal</button><button id="aKeluar">Keluar dari akun</button></section>
 <div id="pesan" role="status"></div></main>
-<nav hidden><button data-v="vAbsen" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Absen</button><button data-v="vRiwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2"/></svg>Riwayat</button><button data-v="vProfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c1-8 15-8 16 0"/></svg>Profil</button></nav>
-<nav id="navA" hidden><button data-a="aHari">Hari ini</button><button data-a="aPegawai">Pegawai</button><button data-a="aJadwal">Jadwal</button></nav>
+<nav hidden><button data-v="vAbsen" class="on"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Absen</button><button data-v="vRiwayat"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Riwayat</button><button data-v="vTukar"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Pengajuan</button><button data-v="vAtur" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg>Atur</button><button data-v="vProfil"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c1-8 15-8 16 0"/></svg>Profil</button></nav>
+<nav id="navA" hidden><button data-a="aHari">Dashboard</button><button data-a="aTukar">Pengajuan</button><button data-a="aRekap">Rekap</button><button data-a="aPegawai">Pegawai</button><button data-a="aRoster">Roster</button><button data-a="aJadwal">Jam kerja</button></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {getFirestore,doc,collection,getDoc,setDoc,onSnapshot,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {getFirestore,doc,collection,getDoc,setDoc,deleteDoc,onSnapshot,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {getAuth,createUserWithEmailAndPassword,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyBo9cIvfy_1qRC5T5Wvx3nNeDMdq-fSCHg",authDomain:"office-noval.firebaseapp.com",projectId:"office-noval",appId:"1:952189272601:web:305e6781d572cf88a1a088"},"absen");
 const db=getFirestore(app),auth=getAuth(app),$=i=>document.getElementById(i);
-const pad=n=>String(n).padStart(2,"0"),tgl=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=s=>s?new Date(s).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
+const pad=n=>String(n).padStart(2,"0"),tgl=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=s=>s?new Date(s).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":"):"-";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const menit=s=>{const[h,m]=s.split(":");return +h*60+ +m};
 let saya=null,px="",toko=null,daftar=[],siap=false,stop=[],kirim=false;
 let jadwal=[{nama:"Pagi",masuk:"06:30",pulang:"15:00"},{nama:"Sore",masuk:"15:00",pulang:"23:00"}];
-const pesan=t=>$("pesan").textContent=t;
+let tp;const pesan=t=>{$("pesan").textContent=t;clearTimeout(tp);if(t&&!t.endsWith("..."))tp=setTimeout(()=>$("pesan").textContent="",4000)};
+let tukar=[],tukarMati=false,namaCab="";
+const hariPanjang=d=>new Date(d).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const STATUS={menunggu:["Menunggu",""],disetujui:["Disetujui","hijau"],ditolak:["Ditolak","merah"]};
+const lencana=s=>`<span class="badge ${(STATUS[s]||STATUS.menunggu)[1]}">${(STATUS[s]||STATUS.menunggu)[0]}</span>`;
 const terbuka=()=>daftar.filter(a=>a.kasir===$("nama").value&&!a.pulang&&Date.now()-new Date(a.masuk)<72e6).pop();
-function gambar(){
-  const a=terbuka(),hari=daftar.filter(x=>x.kasir===$("nama").value&&x.tgl===tgl(new Date())).pop();
-  const x=a||hari;$("hNama").textContent=$("nama").value||"Pilih namamu";
-  $("hMasuk").textContent=hm(x&&x.masuk);$("hPulang").textContent=hm(x&&x.pulang);$("telat").textContent=x&&x.telat?"Telat "+x.telat+" menit":"";
-  const skr=new Date(),jm=skr.getHours();$("sapa").textContent="Selamat "+(jm<11?"pagi":jm<15?"siang":jm<19?"sore":"malam");
-  $("av").textContent=($("nama").value||"?")[0].toUpperCase();
-  const n=new Set(daftar.filter(y=>y.kasir===$("nama").value&&y.tgl.startsWith(tgl(skr).slice(0,7))).map(y=>y.tgl)).size;
-  $("bulan").textContent="Sudah absen "+n+" hari bulan ini";
-  $("hTgl").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  $("aksi").textContent=a?"Absen Pulang":"Absen Masuk";$("aksi").disabled=!siap||kirim||!$("nama").value;
-  $("status").textContent=!siap?"Memuat data...":hari?`Masuk ${hm(hari.masuk)}, pulang ${hm(hari.pulang)}`:"Belum absen hari ini.";
-  $("vRiwayat").innerHTML=daftar.filter(x=>x.kasir===$("nama").value).slice(-31).reverse().map(x=>`<div class="r">${x.foto?`<img src="${esc(x.foto)}" alt="">`:""}<div><b>${esc(x.tgl)}</b> ${esc(x.jadwal||x.shift)}<br>Masuk ${hm(x.masuk)}, pulang ${hm(x.pulang)}${x.telat?`, telat ${x.telat} menit`:""}</div></div>`).join("")||"Belum ada riwayat.";
+function foto(el,nama){const f=localStorage.getItem("absen_foto_"+nama);el.style.backgroundImage=f?`url(${f})`:"";el.textContent=f?"":(nama||"?")[0].toUpperCase()}
+const jadwalku=()=>jadwal[$("jadwal").value]||jadwal[0];
+let R={},stopRoster=null,dataR={};
+const stopR=()=>{if(stopRoster)stopRoster();stopRoster=null};
+const bulanLalu=d=>tgl(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7);
+const namaHari=d=>d.toLocaleDateString("id-ID",{weekday:"long"});
+function kunci(){if(saya)return saya.uid;const nm=$("nama").value,p=pegawai.find(y=>y.nama===nm&&y.px===px)||{};return p.uid||px+"|"+nm}
+const entri=d=>{const k=tgl(d);return((R[k.slice(0,7)]||{})[kunci()]||{})[k.slice(8)]||{}};
+function pantauRoster(baru){[tgl(new Date()).slice(0,7),bulanLalu(new Date())].forEach(b=>stop.push(onSnapshot(doc(db,"kasir_meta","roster_"+b),s=>{R[b]=(s.exists()&&s.data())||{};if(baru)Object.values(R[b][kunci()]||{}).forEach(e=>{if(typeof e.px==="string")baru(e.px)});gambar()},()=>{})))}
+const judulAju=t=>!t.jenis||t.jenis==="Tukar shift"?"Tukar shift dengan "+esc(t.dengan):t.jenis==="Tukar libur"?"Tukar libur dengan "+esc(t.dengan):esc(t.jenis);
+const rentang=t=>esc(t.tgl)+(t.sampai&&t.sampai!==t.tgl?(t.jenis==="Tukar libur"?" ⇄ ":" s.d. ")+esc(t.sampai):"");
+let semuaAju=[],lokasiK={},rosterKini={};
+const segarSpv=()=>{if(saya&&saya.spv){listRoster();listAju()}};
+function listAju(){
+  const data=saya?semuaAju:tukar;
+  $("atList").innerHTML=data.map(t=>{const diriku=saya&&(t.uid===saya.uid||(t.px===saya.px&&t.dengan===saya.nama));
+    return `<div class="r"><div><b>${esc(t.nama)}: ${judulAju(t)}</b><br><small>${esc(namaC(t.px))} · ${rentang(t)}${t.catatan?"<br>"+esc(t.catatan):""}</small>${t.foto?`<br><img class="surat" src="${esc(t.foto)}" alt="Foto surat">`:""}<br>${lencana(t.status)}${t.oleh?" <small>oleh "+esc(t.oleh)+"</small>":""}</div>${t.status==="menunggu"&&!diriku?`<button style="width:auto" data-id="${esc(t.id)}" data-s="disetujui">Setujui</button><button style="width:auto" class="merahB" data-id="${esc(t.id)}" data-s="ditolak">Tolak</button>`:""}</div>`}).join("")||"Belum ada pengajuan.";
 }
-const isiJadwal=()=>$("jadwal").innerHTML=jadwal.map((j,i)=>`<option value="${i}">${esc(j.nama)} (${esc(j.masuk)} - ${esc(j.pulang)})</option>`).join("");
+// ubah roster sesuai pengajuan yang disetujui
+async function terapkan(t){
+  const jenis=t.jenis||"Tukar shift";if(!["Libur","Tukar shift","Tukar libur"].includes(jenis))return;
+  const A=pegawai.find(p=>t.uid&&p.uid===t.uid)||pegawai.find(p=>p.px===t.px&&p.nama===t.nama);
+  const B=jenis==="Libur"?null:pegawai.find(p=>p.px===t.px&&p.nama===t.dengan);
+  if(!A||(jenis!=="Libur"&&!B))throw Error("pegawai tidak ditemukan");
+  for(const hariIni of jenis==="Tukar libur"?[t.tgl,t.sampai]:[t.tgl]){
+    const bln=hariIni.slice(0,7),h=hariIni.slice(8),ref=doc(db,"kasir_meta","roster_"+bln),s=await getDoc(ref),isi=(s.exists()&&s.data())||{};
+    const nyata=p=>{const e=(isi[kunciP(p)]||{})[h]||{},px2=typeof e.px==="string"?e.px:p.px;
+      return{j:e.j||(p.libur===namaHari(new Date(hariIni+"T00:00"))?"LIBUR":p.jadwal||""),px:px2,pxNama:namaC(px2),toko:e.toko||lokasiK["_"+px2]||null}};
+    const tulisan=B?{[kunciP(A)]:{[h]:nyata(B)},[kunciP(B)]:{[h]:nyata(A)}}:{[kunciP(A)]:{[h]:{...nyata(A),j:"LIBUR"}}};
+    await setDoc(ref,tulisan,{merge:true});
+  }
+}
+$("atList").onclick=async e=>{const{id,s}=e.target.dataset;if(!id)return;
+  const t=(saya?semuaAju:tukar).find(t=>t.id===id);e.target.disabled=true;pesan("Menyimpan...");
+  try{if(s==="disetujui")await terapkan(t);await setDoc(doc(db,"tukar_shift",id),{status:s,oleh:saya?saya.nama:"Master"},{merge:true});pesan("Tersimpan.")}
+  catch(x){e.target.disabled=false;pesan("Gagal menyimpan: "+(x.code||x.message))}};
+function mulaiSpv(){
+  document.querySelector("[data-v=vAtur]").hidden=false;
+  $("rBulan").value=tgl(new Date()).slice(0,7);bukaRoster();stop.push(()=>stopR());
+  stop.push(onSnapshot(doc(db,"kasir_meta","lokasi_konter"),s=>{lokasiK=(s.exists()&&s.data())||{}},()=>{}));
+  stop.push(onSnapshot(collection(db,"tukar_shift"),q=>{semuaAju=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);listAju()},gagal));
+}
+function gambar(){
+  const nm=$("nama").value,milik=daftar.filter(x=>x.kasir===nm),skr=new Date();
+  const a=terbuka(),hari=milik.filter(x=>x.tgl===tgl(skr)).pop(),x=a||hari,jm=skr.getHours();
+  $("hNama").textContent=$("pfNama").textContent=nm||"Pilih namamu";
+  $("kNama").hidden=!!saya;
+  for(const[id,v]of[["hMasuk",x&&x.masuk],["hPulang",x&&x.pulang]]){$(id).textContent=v?hm(v):"Belum";$(id).className=v?"":"kosong"}
+  $("telat").innerHTML=x&&x.telat?'<span class="badge merah">Telat</span>':"";
+  $("kTelat").hidden=!(x&&x.telat);if(document.activeElement!==$("ket"))$("ket").value=(x&&x.ket)||"";
+  $("sapa").textContent="Selamat "+(jm<11?"pagi":jm<15?"siang":jm<19?"sore":"malam");
+  foto($("av"),nm);foto($("av2"),nm);
+  const n=new Set(milik.filter(y=>y.tgl.startsWith(tgl(skr).slice(0,7))).map(y=>y.tgl)).size;
+  $("bulan").innerHTML=`<span>Sudah absen <b>${n} hari</b> bulan ini</span><b>›</b>`;
+  $("hTgl").textContent=hariPanjang(skr);$("hCabang").textContent=namaCab;
+  $("aksiT").textContent=a?"Absen Pulang":"Absen Masuk";$("aksi").disabled=!siap||kirim||!nm;
+  $("status").textContent=!siap?"Memuat data...":hari?"Absen hari ini sudah tercatat.":"Belum absen hari ini.";
+  const grup={};
+  milik.slice(-31).forEach(r=>[["Masuk",r.masuk,r.foto,r.telat],["Pulang",r.pulang,r.fotoPulang,0]].forEach(([jenis,w,f,t])=>{if(w)(grup[tgl(new Date(w))]||=[]).push({jenis,w,f,t,r})}));
+  $("vRiwayat").innerHTML=Object.keys(grup).sort().reverse().map(k=>`<div class="hariK"><h3>${hariPanjang(k+"T00:00")}</h3>`+grup[k].sort((p,q)=>new Date(q.w)-new Date(p.w)).map(e=>`<div class="baris">${e.f?`<img src="${esc(e.f)}" alt="">`:`<span class="ph">–</span>`}<div><b>${e.jenis}</b> ${e.t?'<span class="badge merah">Telat</span>':""}<br><small>${esc(e.r.jadwal||e.r.shift)}${e.jenis==="Masuk"&&e.r.ket?" · "+esc(e.r.ket):""}</small></div><time>${hm(e.w)}</time></div>`).join("")+"</div>").join("")||'<div class="k">Belum ada riwayat.</div>';
+  $("tList").innerHTML=tukarMati?'<small>Pengajuan belum aktif. Minta pusat memperbarui Firestore Rules.</small>':tukar.filter(t=>t.nama===nm).map(t=>`<div class="r"><div><b>${judulAju(t)}</b><br><small>${rentang(t)}${t.catatan?" · "+esc(t.catatan):""}</small></div>${lencana(t.status)}</div>`).join("")||"<small>Belum ada pengajuan.</small>";
+  const p=pegawai.find(y=>y.nama===nm&&y.px===px)||{};
+  const ini=entri(skr),liburku=(saya&&saya.libur)||p.libur;
+  const diLibur=d=>{const e=entri(d);return e.j==="LIBUR"||(!e.j&&liburku===namaHari(d))};
+  const atur=jadwal.findIndex(j=>j.nama===(ini.j&&ini.j!=="LIBUR"?ini.j:(saya&&saya.jadwal)||p.jadwal));
+  const menitKini=skr.getHours()*60+skr.getMinutes();
+  const urut=jadwal.map((j,i)=>[menit(j.masuk),i]).sort((a,b)=>a[0]-b[0]);
+  $("jadwal").value=atur>=0?atur:([...urut].reverse().find(u=>u[0]-120<=menitKini)||urut[urut.length-1])[1];
+  const j=jadwalku();
+  const konter=d=>{const e=entri(d);return saya&&typeof e.px==="string"?(e.pxNama||namaCab):namaCab};
+  $("hCabang").textContent=[konter(skr),diLibur(skr)&&!x?"Libur hari ini":"Shift "+((x&&x.jadwal)||j.nama)].filter(Boolean).join(" · ");
+  const akhir=new Date(skr.getFullYear(),skr.getMonth()+1,0).getDate();
+  $("roster").innerHTML=Array.from({length:akhir},(_,i)=>new Date(skr.getFullYear(),skr.getMonth(),i+1)).filter(d=>d.getDate()>=skr.getDate()).map(d=>{const e=entri(d),sh=e.j&&e.j!=="LIBUR"?e.j:(saya&&saya.jadwal)||p.jadwal||"";
+    return `<div class="tab"><span>${namaHari(d)}, ${d.getDate()}</span><b>${diLibur(d)?'<span class="badge merah">Libur</span>':esc([sh||"Belum diatur",konter(d)].filter(Boolean).join(" · "))}</b></div>`}).join("");
+  $("kerja").innerHTML=[["Cabang",namaCab||"-"],["Jadwal masuk",j.masuk],["Jadwal pulang",j.pulang],["Hari libur",(saya&&saya.libur)||p.libur||"-"],["Absen bulan ini",n+" hari"]].map(([k,v])=>`<div class="tab"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+  $("ingat").textContent=`Jadwalmu: masuk ${j.masuk}, pulang ${j.pulang}.`;
+}
+function pantauTukar(user){
+  tukar=[];tukarMati=false;
+  stop.push(onSnapshot(query(collection(db,"tukar_shift"),where("uid","==",user.uid)),q=>{tukar=q.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t);gambar()},()=>{tukarMati=true;gambar()}));
+}
+function pantauCabang(){
+  namaCab=px?"":"Office Noval";
+  stop.push(onSnapshot(doc(db,"kasir_meta","cabang"),s=>{cabang=[{nama:"Office Noval",prefix:""}].concat((s.exists()&&s.data().daftar)||[]);const c=cabang.find(c=>c.prefix===px);namaCab=c?c.nama:"";gambar();segarSpv()},()=>{}));
+}
+const isiJadwal=()=>{$("jadwal").innerHTML=jadwal.map((j,i)=>`<option value="${i}">${esc(j.nama)} (${esc(j.masuk)} - ${esc(j.pulang)})</option>`).join("");const v=localStorage.getItem("absen_jadwal");if(v&&jadwal[v])$("jadwal").value=v;gambar()};
+const catat=d=>{const x=d.data(),a=JSON.parse(x.json);if(x.ket!==undefined)a.ket=x.ket;return a};
 const gagal=()=>pesan("Gagal membaca data. Cek internet lalu buka ulang.");
 onAuthStateChanged(auth,async user=>{
-  stop.forEach(f=>f());stop=[];siap=false;daftar=[];saya=null;
-  $("navA").hidden=true;$("vTunggu").hidden=true;$("aHari").hidden=$("aPegawai").hidden=$("aJadwal").hidden=true;
-  $("vLogin").hidden=!!user;$("vAbsen").hidden=!user;$("vRiwayat").hidden=$("vProfil").hidden=true;document.querySelector("nav").hidden=!user;
+  stop.forEach(f=>f());stop=[];R={};cabang=[];pegawai=[];tukar=[];semuaAju=[];lokasiK={};rosterKini={};document.querySelector("[data-v=vAtur]").hidden=true;stopR();document.body.classList.remove("pusat");siap=false;daftar=[];saya=null;
+  $("navA").hidden=true;$("vTunggu").hidden=true;$("aHari").hidden=$("aTukar").hidden=$("aPegawai").hidden=$("aRoster").hidden=$("aRekap").hidden=$("aJadwal").hidden=true;
+  $("vLogin").hidden=!!user;$("vAbsen").hidden=!user;$("vRiwayat").hidden=$("vTukar").hidden=$("vProfil").hidden=true;$("judul").textContent="Absen";document.querySelector("[data-v=vAbsen]").classList.add("on");document.querySelectorAll("[data-v]:not([data-v=vAbsen])").forEach(x=>x.classList.remove("on"));$("dlg").close();document.querySelector("nav").hidden=!user;
   if(!user)return;
-  if((user.email||"").toLowerCase()==="novalfadilah403@gmail.com")return pusat();
+  if((user.email||"").toLowerCase()==="novalfadilah403@gmail.com"){if(Math.min(screen.width,screen.height)<600){$("vAbsen").hidden=true;document.querySelector("nav").hidden=true;$("vTunggu").hidden=false;$("tunggu").textContent="Akun master hanya bisa dibuka di web (laptop atau komputer).";return}return pusat()}
   if(!user.email.endsWith("@akun.officenoval.app"))return pegawaiSendiri(user);
   try{
     const id=user.email.split("@")[0],akun=await getDoc(doc(db,"akun_cabang",id));
     if(!user.email.endsWith("@akun.officenoval.app")||!akun.exists()){pesan("Pakai akun cabang.");return signOut(auth)}
     px=akun.data().prefix||"";$("siapa").textContent="Akun cabang: "+id;
-    let meta={};
+    let meta={};pantauRoster();pantauTukar(user);pantauCabang();
     const namaPx=m=>{const d=pegawai.filter(x=>x.px===px).map(x=>x.nama);return d.length?d:Object.values(m.users||{}).map(x=>x.nama)};
     stop.push(onSnapshot(doc(db,"kasir_meta","pegawai_absen"),s=>{pegawai=(s.exists()&&s.data().daftar)||[];const p=$("nama").value||localStorage.getItem("absen_nama");$("nama").innerHTML='<option value="">Pilih namamu</option>'+namaPx(meta).map(n=>`<option>${esc(n)}</option>`).join("");$("nama").value=p;if($("nama").selectedIndex<0)$("nama").value="";gambar()},gagal));
     stop.push(onSnapshot(doc(db,px+"kasir_meta","utama"),s=>{
@@ -104,7 +222,7 @@ onAuthStateChanged(auth,async user=>{
       $("nama").innerHTML='<option value="">Pilih namamu</option>'+namaPx(m).map(n=>`<option>${esc(n)}</option>`).join("");
       $("nama").value=pilih;if($("nama").selectedIndex<0)$("nama").value="";gambar()},gagal));
     stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),s=>{if(s.exists()&&s.data().jadwal)jadwal=s.data().jadwal;isiJadwal()},gagal));
-    stop.push(onSnapshot(collection(db,px+"kasir_absen"),s=>{daftar=s.docs.map(d=>JSON.parse(d.data().json)).sort((a,b)=>a.id-b.id);siap=!s.metadata.fromCache;gambar()},gagal));
+    stop.push(onSnapshot(collection(db,px+"kasir_absen"),s=>{daftar=s.docs.map(catat).sort((a,b)=>a.id-b.id);siap=!s.metadata.fromCache;gambar()},gagal));
   }catch(e){gagal()}
 });
 $("masukAkun").onclick=async()=>{pesan("Memeriksa...");try{await signInWithEmailAndPassword(auth,($("u").value.includes("@")?$("u").value.trim():$("u").value.trim().toLowerCase()+"@akun.officenoval.app"),$("p").value);pesan("")}catch(e){pesan("Username atau password salah, atau internet mati.")}};
@@ -115,12 +233,17 @@ function pegawaiSendiri(user){
   stop.push(onSnapshot(doc(db,"pendaftar",user.uid),s=>{
     const d=s.data()||{},ok=d.status==="disetujui";
     $("vTunggu").hidden=ok;$("vAbsen").hidden=!ok;document.querySelector("nav").hidden=!ok;
-    if(!ok){$("vRiwayat").hidden=$("vProfil").hidden=true;$("tunggu").textContent=d.status==="ditolak"?"Akunmu tidak disetujui. Hubungi pusat.":"Pendaftaran terkirim. Tunggu persetujuan pusat.";return}
-    px=d.px;toko=d.toko||null;saya={uid:user.uid,nama:d.nama};$("siapa").textContent=d.nama+" ("+d.email+")";
+    if(!ok){$("vRiwayat").hidden=$("vTukar").hidden=$("vProfil").hidden=true;$("tunggu").textContent=d.status==="ditolak"?"Akunmu tidak disetujui. Hubungi pusat.":"Pendaftaran terkirim. Tunggu persetujuan pusat.";return}
+    px=d.px;toko=d.toko||null;const pxs=[...new Set([d.px,...(d.lama||[])])];
+    if(mulai&&(saya.px!==d.px||saya.nama!==d.nama||saya.spv!==(d.spv===true)))return location.reload();
+    saya={uid:user.uid,nama:d.nama,px:d.px,jadwal:d.jadwal,libur:d.libur,spv:d.spv===true};$("siapa").textContent=d.nama+" ("+d.email+")";
     $("nama").innerHTML=`<option>${esc(d.nama)}</option>`;
     if(mulai)return gambar();mulai=true;document.querySelector("[data-v=vAbsen]").click();
-    stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),j=>{if(j.exists()&&j.data().jadwal)jadwal=j.data().jadwal;isiJadwal()},gagal));isiJadwal();
-    stop.push(onSnapshot(query(collection(db,px+"kasir_absen"),where("uid","==",user.uid)),q=>{daftar=q.docs.map(x=>JSON.parse(x.data().json)).sort((a,b)=>a.id-b.id);siap=!q.metadata.fromCache;gambar()},gagal));
+    stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),j=>{if(j.exists()&&j.data().jadwal)jadwal=j.data().jadwal;isiJadwal();segarSpv()},gagal));isiJadwal();
+    pantauTukar(user);pantauCabang();stop.push(onSnapshot(doc(db,"kasir_meta","pegawai_absen"),p=>{pegawai=(p.exists()&&p.data().daftar)||[];gambar();segarSpv()},()=>{}));
+    const per={};
+    const pantau=c=>{if(c in per)return;per[c]=[];stop.push(onSnapshot(query(collection(db,c+"kasir_absen"),where("uid","==",user.uid)),q=>{per[c]=q.docs.map(x=>({...catat(x),kasir:saya.nama,_px:c}));daftar=Object.values(per).flat().sort((a,b)=>a.id-b.id);if(c===px)siap=!q.metadata.fromCache;gambar()},gagal))};
+    pxs.forEach(pantau);pantauRoster(pantau);if(saya.spv)mulaiSpv();
   },gagal));
 }
 $("daftarAkun").onclick=async()=>{
@@ -131,64 +254,204 @@ $("daftarAkun").onclick=async()=>{
   catch(e){pesan(e.code==="auth/email-already-in-use"?"Gmail ini sudah terdaftar. Silakan masuk.":"Gagal mendaftar. Cek internet, lalu hubungi pusat.")}
 };
 let akunDaftar=[];
-function listR(){$("rList").innerHTML=akunDaftar.map((a,i)=>`<div class="r"><div style="flex:1">${esc(a.nama)}<br><small>${esc(a.email)}<br>${esc(a.hp)}<br>${a.status==="disetujui"?"Aktif di "+esc(namaC(a.px)):esc(a.status)}</small></div><button style="width:auto" data-ok="${i}">Setujui</button><button style="width:auto;background:#b42318" data-no="${i}">${a.status==="disetujui"?"Cabut":"Tolak"}</button></div>`).join("")||"Belum ada yang daftar."}
-$("rList").onclick=async e=>{const{ok,no}=e.target.dataset;
-  if(no)tulis(doc(db,"pendaftar",akunDaftar[no].id),{status:"ditolak"});
-  if(ok){const a=akunDaftar[ok],p=$("pCabang").value,nama=(prompt("Nama di absen ("+namaC(p)+")",a.nama)||"").trim();if(!nama)return;
-    try{const m=await getDoc(doc(db,p+"kasir_meta","utama"));tulis(doc(db,"pendaftar",a.id),{status:"disetujui",px:p,nama,toko:m.exists()&&m.data().json?JSON.parse(m.data().json).tokoLok||null:null})}catch(x){pesan("Gagal menyetujui: "+(x.code||x.message))}}
-};
 let pegawai=[],cabang=[],absen={};
 const refP=doc(db,"kasir_meta","pegawai_absen"),refJ=doc(db,"kasir_meta","jadwal_absen");
 const tulis=async(r,d)=>{pesan("Menyimpan...");try{await setDoc(r,d,{merge:true});pesan("Tersimpan.")}catch(e){pesan("Gagal menyimpan. Cek internet dan Firestore Rules.")}};
 const baris=(teks,i,ubah)=>`<div class="r"><div style="flex:1">${teks}</div>${ubah?`<button style="width:auto" data-u="${i}">Ubah</button>`:""}<button style="width:auto;background:#b42318" data-h="${i}">Hapus</button></div>`;
 const namaC=p=>(cabang.find(c=>c.prefix===p)||{}).nama||p;
-function hari(){const t=tgl(new Date());$("aHari").innerHTML="<b>Absen hari ini</b>"+cabang.map(c=>`<b>${esc(c.nama)}</b>`+((absen[c.prefix]||[]).filter(a=>a.tgl===t).map(a=>`<div class="r">${a.foto?`<img src="${esc(a.foto)}" alt="">`:""}<div>${esc(a.kasir)} (${esc(a.jadwal||a.shift)})<br>Masuk ${hm(a.masuk)}, pulang ${hm(a.pulang)}${a.telat?`, telat ${a.telat} menit`:""}${a.curiga?'<br><b style="color:#b42318">Jam HP beda dengan jam server, cek lagi</b>':""}</div></div>`).join("")||"<div>Belum ada absen.</div>")).join("")}
-function listP(){$("pList").innerHTML=pegawai.map((p,i)=>baris(`${esc(p.nama)}<br><small>${esc(namaC(p.px))}</small>`,i,true)).join("")||"Belum ada pegawai."}
-function listJ(){$("jList").innerHTML=jadwal.map((j,i)=>baris(`${esc(j.nama)}<br><small>${esc(j.masuk)} - ${esc(j.pulang)}</small>`,i)).join("")}
+function hari(){
+  if(saya||!cabang.length)return;
+  const kini=new Date(),t=tgl(kini),h=t.slice(8),per=cabang.map(c=>({c,l:(absen[c.prefix]||[]).filter(a=>a.tgl===t)})),semua=per.flatMap(x=>x.l);
+  const hadir=new Set(semua.map(a=>idOrang(a._uid,a._px,a.kasir))),libur=[],belum=[];
+  pegawai.forEach(p=>{if(hadir.has(kunciP(p)))return;const e=(rosterKini[kunciP(p)]||{})[h]||{};
+    const izin=tukar.find(x=>x.status==="disetujui"&&["Izin","Sakit","Cuti"].includes(x.jenis)&&(x.uid===p.uid||(x.px===p.px&&x.nama===p.nama))&&x.tgl<=t&&t<=x.sampai);
+    if(izin)libur.push([p,izin.jenis]);else if(e.j==="LIBUR"||(!e.j&&p.libur===namaHari(kini)))libur.push([p,"Libur"]);else belum.push([p,e.j||p.jadwal||""])});
+  const angka=[["Total pegawai",pegawai.length],["Hadir",semua.length],["Telat",semua.filter(a=>a.telat).length],["Belum absen",belum.length],["Libur / izin",libur.length],["Pengajuan menunggu",tukar.filter(x=>x.status==="menunggu").length]];
+  const orang=(judul,l)=>`<div class="k"><b>${judul}</b><div>${l.map(([p,k])=>`<div class="tab"><span>${esc(p.nama)}<br><small>${esc(namaC(p.px))}</small></span><b>${esc(k)}</b></div>`).join("")||"<small>Tidak ada.</small>"}</div></div>`;
+  $("aHari").innerHTML=`<div class="angka">${angka.map(([k,v])=>`<div class="k"><small>${k}</small><b>${v}</b></div>`).join("")}</div><div class="kolom">`+orang("Belum absen",belum)+orang("Libur / izin hari ini",libur)+per.map(({c,l})=>`<div class="k"><b>${esc(c.nama)}</b><div>${l.map(a=>`<div class="r">${a.foto?`<img src="${esc(a.foto)}" alt="">`:""}<div><b>${esc(a.kasir)}</b> ${a.telat?`<span class="badge merah">Telat ${+a.telat} menit</span>`:""}<br><small>${esc(a.jadwal||a.shift)} · masuk ${hm(a.masuk)}, pulang ${hm(a.pulang)}${a.ket?"<br>"+esc(a.ket):""}</small>${a.curiga?'<br><b style="color:#b42318">Jam HP beda dengan jam server, cek lagi</b>':""}</div></div>`).join("")||"<small>Belum ada absen.</small>"}</div></div>`).join("")+"</div>";
+}
+const HARI=["","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+const opsi=(arr,pilih)=>arr.map(([v,t])=>`<option value="${esc(v)}"${v===pilih?" selected":""}>${esc(t)}</option>`).join("");
+const oCabang=v=>opsi(cabang.map(c=>[c.prefix,c.nama]),v);
+const oJadwal=v=>opsi(jadwal.map(j=>[j.nama,`${j.nama} (${j.masuk} - ${j.pulang})`]),v);
+const oLibur=v=>opsi(HARI.map(h=>[h,h||"Tidak ada"]),v||"");
+const form=o=>`<input data-f="nama" value="${esc(o.nama||"")}" aria-label="Nama"><label>Konter<select data-f="px">${oCabang(o.px||"")}</select></label><label>Shift<select data-f="jadwal">${oJadwal(o.jadwal)}</select></label><label>Hari libur<select data-f="libur">${oLibur(o.libur)}</select></label>`;
+const cekSpv=o=>`<label class="cek"><input type="checkbox" data-f="spv"${o.spv?" checked":""}>Jadikan supervisor</label>`;
+const isiForm=el=>Object.fromEntries([...el.querySelectorAll("[data-f]")].map(x=>[x.dataset.f,x.type==="checkbox"?x.checked:x.value.trim()]));
+const kartu=(judul,isi)=>`<details class="r"><summary>${judul}</summary><div class="g">${isi}</div></details>`;
+const bukaR=new Set();
+function listR(){
+  const kartuA=(a,i)=>{const ok=a.status==="disetujui",tunggu=!ok&&a.status!=="ditolak";
+    return `<details class="r" data-id="${esc(a.id)}"${tunggu||bukaR.has(a.id)?" open":""}><summary><span class="av kecilAv">${esc((a.nama||"?")[0].toUpperCase())}</span><span class="siapaR"><b>${esc(a.nama)}</b><small>${ok?esc(namaC(a.px))+" · "+esc(a.jadwal||"shift belum diatur"):esc(a.email)}</small></span>${ok&&a.spv?'<span class="badge">Supervisor</span>':""}<span class="badge ${ok?"hijau":tunggu?"":"merah"}">${ok?"Aktif":tunggu?"Menunggu":"Ditolak"}</span></summary><div class="g"><small>${esc(a.email)} · ${esc(a.hp)}</small>${form(a)}${cekSpv(a)}<button data-ok="${i}">${ok?"Simpan perubahan":"Setujui"}</button>${a.status==="ditolak"?"":`<button class="${ok?"cabut":"merahB"}" data-no="${i}">${ok?"Cabut akses":"Tolak"}</button>`}</div></details>`};
+  const grup=(judul,cek)=>{const h=akunDaftar.map((a,i)=>cek(a)?kartuA(a,i):"").join("");return h?`<div><small><b>${judul}</b></small>${h}</div>`:""};
+  $("rList").innerHTML=grup("Menunggu persetujuan",a=>a.status!=="disetujui"&&a.status!=="ditolak")+grup("Pegawai aktif",a=>a.status==="disetujui")+grup("Ditolak",a=>a.status==="ditolak")||"Belum ada yang daftar.";
+}
+$("rList").addEventListener("toggle",e=>{const id=e.target.dataset.id;if(id)e.target.open?bukaR.add(id):bukaR.delete(id)},true);
+function listP(){$("pList").innerHTML=pegawai.map((p,i)=>p.uid?"":kartu(`<b>${esc(p.nama)}</b><br><small>${esc(namaC(p.px))} · ${esc(p.jadwal||"shift belum diatur")}</small>`,`${form(p)}<button data-u="${i}">Simpan perubahan</button><button class="merahB" data-h="${i}">Hapus</button>`)).join("")||"Tidak ada."}
+function listJ(){$("jList").innerHTML=jadwal.map((j,i)=>`<div class="r"><div class="g"><b>${esc(j.nama)}</b><label>Jam masuk<input type="time" data-f="masuk" value="${esc(j.masuk)}"></label><label>Jam pulang<input type="time" data-f="pulang" value="${esc(j.pulang)}"></label><button data-s="${i}">Simpan jam</button><button class="merahB" data-h="${i}">Hapus</button></div></div>`).join("");
+  $("pJadwal").innerHTML=oJadwal($("pJadwal").value)}
+$("rList").onclick=async e=>{const{ok,no}=e.target.dataset;if(ok===undefined&&no===undefined)return;
+  bukaR.clear();e.target.closest("details").open=false;
+  const a=akunDaftar[ok??no],lain=pegawai.filter(p=>p.uid!==a.id);
+  if(no!==undefined){if(!confirm("Cabut atau tolak akun "+a.nama+"?"))return;await tulis(doc(db,"pendaftar",a.id),{status:"ditolak"});return tulis(refP,{daftar:lain})}
+  const f=isiForm(e.target.closest("details"));if(!f.nama)return pesan("Isi nama pegawai.");
+  try{const m=await getDoc(doc(db,f.px+"kasir_meta","utama"));
+    const lama=[...new Set([...(a.lama||[]),...(a.status==="disetujui"?[a.px]:[])])].filter(p=>p!==f.px);
+    await tulis(doc(db,"pendaftar",a.id),{...f,status:"disetujui",lama,toko:m.exists()&&m.data().json?JSON.parse(m.data().json).tokoLok||null:null});
+    await tulis(refP,{daftar:[...lain.filter(p=>!(p.nama===a.nama&&p.px===a.px)),{...f,uid:a.id}]});
+  }catch(x){pesan("Gagal menyimpan: "+(x.code||x.message))}
+};
+function kunciP(p){return p.uid||p.px+"|"+p.nama}
+function listRoster(){
+  const lama=$("rSiapa").value,boleh=pegawai.filter(p=>!saya||(p.uid!==saya.uid&&!p.spv&&!(p.px===saya.px&&p.nama===saya.nama)));
+  $("rSiapa").innerHTML=boleh.map(p=>`<option value="${esc(kunciP(p))}">${esc(p.nama)} (${esc(namaC(p.px))})</option>`).join("");
+  if(boleh.some(p=>kunciP(p)===lama))$("rSiapa").value=lama;
+  const p=boleh.find(p=>kunciP(p)===$("rSiapa").value);$("rSimpan").disabled=!p;
+  if(!p){$("rHari").innerHTML="<small>Belum ada pegawai.</small>";return}
+  const[y,m]=$("rBulan").value.split("-").map(Number),isi=dataR[$("rSiapa").value]||{};
+  $("rHari").innerHTML=Array.from({length:new Date(y,m,0).getDate()},(_,i)=>{const d=new Date(y,m-1,i+1),h=pad(i+1),e=isi[h]||{},bawaan=p.libur===namaHari(d)?"Libur":p.jadwal||"otomatis";
+    return `<div class="hariR" data-h="${h}"><span>${namaHari(d).slice(0,3)}, ${i+1}</span><select data-f="j" aria-label="Shift">${opsi([["",`Bawaan (${bawaan})`],["LIBUR","Libur"],...jadwal.map(j=>[j.nama,j.nama])],e.j||"")}</select><select data-f="px" aria-label="Konter">${opsi([["-","Konter bawaan"],...cabang.map(c=>[c.prefix,c.nama])],typeof e.px==="string"?e.px:"-")}</select></div>`}).join("");
+}
+function bukaRoster(){stopR();dataR={};listRoster();stopRoster=onSnapshot(doc(db,"kasir_meta","roster_"+$("rBulan").value),s=>{dataR=(s.exists()&&s.data())||{};listRoster()},gagal)}
+$("rBulan").onchange=()=>{if($("rBulan").value)bukaRoster()};
+$("rSiapa").onchange=()=>listRoster();
+$("rSimpan").onclick=async()=>{
+  const key=$("rSiapa").value,ref=doc(db,"kasir_meta","roster_"+$("rBulan").value);
+  const baris=[...$("rHari").querySelectorAll("[data-h]")].map(el=>({h:el.dataset.h,j:el.querySelector("[data-f=j]").value,k:el.querySelector("[data-f=px]").value}));
+  try{const area={};
+    for(const k of new Set(baris.map(b=>b.k))){if(k==="-")continue;if(saya){area[k]=lokasiK["_"+k]||null;continue}const m=await getDoc(doc(db,k+"kasir_meta","utama"));area[k]=m.exists()&&m.data().json?JSON.parse(m.data().json).tokoLok||null:null}
+    await tulis(ref,{[key]:Object.fromEntries(baris.map(b=>[b.h,{j:b.j,px:b.k==="-"?null:b.k,pxNama:b.k==="-"?null:namaC(b.k),toko:area[b.k]||null}]))});
+  }catch(x){pesan("Gagal menyimpan jadwal.")}
+};
+let barisRekap=[];
+const idOrang=(uid,p,nama)=>{const q=pegawai.find(y=>uid?y.uid===uid:y.px===p&&y.nama===nama);return q?kunciP(q):uid||p+"|"+nama};
+function listRekap(){
+  const b=$("kBulan").value;if(!b)return;
+  const catatan=Object.values(absen).flat().filter(a=>a.tgl.startsWith(b)),orang={};
+  const ambil=(id,nama,p)=>orang[id]||=(()=>{const q=pegawai.find(y=>kunciP(y)===id);return{id,nama:q?q.nama:nama,konter:namaC(q?q.px:p),hadir:new Set(),telat:0,menitTelat:0,kerja:0,tanpaPulang:0,Izin:new Set(),Sakit:new Set(),Cuti:new Set()}})();
+  pegawai.forEach(p=>ambil(kunciP(p),p.nama,p.px));
+  catatan.forEach(a=>{a._orang=idOrang(a._uid,a._px,a.kasir);const o=ambil(a._orang,a.kasir,a._px);o.hadir.add(a.tgl);if(a.telat){o.telat++;o.menitTelat+=+a.telat}if(a.pulang)o.kerja+=(new Date(a.pulang)-new Date(a.masuk))/36e5;else o.tanpaPulang++});
+  tukar.filter(t=>t.status==="disetujui"&&["Izin","Sakit","Cuti"].includes(t.jenis)).forEach(t=>{const q=pegawai.find(y=>y.uid===t.uid);
+    const id=q?kunciP(q):idOrang(null,t.px,t.nama);
+    for(let d=new Date(t.tgl+"T00:00"),n=0;tgl(d)<=t.sampai&&n<366;d.setDate(d.getDate()+1),n++)if(tgl(d).startsWith(b))ambil(id,t.nama,t.px)[t.jenis].add(tgl(d))});
+  barisRekap=[["Nama","Konter","Hadir","Telat","Menit telat","Jam kerja","Belum absen pulang","Izin","Sakit","Cuti"],...Object.values(orang).map(o=>[o.nama,o.konter,o.hadir.size,o.telat,o.menitTelat,o.kerja.toFixed(1),o.tanpaPulang,o.Izin.size,o.Sakit.size,o.Cuti.size])];
+  $("kTabel").innerHTML="<table>"+barisRekap.map((r,i)=>"<tr>"+r.map(v=>i?`<td>${esc(v)}</td>`:`<th>${v}</th>`).join("")+"</tr>").join("")+"</table>";
+  const lama=$("kSiapa").value,buka=[...$("kDaftar").querySelectorAll("details[open]")].map(d=>d.dataset.k);
+  $("kSiapa").innerHTML=opsi([["","Semua pegawai"],...Object.values(orang).map(o=>[o.id,o.nama])],lama);
+  const jam=w=>w?hm(w):"";
+  $("kDaftar").innerHTML=catatan.filter(a=>!$("kSiapa").value||a._orang===$("kSiapa").value).sort((p,q)=>new Date(q.masuk)-new Date(p.masuk)).map(a=>{const k=a._px+"/"+a._id;
+    return `<details class="r" data-k="${esc(k)}"${buka.includes(k)?" open":""}><summary><span class="siapaR"><b>${esc(a.kasir)}</b><small>${esc(a.tgl)} · ${hm(a.masuk)} - ${hm(a.pulang)}</small></span>${a.koreksi?'<span class="badge">Dikoreksi</span>':!a.pulang?'<span class="badge merah">Belum pulang</span>':a.telat?'<span class="badge merah">Telat</span>':""}</summary><div class="g"><label>Shift<select data-f="jadwal">${oJadwal(a.jadwal)}</select></label><label>Jam masuk<input type="time" data-f="masuk" value="${jam(a.masuk)}"></label><label>Jam pulang<input type="time" data-f="pulang" value="${jam(a.pulang)}"></label><label>Alasan koreksi<input data-f="alasan" value="${esc((a.koreksi||{}).alasan||"")}"></label><button data-simpan="${esc(k)}">Simpan koreksi</button><button class="cabut" data-buang="${esc(k)}">Hapus catatan ini</button></div></details>`}).join("")||"<small>Belum ada absen di bulan ini.</small>";
+}
+$("kBulan").onchange=$("kSiapa").onchange=()=>listRekap();
+$("kDaftar").onclick=async e=>{
+  const{simpan,buang}=e.target.dataset,k=simpan||buang;if(!k)return;
+  const a=Object.values(absen).flat().find(a=>a._px+"/"+a._id===k);if(!a)return;
+  const ref=doc(db,a._px+"kasir_absen",a._id);
+  if(buang){if(!confirm("Hapus absen "+a.kasir+" tanggal "+a.tgl+"? Tidak bisa dikembalikan."))return;
+    try{await deleteDoc(ref);pesan("Catatan dihapus.")}catch(x){pesan("Gagal menghapus. Cek Firestore Rules.")}return}
+  const f=isiForm(e.target.closest("details"));if(!f.masuk||!f.alasan)return pesan("Isi jam masuk dan alasan koreksi.");
+  const j=jadwal.find(j=>j.nama===f.jadwal),masuk=new Date(a.tgl+"T"+f.masuk);
+  let pulang=f.pulang?new Date(a.tgl+"T"+f.pulang):null;if(pulang&&pulang<masuk)pulang.setDate(pulang.getDate()+1);
+  const baru={...JSON.parse(a._asli),jadwal:j.nama,shift:menit(j.masuk)<900?"Pagi":"Sore",masuk:masuk.toISOString(),pulang:pulang&&pulang.toISOString(),telat:Math.max(0,menit(f.masuk)-menit(j.masuk))};
+  await tulis(ref,{json:JSON.stringify(baru),koreksi:{alasan:f.alasan,t:Date.now()},t:Date.now()});
+};
+$("kUnduh").onclick=()=>{
+  const sel=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+barisRekap.map(r=>r.map(sel).join(";")).join("\r\n")],{type:"text/csv"}));a.download="rekap-"+$("kBulan").value+".csv";a.click();
+};
 function pusat(){
+  $("kBulan").value=tgl(new Date()).slice(0,7);
+  $("rBulan").value=tgl(new Date()).slice(0,7);bukaRoster();stop.push(()=>stopR());
+  document.body.classList.add("pusat");
   $("vAbsen").hidden=true;document.querySelector("nav").hidden=true;$("navA").hidden=false;$("navA").firstElementChild.click();
   stop.push(onSnapshot(doc(db,"kasir_meta","cabang"),s=>{
     cabang=[{nama:"Office Noval",prefix:""}].concat((s.exists()&&s.data().daftar)||[]);
-    $("pCabang").innerHTML=cabang.map(c=>`<option value="${esc(c.prefix)}">${esc(c.nama)}</option>`).join("");
-    cabang.forEach(c=>stop.push(onSnapshot(collection(db,c.prefix+"kasir_absen"),q=>{absen[c.prefix]=q.docs.map(d=>{const x=d.data(),a=JSON.parse(x.json);if(x.nama)a.kasir=x.nama;
+    $("pCabang").innerHTML=oCabang($("pCabang").value);listR();listRoster();
+    cabang.forEach(async c=>{try{const m=await getDoc(doc(db,c.prefix+"kasir_meta","utama")),tk=m.exists()&&m.data().json?JSON.parse(m.data().json).tokoLok||null:null;lokasiK["_"+c.prefix]=tk;await setDoc(doc(db,"kasir_meta","lokasi_konter"),{["_"+c.prefix]:tk},{merge:true})}catch(x){}});
+    cabang.forEach(c=>stop.push(onSnapshot(collection(db,c.prefix+"kasir_absen"),q=>{absen[c.prefix]=q.docs.map(d=>{const x=d.data(),a=catat(d);if(x.nama)a.kasir=x.nama;a._id=d.id;a._px=c.prefix;a._asli=x.json;a._uid=x.uid;a.koreksi=x.koreksi;
       const beda=(s,j)=>s&&j&&Math.abs(s.toMillis()-new Date(j))>3e5;
-      a.curiga=beda(x.srv,a.masuk)||beda(x.srvPulang,a.pulang);return a});hari()},gagal)));listP();hari()},gagal));
-  stop.push(onSnapshot(collection(db,"pendaftar"),q=>{akunDaftar=q.docs.map(d=>({id:d.id,...d.data()}));listR()},gagal));
-  stop.push(onSnapshot(refP,s=>{pegawai=(s.exists()&&s.data().daftar)||[];listP()},gagal));
-  stop.push(onSnapshot(refJ,s=>{if(s.exists()&&s.data().jadwal)jadwal=s.data().jadwal;listJ()},gagal));
-  listJ();
+      a.curiga=!x.koreksi&&(beda(x.srv,a.masuk)||beda(x.srvPulang,a.pulang));return a});hari();listRekap()},gagal)));listP();hari()},gagal));
+  stop.push(onSnapshot(collection(db,"pendaftar"),q=>{akunDaftar=q.docs.map(d=>({id:d.id,...d.data()}));listR();hari()},gagal));
+  stop.push(onSnapshot(refP,s=>{pegawai=(s.exists()&&s.data().daftar)||[];listP();listRoster();hari()},gagal));
+  stop.push(onSnapshot(refJ,s=>{if(s.exists()&&s.data().jadwal)jadwal=s.data().jadwal;listJ();listR();listP();listRoster()},gagal));
+  stop.push(onSnapshot(doc(db,"kasir_meta","roster_"+tgl(new Date()).slice(0,7)),s=>{rosterKini=(s.exists()&&s.data())||{};hari()},gagal));
+  stop.push(onSnapshot(collection(db,"tukar_shift"),q=>{tukar=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);
+    listAju();hari();listRekap()},
+    ()=>$("atList").textContent="Belum aktif. Perbarui Firestore Rules."));
+  $("pLibur").innerHTML=oLibur("");listJ();
 }
-$("pTambah").onclick=()=>{const nama=$("pNama").value.trim();if(!nama)return pesan("Isi nama pegawai.");tulis(refP,{daftar:[...pegawai,{nama,px:$("pCabang").value}]});$("pNama").value=""};
+
+$("pTambah").onclick=()=>{const nama=$("pNama").value.trim();if(!nama)return pesan("Isi nama pegawai.");tulis(refP,{daftar:[...pegawai,{nama,px:$("pCabang").value,jadwal:$("pJadwal").value,libur:$("pLibur").value}]});$("pNama").value=""};
 $("pList").onclick=e=>{const{u,h}=e.target.dataset;
-  if(u){const n=(prompt("Nama baru",pegawai[u].nama)||"").trim();if(n)tulis(refP,{daftar:pegawai.map((p,i)=>i==u?{...p,nama:n}:p)})}
-  if(h&&confirm("Hapus pegawai ini?"))tulis(refP,{daftar:pegawai.filter((p,i)=>i!=h)})};
+  if(u!==undefined){const f=isiForm(e.target.closest("details"));if(f.nama)tulis(refP,{daftar:pegawai.map((p,i)=>i==u?{...p,...f}:p)})}
+  if(h!==undefined&&confirm("Hapus pegawai ini?"))tulis(refP,{daftar:pegawai.filter((p,i)=>i!=h)})};
 $("jTambah").onclick=()=>{const j={nama:$("jNama").value.trim(),masuk:$("jMasuk").value,pulang:$("jPulang").value};if(!j.nama||!j.masuk||!j.pulang)return pesan("Isi nama jadwal dan kedua jam.");tulis(refJ,{jadwal:[...jadwal,j]})};
-$("jList").onclick=e=>{const h=e.target.dataset.h;if(h&&jadwal.length>1&&confirm("Hapus jadwal ini?"))tulis(refJ,{jadwal:jadwal.filter((x,i)=>i!=h)})};
-document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{["aHari","aPegawai","aJadwal"].forEach(v=>$(v).hidden=v!==b.dataset.a);document.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b))});
+$("jList").onclick=e=>{const{h,s:u}=e.target.dataset;
+  if(u!==undefined){const f=isiForm(e.target.closest(".r"));if(!f.masuk||!f.pulang)return pesan("Isi kedua jam.");return tulis(refJ,{jadwal:jadwal.map((x,i)=>i==u?{...x,...f}:x)})}
+  if(h!==undefined&&jadwal.length>1&&confirm("Hapus jadwal ini?"))tulis(refJ,{jadwal:jadwal.filter((x,i)=>i!=h)})};
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{["aHari","aTukar","aRekap","aPegawai","aRoster","aJadwal"].forEach(v=>$(v).hidden=v!==b.dataset.a);$("judul").textContent={aHari:"Dashboard",aTukar:"Pengajuan",aRekap:"Rekap bulanan",aPegawai:"Pegawai",aRoster:"Roster",aJadwal:"Jam kerja"}[b.dataset.a];document.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b))});
 $("nama").onchange=()=>{localStorage.setItem("absen_nama",$("nama").value);gambar()};
 $("aksi").onclick=()=>$("foto").click();
 const lokasi=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),akurasi:Math.round(p.coords.accuracy)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
 function jauh(a,b){const R=Math.PI/180,x=(b.lat-a.lat)*R,y=(b.lng-a.lng)*R*Math.cos(a.lat*R);return Math.hypot(x,y)*6371000}
-async function kecil(f){const g=await createImageBitmap(f),s=Math.min(1,360/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*s;c.height=g.height*s;c.getContext("2d").drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.6)}
+async function kecil(f,maks=360){const g=await createImageBitmap(f),s=Math.min(1,maks/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*s;c.height=g.height*s;c.getContext("2d").drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.6)}
 $("foto").onchange=async()=>{
   const f=$("foto").files[0];$("foto").value="";if(!f)return;
   kirim=true;gambar();pesan("Mengambil lokasi...");
   try{
     const foto=await kecil(f),lok=await lokasi(),now=new Date(),a=terbuka();
-    if(toko){if(!lok)throw"Aktifkan GPS dan izinkan lokasi.";if(jauh(lok,toko)-lok.akurasi>toko.radius)throw"Kamu di luar area toko. Absen ditolak."}
+    const e=entri(now),k=saya&&typeof e.px==="string"?e.px:px,ka=a?(a._px??px):k;
+    const area=saya&&e.px===ka?e.toko:ka===px?toko:null;
+    if(area){if(!lok)throw"Aktifkan GPS dan izinkan lokasi.";if(jauh(lok,toko)-lok.akurasi>area.radius)throw"Kamu di luar area toko. Absen ditolak."}
     let rec;
     if(a)rec={...a,pulang:now.toISOString(),fotoPulang:foto,lokasiPulang:lok};
     else{const j=jadwal[$("jadwal").value],shift=menit(j.masuk)<900?"Pagi":"Sore";
       if(daftar.some(x=>x.kasir===$("nama").value&&x.tgl===tgl(now)&&x.shift===shift))throw"Kamu sudah absen untuk shift "+shift+" hari ini.";
-      rec={id:Date.now(),jadwal:j.nama,tgl:tgl(now),shift,kasir:$("nama").value,masuk:now.toISOString(),pulang:null,telat:Math.max(0,now.getHours()*60+now.getMinutes()-menit(j.masuk)),lokasi:lok,foto,tanpaFoto:false,ket:"",lokManual:""}}
+      rec={_px:k,id:Date.now(),jadwal:j.nama,tgl:tgl(now),shift,kasir:$("nama").value,masuk:now.toISOString(),pulang:null,telat:e.j==="LIBUR"?0:Math.max(0,now.getHours()*60+now.getMinutes()-menit(j.masuk)),lokasi:lok,foto,tanpaFoto:false,ket:"",lokManual:""}}
     pesan("Menyimpan...");
-    const isi={json:JSON.stringify(rec),t:Date.now()};
+    const{_px=px,...bersih}=rec;
+    const isi={json:JSON.stringify(bersih),t:Date.now()};
     if(saya)Object.assign(isi,a?{srvPulang:serverTimestamp()}:{uid:saya.uid,nama:saya.nama,srv:serverTimestamp()});
-    await setDoc(doc(db,px+"kasir_absen",String(rec.id)),isi,{merge:true});
+    await setDoc(doc(db,_px+"kasir_absen",String(rec.id)),isi,{merge:true});
     pesan(a?"Absen pulang tersimpan.":"Absen masuk tersimpan.");
   }catch(e){pesan(typeof e==="string"?e:"Gagal menyimpan. Coba lagi.")}
   kirim=false;gambar();
 };
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{["vAbsen","vRiwayat","vProfil"].forEach(v=>$(v).hidden=v!==b.dataset.v);document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b))});
+const JUDUL={vAbsen:"Absen",vRiwayat:"Riwayat",vTukar:"Pengajuan",vAtur:"Atur jadwal",vProfil:"Profil"};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{Object.keys(JUDUL).forEach(v=>$(v).hidden=v!==b.dataset.v);$("aTukar").hidden=$("aRoster").hidden=b.dataset.v!=="vAtur";$("judul").textContent=JUDUL[b.dataset.v];document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));gambar();scrollTo(0,0)});
+$("bulan").onclick=()=>document.querySelector("[data-v=vRiwayat]").click();
+$("jadwal").onchange=()=>{localStorage.setItem("absen_jadwal",$("jadwal").value);gambar()};
+$("simpanKet").onclick=async()=>{
+  const x=terbuka()||daftar.filter(x=>x.kasir===$("nama").value&&x.tgl===tgl(new Date())).pop();if(!x)return;
+  pesan("Menyimpan...");
+  try{await setDoc(doc(db,(x._px??px)+"kasir_absen",String(x.id)),{ket:$("ket").value.trim(),t:Date.now()},{merge:true});pesan("Keterangan tersimpan.")}catch(e){pesan("Gagal menyimpan keterangan.")}
+};
+const aturDlg=()=>{const v=$("tJenis").value,tk=v.startsWith("Tukar"),tl=v==="Tukar libur",surat=["Izin","Sakit","Cuti"].includes(v);
+  $("lDengan").hidden=!tk;$("lSampai").hidden=v==="Libur"||v==="Tukar shift";$("lSurat").hidden=!surat;
+  $("jTgl").textContent=tl?"Tanggal libur saya":"Tanggal";$("jSampai").textContent=tl?"Tanggal libur teman":"Sampai tanggal";$("tSampai").min=tl?tgl(new Date()):$("tTgl").value};
+$("tJenis").onchange=aturDlg;
+$("tTgl").onchange=()=>{if($("tJenis").value!=="Tukar libur"){$("tSampai").min=$("tTgl").value;if($("tSampai").value<$("tTgl").value)$("tSampai").value=$("tTgl").value}};
+$("fab").onclick=()=>{
+  const nm=$("nama").value;if(!nm)return pesan("Pilih namamu dulu di halaman Absen.");
+  $("tDengan").innerHTML=pegawai.filter(p=>p.px===px&&p.nama!==nm).map(p=>`<option>${esc(p.nama)}</option>`).join("");
+  $("tTgl").value=$("tSampai").value=$("tSampai").min=tgl(new Date());$("tCatatan").value="";$("tSurat").value="";aturDlg();$("dlg").showModal();
+};
+$("tKirim").onclick=async()=>{
+  const jenis=$("tJenis").value,tukarJ=jenis.startsWith("Tukar"),dari=$("tTgl").value,sampai=jenis==="Libur"||jenis==="Tukar shift"?dari:$("tSampai").value;
+  if(!dari||!sampai||(jenis!=="Tukar libur"&&sampai<dari)||(jenis==="Tukar libur"&&sampai===dari))return alert("Periksa lagi tanggalnya.");
+  if(tukarJ&&!$("tDengan").value)return alert("Belum ada rekan di konter ini.");
+  $("tKirim").disabled=true;
+  try{const f=["Izin","Sakit","Cuti"].includes(jenis)&&$("tSurat").files[0];
+    await setDoc(doc(collection(db,"tukar_shift")),{uid:auth.currentUser.uid,px,nama:$("nama").value,jenis,dengan:tukarJ?$("tDengan").value:"",tgl:dari,sampai,foto:f?await kecil(f,900):"",catatan:$("tCatatan").value.trim(),status:"menunggu",t:Date.now()});$("dlg").close();pesan("Pengajuan terkirim.")}
+  catch(e){$("dlg").close();pesan("Gagal mengirim. Cek internet dan Firestore Rules.")}
+  $("tKirim").disabled=false;
+};
+$("gantiFoto").onclick=()=>$("fotoProfil").click();
+$("fotoProfil").onchange=async()=>{const f=$("fotoProfil").files[0];$("fotoProfil").value="";if(!f||!$("nama").value)return;try{localStorage.setItem("absen_foto_"+$("nama").value,await kecil(f));gambar()}catch(e){pesan("Foto gagal disimpan.")}};
+$("kalender").onclick=()=>{
+  const j=jadwalku(),d=tgl(new Date()).replaceAll("-","");
+  const acara=(judul,jam)=>["BEGIN:VEVENT","UID:"+judul.replace(/ /g,"")+"@officenoval","DTSTAMP:"+d+"T000000Z","DTSTART:"+d+"T"+jam.replace(":","")+"00","DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:"+judul,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+judul,"END:VALARM","END:VEVENT"];
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OfficeNoval//Absen//ID",...acara("Absen masuk",j.masuk),...acara("Absen pulang",j.pulang),"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));a.download="pengingat-absen.ics";a.click();
+};
 setInterval(()=>$("jam").textContent=new Date().toLocaleTimeString("id-ID"),1000);
 </script></body></html>
