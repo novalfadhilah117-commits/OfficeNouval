@@ -11,19 +11,50 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1b33}
 nav button{background:none;border-radius:0;opacity:.6;padding:18px}nav button.on{opacity:1;color:#f5c451}
 .r{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e3e9f7;padding-bottom:10px}.r img{width:48px;height:48px;border-radius:10px;object-fit:cover}
 [hidden]{display:none!important}
+body{background:#f3f6fb}h2{margin:4px 0}
+.g{display:grid;gap:14px}
+.hero{background:linear-gradient(160deg,#1e4488,#0c2250);color:#fff;border-radius:26px;padding:20px;display:grid;gap:14px}
+.hero b#hNama{display:block;font-size:24px}.garis{border-top:1px solid #ffffff30;padding-top:12px}
+#jam{font-size:18px;text-align:left}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dua b{display:block;font-size:32px}
+#telat{color:#ffb4ab;font-size:14px}
+#aksi{background:#f8b566;color:#0c2250;padding:18px;font-size:18px;border-radius:18px}
+nav{background:#fff;border-top:1px solid #e3e9f7;padding-bottom:env(safe-area-inset-bottom)}
+nav button{color:#53627c;display:grid;justify-items:center;gap:2px;font-size:13px;padding:10px}
+nav button.on{color:#1e4488}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+body{background:linear-gradient(#dfe9ff,#f4f7fd 320px);background-repeat:no-repeat;min-height:100vh}
+h2{color:#0c2250;font-size:28px}
+.k{box-shadow:0 6px 20px #1e448818;border:1px solid #e1e8f7}
+button{cursor:pointer}input:focus,select:focus,button:focus-visible{outline:3px solid #f8b566;outline-offset:1px}
+#masukAkun,#pTambah,#jTambah,#daftarAkun{background:linear-gradient(135deg,#2563eb,#1e4488)}
+.atas{display:flex;gap:14px;align-items:center}
+#av{width:56px;height:56px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.dua>div+div{border-left:1px solid #ffffff30;padding-left:14px}
+#telat:not(:empty){display:inline-block;background:#fde2e2;color:#b42318;border-radius:99px;padding:3px 10px;font-weight:700}
+#bulan{background:#fff;border-radius:18px;padding:16px;border-left:6px solid #f8b566}
+.r{background:#f5f8ff;border:0;border-radius:14px;padding:10px}
+nav{max-width:440px;margin:auto;border-radius:20px 20px 0 0;box-shadow:0 -4px 18px #1e448822}
+#navA button.on{background:#e8efff}
 </style></head><body><main>
 <h2 id="judul">Absen Office Noval</h2>
 <section id="vLogin" class="k"><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
-<section id="vAbsen" class="k" hidden><div id="jam"></div><select id="nama" aria-label="Nama pegawai"></select><select id="jadwal" aria-label="Jadwal"></select><div id="status"></div>
-<button id="aksi">Absen Masuk</button><input id="foto" type="file" accept="image/*" capture="user" hidden></section>
+<section id="vAbsen" class="g" hidden>
+<div class="hero"><div class="atas"><span id="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
+<div class="garis"><span id="hTgl"></span><div id="jam"></div></div>
+<div class="dua garis"><div>Masuk<b id="hMasuk">-</b><span id="telat"></span></div><div>Pulang<b id="hPulang">-</b></div></div>
+<button id="aksi">Absen Masuk</button></div>
+<div class="k"><select id="nama" aria-label="Nama pegawai"></select><select id="jadwal" aria-label="Jadwal"></select><div id="status"></div></div>
+<div id="bulan"></div>
+<input id="foto" type="file" accept="image/*" capture="user" hidden></section>
 <section id="vRiwayat" class="k" hidden></section>
 <section id="vProfil" class="k" hidden><b id="siapa"></b><button id="keluar">Keluar dari akun</button></section>
 <section id="aHari" class="k" hidden></section>
 <section id="aPegawai" class="k" hidden><b>Daftarkan pegawai</b><input id="pNama" placeholder="Nama pegawai"><select id="pCabang" aria-label="Cabang"></select><button id="pTambah">Daftarkan</button><div id="pList"></div><b>Akun yang daftar</b><small>Pilih cabang di atas, lalu tekan Setujui.</small><div id="rList"></div></section>
 <section id="aJadwal" class="k" hidden><b>Jadwal absen</b><div id="jList"></div><input id="jNama" placeholder="Nama jadwal baru"><input id="jMasuk" type="time" aria-label="Jam masuk"><input id="jPulang" type="time" aria-label="Jam pulang"><button id="jTambah">Tambah jadwal</button><button id="aKeluar">Keluar dari akun</button></section>
 <div id="pesan" role="status"></div></main>
-<nav hidden><button data-v="vAbsen" class="on">Absen</button><button data-v="vRiwayat">Riwayat</button><button data-v="vProfil">Profil</button></nav>
+<nav hidden><button data-v="vAbsen" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Absen</button><button data-v="vRiwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2"/></svg>Riwayat</button><button data-v="vProfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c1-8 15-8 16 0"/></svg>Profil</button></nav>
 <nav id="navA" hidden><button data-a="aHari">Hari ini</button><button data-a="aPegawai">Pegawai</button><button data-a="aJadwal">Jadwal</button></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -40,6 +71,13 @@ const pesan=t=>$("pesan").textContent=t;
 const terbuka=()=>daftar.filter(a=>a.kasir===$("nama").value&&!a.pulang&&Date.now()-new Date(a.masuk)<72e6).pop();
 function gambar(){
   const a=terbuka(),hari=daftar.filter(x=>x.kasir===$("nama").value&&x.tgl===tgl(new Date())).pop();
+  const x=a||hari;$("hNama").textContent=$("nama").value||"Pilih namamu";
+  $("hMasuk").textContent=hm(x&&x.masuk);$("hPulang").textContent=hm(x&&x.pulang);$("telat").textContent=x&&x.telat?"Telat "+x.telat+" menit":"";
+  const skr=new Date(),jm=skr.getHours();$("sapa").textContent="Selamat "+(jm<11?"pagi":jm<15?"siang":jm<19?"sore":"malam");
+  $("av").textContent=($("nama").value||"?")[0].toUpperCase();
+  const n=new Set(daftar.filter(y=>y.kasir===$("nama").value&&y.tgl.startsWith(tgl(skr).slice(0,7))).map(y=>y.tgl)).size;
+  $("bulan").textContent="Sudah absen "+n+" hari bulan ini";
+  $("hTgl").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   $("aksi").textContent=a?"Absen Pulang":"Absen Masuk";$("aksi").disabled=!siap||kirim||!$("nama").value;
   $("status").textContent=!siap?"Memuat data...":hari?`Masuk ${hm(hari.masuk)}, pulang ${hm(hari.pulang)}`:"Belum absen hari ini.";
   $("vRiwayat").innerHTML=daftar.filter(x=>x.kasir===$("nama").value).slice(-31).reverse().map(x=>`<div class="r">${x.foto?`<img src="${esc(x.foto)}" alt="">`:""}<div><b>${esc(x.tgl)}</b> ${esc(x.jadwal||x.shift)}<br>Masuk ${hm(x.masuk)}, pulang ${hm(x.pulang)}${x.telat?`, telat ${x.telat} menit`:""}</div></div>`).join("")||"Belum ada riwayat.";
@@ -97,7 +135,7 @@ function listR(){$("rList").innerHTML=akunDaftar.map((a,i)=>`<div class="r"><div
 $("rList").onclick=async e=>{const{ok,no}=e.target.dataset;
   if(no)tulis(doc(db,"pendaftar",akunDaftar[no].id),{status:"ditolak"});
   if(ok){const a=akunDaftar[ok],p=$("pCabang").value,nama=(prompt("Nama di absen ("+namaC(p)+")",a.nama)||"").trim();if(!nama)return;
-    try{const m=await getDoc(doc(db,p+"kasir_meta","utama"));tulis(doc(db,"pendaftar",a.id),{status:"disetujui",px:p,nama,toko:m.exists()?JSON.parse(m.data().json).tokoLok||null:null})}catch(x){pesan("Gagal menyetujui. Cek internet.")}}
+    try{const m=await getDoc(doc(db,p+"kasir_meta","utama"));tulis(doc(db,"pendaftar",a.id),{status:"disetujui",px:p,nama,toko:m.exists()&&m.data().json?JSON.parse(m.data().json).tokoLok||null:null})}catch(x){pesan("Gagal menyetujui: "+(x.code||x.message))}}
 };
 let pegawai=[],cabang=[],absen={};
 const refP=doc(db,"kasir_meta","pegawai_absen"),refJ=doc(db,"kasir_meta","jadwal_absen");
