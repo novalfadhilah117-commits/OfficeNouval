@@ -1646,7 +1646,7 @@ function vBantuan() {
     ["cek", "Pengecekan", "Cocokkan transaksi tiap cabang dengan laporan shift. Pilih jenis transaksi, cabang, dan rentang tanggal, lalu tekan <b>Filter</b>. Hasil dikelompokkan per tanggal: buka cabang, lalu Shift Pagi, Shift Sore, atau Gabungan Harian, dan klik judul jenis transaksi untuk melihat tabelnya. Centang <b>Sesuai</b> atau <b>Tidak Sesuai</b> di tiap baris (atau pakai <b>Semua Sesuai</b> / <b>Semua Tidak</b>), isi Keterangan bila perlu, lalu tekan <b>Simpan</b> pada kelompok itu atau <b>Simpan semua</b> di bar bawah. Perubahan yang belum disimpan ditandai garis oranye di barisnya. Hasil bisa diunduh CSV atau dicetak."],
     ["sun", "Mode Siang / Malam", "Ikon matahari / bulan di menu kiri bawah mengganti tema terang atau gelap. Pilihan tersimpan di perangkat ini."],
     ["panel", "Menu Samping", "Tombol paling atas di menu kiri menampilkan nama menu atau menyembunyikannya (<b>Sembunyikan menu</b>). Pilihanmu diingat di perangkat ini."],
-    ["warna", "Tema Warna", "Pilih Biru Samudra, Ungu Senja, atau Arang Tembaga."]
+    ["warna", "Tema Warna", "Warna aplikasi: Biru Samudra."]
   ];
   const semua = () => B.every((_, i) => bukaBantuan[i]);
   $("isi").innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">${ic("bantuan")}Panduan Lengkap untuk Pusat</h3><button class="btn gh sm" id="gAll"></button></div>
@@ -1927,7 +1927,7 @@ if(k=="samudra")return hex(rgb(217,s,l));
 return hex(l<.3||l>.82?rgb(l>.82?30:222,Math.min(s,.15),l):s<.45?rgb(222,.08,l):rgb(19,Math.min(s,.6),l*.85));}
 function ubah(t,k){return t.replace(/(#|%23)([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])/gi,function(m,p,v){var f=v.length==3?v.replace(/./g,"$&$&"):v,o=conv(f,k);return o==f.toLowerCase()?m:p+o})
 .replace(/(rgba?\(|--acr:\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,function(m,p,r,g,b){var o=conv(hex([+r,+g,+b]),k);return p+[0,2,4].map(function(i){return parseInt(o.substr(i,2),16)}).join(",")})}
-function pakai(k){if(!N[k])k="ungu";now=k;H.dataset.konsep=k;A.forEach(function(a){a[0].textContent=k=="ungu"?a[1]:ubah(a[1],k)});
+function pakai(k){k="samudra";now=k;H.dataset.konsep=k;A.forEach(function(a){a[0].textContent=k=="ungu"?a[1]:ubah(a[1],k)});
 document.querySelectorAll("[data-warnak]").forEach(function(b){var on=b.dataset.warnak==k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);var t=b.querySelector("em");if(t)t.textContent=on?"✓":""})}
 function pilih(k){try{localStorage.setItem("noval_konsep",k)}catch(e){}pakai(k)}
 window.pilihTema=pilih;window.TEMA=N;window.temaAktif=function(){return now};
@@ -1937,3 +1937,10 @@ addEventListener("storage",function(e){if(e.key=="noval_konsep")pakai(e.newValue
 document.readyState=="loading"?addEventListener("DOMContentLoaded",mulai):mulai()})();</script>
 </body>
 </html>
+
+<style>/* tema biru saja + ukuran menu */
+[data-warnak]{display:none!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) aside#side#side#side.lebar{width:252px!important;min-width:252px!important;flex:0 0 252px!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) :is(aside#side#side#side,#rail#rail#rail).lebar :is(.nav,button[data-v],#bTema,#bKeluar){min-height:46px!important;font-size:15px!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) aside#side#side#side #sideTema{border:2px solid rgba(255,255,255,.7)!important}
+</style>

@@ -3506,7 +3506,7 @@ if(k=="samudra")return hex(rgb(217,s,l));
 return hex(l<.3||l>.82?rgb(l>.82?30:222,Math.min(s,.15),l):s<.45?rgb(222,.08,l):rgb(19,Math.min(s,.6),l*.85));}
 function ubah(t,k){return t.replace(/(#|%23)([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])/gi,function(m,p,v){var f=v.length==3?v.replace(/./g,"$&$&"):v,o=conv(f,k);return o==f.toLowerCase()?m:p+o})
 .replace(/(rgba?\(|--acr:\s*)(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g,function(m,p,r,g,b){var o=conv(hex([+r,+g,+b]),k);return p+[0,2,4].map(function(i){return parseInt(o.substr(i,2),16)}).join(",")})}
-function pakai(k){if(!N[k])k="ungu";now=k;H.dataset.konsep=k;A.forEach(function(a){a[0].textContent=k=="ungu"?a[1]:ubah(a[1],k)});
+function pakai(k){k="samudra";now=k;H.dataset.konsep=k;A.forEach(function(a){a[0].textContent=k=="ungu"?a[1]:ubah(a[1],k)});
 document.querySelectorAll("[data-warnak]").forEach(function(b){var on=b.dataset.warnak==k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);var t=b.querySelector("em");if(t)t.textContent=on?"✓":""})}
 function pilih(k){try{localStorage.setItem("noval_konsep",k)}catch(e){}pakai(k)}
 window.pilihTema=pilih;window.TEMA=N;window.temaAktif=function(){return now};
@@ -3517,3 +3517,24 @@ var s="ungu";try{s=localStorage.getItem("noval_konsep")||s}catch(e){}pakai(s)}
 addEventListener("storage",function(e){if(e.key=="noval_konsep")pakai(e.newValue)});
 document.readyState=="loading"?addEventListener("DOMContentLoaded",mulai):mulai()})();</script>
 </body></html>
+<style>/* tema biru saja + ukuran menu */
+[data-warnak]{display:none!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) aside#side#side#side.lebar{width:252px!important;min-width:252px!important;flex:0 0 252px!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) :is(aside#side#side#side,#rail#rail#rail).lebar :is(.nav,button[data-v],#bTema,#bKeluar){min-height:46px!important;font-size:15px!important}
+html[data-theme][data-theme] body:not(#fk):not(#fk2) aside#side#side#side #sideTema{border:2px solid rgba(255,255,255,.7)!important}
+</style>
+
+<script type="module">/* susunan menu kasir: Tema, Bantuan, lalu akun di bawah */
+const a=document.getElementById("side"), $=id=>document.getElementById(id);
+const t=$("sideTema"), p=$("panduan"), sp=a&&a.querySelector(".sp");
+if(a&&t&&p&&sp){
+  const judul=s=>{const d=document.createElement("div");d.className="grp";d.textContent=s;d.style.setProperty("display","block","important");return d};
+  p.style.setProperty("display","flex","important");
+  p.lastChild.textContent="Panduan Penggunaan";
+  [judul("Tema"),t,judul("Bantuan"),p,sp,$("bEC"),$("uInfo"),$("sideKeluar")].forEach(e=>e&&a.appendChild(e));
+  sp.style.setProperty("flex","1 0 8px","important");
+  sp.style.setProperty("height","auto","important");
+  const tulis=()=>{const s=document.documentElement.dataset.theme==="dark"?"Malam":"Siang";t.lastChild.textContent=s;t.title=t.dataset.tip="Mode "+s};
+  new MutationObserver(tulis).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});tulis();
+}
+</script>
