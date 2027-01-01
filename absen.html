@@ -1,0 +1,87 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#0b1b33">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f2f6ff;color:#0b1b33}
+main{max-width:440px;margin:auto;padding:18px 16px 96px;display:grid;gap:14px}
+.k{background:#fff;border-radius:18px;padding:18px;display:grid;gap:12px}
+input,select,button{font:inherit;width:100%;padding:13px;border-radius:12px;border:1px solid #b7c6e6;background:#fff;color:inherit}
+button{background:#1d4ed8;color:#fff;border:0;font-weight:700}button:disabled{opacity:.45}
+#jam{font-size:46px;font-weight:800;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1b33}
+nav button{background:none;border-radius:0;opacity:.6;padding:18px}nav button.on{opacity:1;color:#f5c451}
+.r{display:flex;gap:10px;align-items:center;border-bottom:1px solid #e3e9f7;padding-bottom:10px}.r img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h2 id="judul">Absen Office Noval</h2>
+<section id="vLogin" class="k"><input id="u" placeholder="Username akun cabang" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button></section>
+<section id="vAbsen" class="k" hidden><div id="jam"></div><select id="nama" aria-label="Nama pegawai"></select><select id="jadwal" aria-label="Jadwal"></select><div id="status"></div>
+<button id="aksi">Absen Masuk</button><input id="foto" type="file" accept="image/*" capture="user" hidden></section>
+<section id="vRiwayat" class="k" hidden></section>
+<section id="vProfil" class="k" hidden><b id="siapa"></b><button id="keluar">Keluar dari akun</button></section>
+<div id="pesan" role="status"></div></main>
+<nav hidden><button data-v="vAbsen" class="on">Absen</button><button data-v="vRiwayat">Riwayat</button><button data-v="vProfil">Profil</button></nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getFirestore,doc,collection,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyBo9cIvfy_1qRC5T5Wvx3nNeDMdq-fSCHg",authDomain:"office-noval.firebaseapp.com",projectId:"office-noval",appId:"1:952189272601:web:305e6781d572cf88a1a088"},"absen");
+const db=getFirestore(app),auth=getAuth(app),$=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,"0"),tgl=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=s=>s?new Date(s).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"-";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const menit=s=>{const[h,m]=s.split(":");return +h*60+ +m};
+let px="",toko=null,daftar=[],siap=false,stop=[],kirim=false;
+let jadwal=[{nama:"Pagi",masuk:"06:30",pulang:"15:00"},{nama:"Sore",masuk:"15:00",pulang:"23:00"}];
+const pesan=t=>$("pesan").textContent=t;
+const terbuka=()=>daftar.filter(a=>a.kasir===$("nama").value&&!a.pulang&&Date.now()-new Date(a.masuk)<72e6).pop();
+function gambar(){
+  const a=terbuka(),hari=daftar.filter(x=>x.kasir===$("nama").value&&x.tgl===tgl(new Date())).pop();
+  $("aksi").textContent=a?"Absen Pulang":"Absen Masuk";$("aksi").disabled=!siap||kirim||!$("nama").value;
+  $("status").textContent=!siap?"Memuat data...":hari?`Masuk ${hm(hari.masuk)}, pulang ${hm(hari.pulang)}`:"Belum absen hari ini.";
+  $("vRiwayat").innerHTML=daftar.filter(x=>x.kasir===$("nama").value).slice(-31).reverse().map(x=>`<div class="r">${x.foto?`<img src="${esc(x.foto)}" alt="">`:""}<div><b>${esc(x.tgl)}</b> ${esc(x.jadwal||x.shift)}<br>Masuk ${hm(x.masuk)}, pulang ${hm(x.pulang)}${x.telat?`, telat ${x.telat} menit`:""}</div></div>`).join("")||"Belum ada riwayat.";
+}
+const isiJadwal=()=>$("jadwal").innerHTML=jadwal.map((j,i)=>`<option value="${i}">${esc(j.nama)} (${esc(j.masuk)} - ${esc(j.pulang)})</option>`).join("");
+const gagal=()=>pesan("Gagal membaca data. Cek internet lalu buka ulang.");
+onAuthStateChanged(auth,async user=>{
+  stop.forEach(f=>f());stop=[];siap=false;daftar=[];
+  $("vLogin").hidden=!!user;$("vAbsen").hidden=!user;$("vRiwayat").hidden=$("vProfil").hidden=true;document.querySelector("nav").hidden=!user;
+  if(!user)return;
+  try{
+    const id=user.email.split("@")[0],akun=await getDoc(doc(db,"akun_cabang",id));
+    if(!user.email.endsWith("@akun.officenoval.app")||!akun.exists()){pesan("Pakai akun cabang.");return signOut(auth)}
+    px=akun.data().prefix||"";$("siapa").textContent="Akun cabang: "+id;
+    stop.push(onSnapshot(doc(db,px+"kasir_meta","utama"),s=>{
+      const m=s.exists()?JSON.parse(s.data().json):{};toko=m.tokoLok||null;
+      const pilih=$("nama").value||localStorage.getItem("absen_nama");
+      $("nama").innerHTML='<option value="">Pilih namamu</option>'+Object.values(m.users||{}).map(x=>`<option>${esc(x.nama)}</option>`).join("");
+      $("nama").value=pilih;if($("nama").selectedIndex<0)$("nama").value="";gambar()},gagal));
+    stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),s=>{if(s.exists()&&s.data().jadwal)jadwal=s.data().jadwal;isiJadwal()},gagal));
+    stop.push(onSnapshot(collection(db,px+"kasir_absen"),s=>{daftar=s.docs.map(d=>JSON.parse(d.data().json)).sort((a,b)=>a.id-b.id);siap=!s.metadata.fromCache;gambar()},gagal));
+  }catch(e){gagal()}
+});
+$("masukAkun").onclick=async()=>{pesan("Memeriksa...");try{await signInWithEmailAndPassword(auth,$("u").value.trim().toLowerCase()+"@akun.officenoval.app",$("p").value);pesan("")}catch(e){pesan("Username atau password salah, atau internet mati.")}};
+$("keluar").onclick=()=>signOut(auth);
+$("nama").onchange=()=>{localStorage.setItem("absen_nama",$("nama").value);gambar()};
+$("aksi").onclick=()=>$("foto").click();
+const lokasi=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),akurasi:Math.round(p.coords.accuracy)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
+function jauh(a,b){const R=Math.PI/180,x=(b.lat-a.lat)*R,y=(b.lng-a.lng)*R*Math.cos(a.lat*R);return Math.hypot(x,y)*6371000}
+async function kecil(f){const g=await createImageBitmap(f),s=Math.min(1,360/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*s;c.height=g.height*s;c.getContext("2d").drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.6)}
+$("foto").onchange=async()=>{
+  const f=$("foto").files[0];$("foto").value="";if(!f)return;
+  kirim=true;gambar();pesan("Mengambil lokasi...");
+  try{
+    const foto=await kecil(f),lok=await lokasi(),now=new Date(),a=terbuka();
+    if(toko){if(!lok)throw"Aktifkan GPS dan izinkan lokasi.";if(jauh(lok,toko)-lok.akurasi>toko.radius)throw"Kamu di luar area toko. Absen ditolak."}
+    let rec;
+    if(a)rec={...a,pulang:now.toISOString(),fotoPulang:foto,lokasiPulang:lok};
+    else{const j=jadwal[$("jadwal").value],shift=menit(j.masuk)<900?"Pagi":"Sore";
+      if(daftar.some(x=>x.kasir===$("nama").value&&x.tgl===tgl(now)&&x.shift===shift))throw"Kamu sudah absen untuk shift "+shift+" hari ini.";
+      rec={id:Date.now(),jadwal:j.nama,tgl:tgl(now),shift,kasir:$("nama").value,masuk:now.toISOString(),pulang:null,telat:Math.max(0,now.getHours()*60+now.getMinutes()-menit(j.masuk)),lokasi:lok,foto,tanpaFoto:false,ket:"",lokManual:""}}
+    pesan("Menyimpan...");
+    await setDoc(doc(db,px+"kasir_absen",String(rec.id)),{json:JSON.stringify(rec),t:Date.now()});
+    pesan(a?"Absen pulang tersimpan.":"Absen masuk tersimpan.");
+  }catch(e){pesan(typeof e==="string"?e:"Gagal menyimpan. Coba lagi.")}
+  kirim=false;gambar();
+};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{["vAbsen","vRiwayat","vProfil"].forEach(v=>$(v).hidden=v!==b.dataset.v);document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b))});
+setInterval(()=>$("jam").textContent=new Date().toLocaleTimeString("id-ID"),1000);
+</script></body></html>
