@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%2314284b%22/%3E%3Cpath%20d%3D%22M10%2010h6l13%2020h-6z%20M10%2010h5v20h-5z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M25%2010h5v20h-5z%22%20fill%3D%22%23eaa33f%22/%3E%3C/svg%3E">
-<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#14284b">
+<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#1d4ed8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -90,6 +90,26 @@ dialog{border-radius:12px}#pesan{border-radius:8px}
 nav button{border-radius:0;font-weight:500;border-top-width:3px}nav button.on{font-weight:600}
 @media(min-width:900px){#navA{background:#14284b}#navA button{border-radius:8px}#navA button.on{background:#fff;color:#14284b}}
 @media(min-width:900px){body.pusat header{justify-content:space-between}body.pusat header .logo{position:static;color:#14284b;font-size:20px}body.pusat #navA{padding-top:24px}}
+/* warna */
+body{background:#eef2fb}
+main>header{background:linear-gradient(120deg,#1d4ed8,#4338ca);margin:-18px -16px 0;padding:14px 16px;color:#fff}
+main>header .logo,body.pusat header .logo{color:#fff}header .logo b{color:#fcd34d}
+.hero{background:linear-gradient(145deg,#2563eb,#4338ca)}
+.dua>div:first-child{background:#059669;color:#d1fae5}.dua>div+div{background:#ea580c;color:#ffedd5;border:0}.dua b.kosong{color:#fff}
+#aksi{background:#fbbf24;color:#1e1b4b}
+.k,.hariK,#bulan{border-color:#dbe3f5}
+.k>b:first-child,.k>small:first-child b,.hariK h3{color:#3730a3}
+.hariK h3{background:#e0e7ff}
+#bulan{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+#kTelat{background:#fff7ed;border-color:#fdba74}
+.r{background:#eef2ff}
+button{background:#2563eb}.merahB{background:#dc2626}.garisB{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+#fab{background:#4338ca;color:#fff;border:0}
+th{background:#e0e7ff}
+.angka .k{color:#fff;border:0;background:#2563eb}.angka small,.angka b{color:#fff}
+.angka .k:nth-child(2){background:#059669}.angka .k:nth-child(3){background:#dc2626}.angka .k:nth-child(4){background:#c2410c}.angka .k:nth-child(5){background:#7c3aed}.angka .k:nth-child(6){background:#0e7490}
+nav button{background:none;color:#64748b}nav button.on{color:#4338ca;border-top-color:#4338ca;background:#eef2ff}
+@media(min-width:900px){main>header{margin:-28px -36px 0;padding:16px 36px}#navA{background:#1e1b4b}#navA button{color:#c7d2fe}#navA button.on{background:#fbbf24;color:#1e1b4b}}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
@@ -382,6 +402,7 @@ $("kDaftar").onclick=async e=>{
   await tulis(ref,{json:JSON.stringify(baru),koreksi:{alasan:f.alasan,t:Date.now()},t:Date.now()});
 };
 $("kUnduh").onclick=()=>{
+  if(window.Capacitor?.isNativePlatform?.())return pesan("Unduh belum bisa di aplikasi. Buka lewat browser.");
   const sel=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+barisRekap.map(r=>r.map(sel).join(";")).join("\r\n")],{type:"text/csv"}));a.download="rekap-"+$("kBulan").value+".csv";a.click();
 };
@@ -417,18 +438,42 @@ $("jList").onclick=e=>{const{h,s:u}=e.target.dataset;
   if(h!==undefined&&jadwal.length>1&&confirm("Hapus jadwal ini?"))tulis(refJ,{jadwal:jadwal.filter((x,i)=>i!=h)})};
 document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{["aHari","aTukar","aRekap","aPegawai","aRoster","aJadwal"].forEach(v=>$(v).hidden=v!==b.dataset.a);$("judul").textContent={aHari:"Dashboard",aTukar:"Pengajuan",aRekap:"Rekap bulanan",aPegawai:"Pegawai",aRoster:"Roster",aJadwal:"Jam kerja"}[b.dataset.a];document.querySelectorAll("[data-a]").forEach(x=>x.classList.toggle("on",x===b))});
 $("nama").onchange=()=>{localStorage.setItem("absen_nama",$("nama").value);gambar()};
-$("aksi").onclick=()=>$("foto").click();
+// kamera di dalam aplikasi; kalau tidak bisa, pakai kamera bawaan HP
+let pakaiBawaan=false,kameraAktif=false;
+async function bukaKamera(){
+  if(pakaiBawaan||!navigator.mediaDevices?.getUserMedia)return $("foto").click();
+  if(kameraAktif)return;kameraAktif=true;
+  let aliran;
+  try{aliran=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})}
+  catch(e){kameraAktif=false;pakaiBawaan=true;$("foto").click();return pesan("Memakai kamera HP. Kalau belum terbuka, ketuk tombol absen sekali lagi.")}
+  const d=document.createElement("dialog");d.style.cssText="padding:12px;background:#1e1b4b";
+  d.innerHTML='<video autoplay playsinline muted style="width:100%;max-height:65vh;border-radius:12px;transform:scaleX(-1)"></video><div style="display:grid;gap:8px;margin-top:10px"><button type="button" style="background:#fbbf24;color:#1e1b4b">Jepret</button><button type="button" class="garisB">Batal</button></div>';
+  const v=d.querySelector("video"),[jepret,batal]=d.querySelectorAll("button");
+  const sembunyi=()=>{if(document.hidden)d.close()};
+  d.onclose=()=>{aliran.getTracks().forEach(t=>t.stop());document.removeEventListener("visibilitychange",sembunyi);d.remove();kameraAktif=false};
+  batal.onclick=()=>d.close();
+  jepret.onclick=()=>{if(!v.videoWidth)return;jepret.disabled=true;const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+    c.toBlob(b=>{d.close();if(b)proses(b);else pesan("Foto gagal diambil. Coba lagi.")},"image/jpeg",.85)};
+  document.addEventListener("visibilitychange",sembunyi);
+  document.body.appendChild(d);v.srcObject=aliran;d.showModal();
+}
+$("aksi").onclick=bukaKamera;
 const lokasi=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),akurasi:Math.round(p.coords.accuracy)}),()=>r(null),{enableHighAccuracy:true,timeout:15000}):r(null));
 function jauh(a,b){const R=Math.PI/180,x=(b.lat-a.lat)*R,y=(b.lng-a.lng)*R*Math.cos(a.lat*R);return Math.hypot(x,y)*6371000}
-async function kecil(f,maks=360){const g=await createImageBitmap(f),s=Math.min(1,maks/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*s;c.height=g.height*s;c.getContext("2d").drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.6)}
-$("foto").onchange=async()=>{
-  const f=$("foto").files[0];$("foto").value="";if(!f)return;
+// pakai <img> supaya foto kamera beresolusi besar tidak menghabiskan memori
+async function kecil(f,maks=360){const url=URL.createObjectURL(f),g=new Image();
+  try{await new Promise((ok,no)=>{g.onload=ok;g.onerror=no;g.src=url});
+    const s=Math.min(1,maks/Math.max(g.naturalWidth,g.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(g.naturalWidth*s);c.height=Math.round(g.naturalHeight*s);c.getContext("2d").drawImage(g,0,0,c.width,c.height);
+    const h=c.toDataURL("image/jpeg",.6);c.width=c.height=0;return h}
+  finally{URL.revokeObjectURL(url);g.src=""}}
+$("foto").onchange=()=>{const f=$("foto").files[0];$("foto").value="";if(f)proses(f)};
+async function proses(f){
   kirim=true;gambar();pesan("Mengambil lokasi...");
   try{
     const foto=await kecil(f),lok=await lokasi(),now=new Date(),a=terbuka();
     const e=entri(now),k=saya&&typeof e.px==="string"?e.px:px,ka=a?(a._px??px):k;
     const area=saya&&e.px===ka?e.toko:ka===px?toko:null;
-    if(area){if(!lok)throw"Aktifkan GPS dan izinkan lokasi.";if(jauh(lok,toko)-lok.akurasi>area.radius)throw"Kamu di luar area toko. Absen ditolak."}
+    if(area){if(!lok)throw"Aktifkan GPS dan izinkan lokasi.";if(jauh(lok,area)-lok.akurasi>area.radius)throw"Kamu di luar area toko. Absen ditolak."}
     let rec;
     if(a)rec={...a,pulang:now.toISOString(),fotoPulang:foto,lokasiPulang:lok};
     else{const j=jadwal[$("jadwal").value],shift=menit(j.masuk)<900?"Pagi":"Sore";
@@ -442,7 +487,7 @@ $("foto").onchange=async()=>{
     pesan(a?"Absen pulang tersimpan.":"Absen masuk tersimpan.");
   }catch(e){pesan(typeof e==="string"?e:"Gagal menyimpan. Coba lagi.")}
   kirim=false;gambar();
-};
+}
 const JUDUL={vAbsen:"Absen",vRiwayat:"Riwayat",vTukar:"Pengajuan",vAtur:"Atur jadwal",vProfil:"Profil"};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{Object.keys(JUDUL).forEach(v=>$(v).hidden=v!==b.dataset.v);$("aTukar").hidden=$("aRoster").hidden=b.dataset.v!=="vAtur";$("judul").textContent=JUDUL[b.dataset.v];document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x===b));gambar();scrollTo(0,0)});
 $("bulan").onclick=()=>document.querySelector("[data-v=vRiwayat]").click();
@@ -475,6 +520,7 @@ $("tKirim").onclick=async()=>{
 $("gantiFoto").onclick=()=>$("fotoProfil").click();
 $("fotoProfil").onchange=async()=>{const f=$("fotoProfil").files[0];$("fotoProfil").value="";if(!f||!$("nama").value)return;try{localStorage.setItem("absen_foto_"+$("nama").value,await kecil(f));gambar()}catch(e){pesan("Foto gagal disimpan.")}};
 $("kalender").onclick=()=>{
+  if(window.Capacitor?.isNativePlatform?.())return pesan("Belum bisa di aplikasi. Buka lewat Chrome untuk pasang pengingat.");
   const j=jadwalku(),d=tgl(new Date()).replaceAll("-","");
   const acara=(judul,jam)=>["BEGIN:VEVENT","UID:"+judul.replace(/ /g,"")+"@officenoval","DTSTAMP:"+d+"T000000Z","DTSTART:"+d+"T"+jam.replace(":","")+"00","DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:"+judul,"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:"+judul,"END:VALARM","END:VEVENT"];
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OfficeNoval//Absen//ID",...acara("Absen masuk",j.masuk),...acara("Absen pulang",j.pulang),"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}));a.download="pengingat-absen.ics";a.click();
