@@ -110,6 +110,21 @@ th{background:#e0e7ff}
 .angka .k:nth-child(2){background:#059669}.angka .k:nth-child(3){background:#dc2626}.angka .k:nth-child(4){background:#c2410c}.angka .k:nth-child(5){background:#7c3aed}.angka .k:nth-child(6){background:#0e7490}
 nav button{background:none;color:#64748b}nav button.on{color:#4338ca;border-top-color:#4338ca;background:#eef2ff}
 @media(min-width:900px){main>header{margin:-28px -36px 0;padding:16px 36px}#navA{background:#1e1b4b}#navA button{color:#c7d2fe}#navA button.on{background:#fbbf24;color:#1e1b4b}}
+/* dasbor indigo */
+main>header{background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#4338ca)}
+.hero{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 24px #1e1b4b1f}
+#sapa,.dua>div,.dua>div:first-child,.dua>div+div{background:none;color:#6b7280}
+.dua>div+div{border-left:1px solid #e5e7eb}
+.dua b,.dua b.kosong{color:#111827}
+.info{color:#6b7280;border-color:#e5e7eb}
+.av{background-color:#e0e7ff;color:#3730a3}
+#aksi{background:#4338ca;color:#fff;border-radius:12px;margin-top:6px}
+#bulan{background:#fff;border-color:#e5e7eb;color:#111827}
+#minggu{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;color:#6b7280;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:10px}
+#minggu span{padding:7px 0;border-radius:10px}
+#minggu .ada{background:#d1fae5;color:#065f46}
+#minggu .ini{background:#4338ca;color:#fff}
+@media(max-width:899px){body:has(#vAbsen:not([hidden])) main>header{padding-bottom:64px}#vAbsen{margin-top:-62px;position:relative}}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
@@ -119,6 +134,7 @@ nav button{background:none;color:#64748b}nav button.on{color:#4338ca;border-top-
 <div class="info"><span id="hTgl"></span><span id="hCabang"></span><span id="jam" hidden></span></div>
 <div class="dua"><div>Masuk<span class="waktu"><b id="hMasuk"></b><span id="telat"></span></span></div><div>Pulang<b id="hPulang"></b></div></div>
 <button id="aksi"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><span id="aksiT">Absen Masuk</span></button></div>
+<div id="minggu" aria-label="Kehadiran minggu ini"></div>
 <div class="k" id="kNama"><select id="nama" aria-label="Nama pegawai"></select></div><select id="jadwal" hidden></select><small id="status" hidden></small>
 <div class="k" id="kTelat" hidden><label>Keterangan telat (opsional)<input id="ket" maxlength="200" placeholder="Kenapa telat? (boleh dikosongkan)"></label><button id="simpanKet" style="width:auto;justify-self:end">Simpan</button></div>
 <button id="bulan"></button>
@@ -213,6 +229,8 @@ function gambar(){
   foto($("av"),nm);foto($("av2"),nm);
   const n=new Set(milik.filter(y=>y.tgl.startsWith(tgl(skr).slice(0,7))).map(y=>y.tgl)).size;
   $("bulan").innerHTML=`<span>Sudah absen <b>${n} hari</b> bulan ini</span><b>›</b>`;
+  const ada=new Set(milik.map(y=>y.tgl));
+  $("minggu").innerHTML=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map((h,i)=>{const d=new Date(skr);d.setDate(d.getDate()-(skr.getDay()+6)%7+i);const k=tgl(d);return`<span class="${k===tgl(skr)?"ini":ada.has(k)?"ada":""}">${h}<br>${d.getDate()}</span>`}).join("");
   $("hTgl").textContent=hariPanjang(skr);$("hCabang").textContent=namaCab;
   $("aksiT").textContent=a?"Absen Pulang":"Absen Masuk";$("aksi").disabled=!siap||kirim||!nm;
   $("status").textContent=!siap?"Memuat data...":hari?"Absen hari ini sudah tercatat.":"Belum absen hari ini.";
