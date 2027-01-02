@@ -331,7 +331,23 @@ body:not(.pusat) #vLogin:not([hidden]){max-width:860px;grid-template-columns:1fr
 body:not(.pusat) #vLogin>*{grid-column:2}
 body:not(.pusat) #vLogin>.merek{grid-column:1;grid-row:1/span 20;border-right:1px solid #ffffff1a;padding-right:32px}
 }
-</style></head><body><main>
+</style></head><body>
+<div id="splash" role="status" aria-label="Memuat"><div class="sMerek"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></div><div class="sGaris"></div></div>
+<style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a1020;transition:opacity .35s}
+#splash.pergi{opacity:0;pointer-events:none}
+.sMerek{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#f8fafc}.sMerek svg{width:40px;height:40px}.sMerek b{color:#eaa33f}
+.sGaris{width:130px;height:3px;overflow:hidden;position:relative}
+.sGaris::after{content:"";position:absolute;inset:0;width:55%;background:#eaa33f;border-radius:3px;animation:sJalan 1s ease-in-out infinite alternate}
+@keyframes sJalan{to{transform:translateX(82%)}}
+</style>
+<script>
+(function(){const mulai=Date.now(),s=document.getElementById("splash"),ada=i=>{const e=document.getElementById(i);return e&&!e.hidden};
+const t=setInterval(()=>{const lama=Date.now()-mulai,teks=(document.getElementById("tunggu")||{}).textContent;
+const siap=!document.body.classList.contains("memuat")&&(ada("vLogin")||ada("vAbsen")||ada("aHari")||(ada("vTunggu")&&!/^(Memeriksa|Memuat)/.test(teks)));
+if((siap&&lama>800)||lama>8000){clearInterval(t);s.classList.add("pergi");setTimeout(()=>s.remove(),400)}},100)})();
+</script>
+<main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><div class="merek"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><strong>Office<span>Noval</span></strong><p>Hadir tepat, kerja hebat.</p></div><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
