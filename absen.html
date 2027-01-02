@@ -115,8 +115,8 @@ nav:not(#navA) button{font-size:0;gap:0;padding:16px 4px;border-top:0;background
 nav:not(#navA) button.on{background:none;color:#e0b65c}
 nav:not(#navA) button svg{width:26px;height:26px}
 /* gelap emas */
-body:not(.pusat):has(#vAbsen:not([hidden])){background:#0a1020}
-body:not(.pusat):has(#vAbsen:not([hidden])) main>header{background:#0a1020}
+body:not(.pusat){background:#0a1020}
+body:not(.pusat) main>header{background:#0a1020}
 .pucuk,.kartu,#minggu,#bulan{background:linear-gradient(160deg,#182238,#111a2d);border:1px solid #ffffff17;border-radius:16px;color:#f8fafc}
 .hero{background:none;border:0;box-shadow:none;overflow:visible;display:grid;gap:12px}
 .pucuk{background:radial-gradient(circle at 100% 0,#e0b65c40,transparent 55%),#152038}
@@ -138,13 +138,23 @@ body:not(.pusat) nav:not(#navA){background:#0a1020;border-color:#ffffff14}
 @media(min-width:900px){
 body:not(.pusat) nav:not(#navA):not([hidden]){position:fixed;inset:0 auto 0 0;width:80px;max-width:none;margin:0;transform:none;display:flex;flex-direction:column;justify-content:center;gap:10px;border:0}
 body:not(.pusat) nav:not(#navA) button{flex:none}
-body:not(.pusat):has(#vAbsen:not([hidden])) main{max-width:1060px;padding:28px 36px 40px 116px;align-content:start}
-body:not(.pusat):has(#vAbsen:not([hidden])) main>header{margin:0;padding:0}
+body:not(.pusat) main{max-width:1060px;padding:28px 36px 40px 116px;align-content:start}
+body:not(.pusat) main>header{margin:0;padding:0}
 #vAbsen:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 #vAbsen>*{grid-column:1/-1}
 #vAbsen>#minggu,#vAbsen>#bulan{grid-column:auto}
 .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 }
+/* semua halaman gelap */
+body:not(.pusat){color-scheme:dark;color:#f1f5f9}
+body:not(.pusat) main>header{background:#0a1020}
+body:not(.pusat) .k,body:not(.pusat) .hariK,body:not(.pusat) input,body:not(.pusat) select,body:not(.pusat) textarea,body:not(.pusat) .garisB,body:not(.pusat) #fab,body:not(.pusat) .r,body:not(.pusat) #kTelat{background:#141d31;color:#f1f5f9;border-color:#ffffff1f}
+body:not(.pusat) .hariK h3,body:not(.pusat) th{background:#1c2842;color:#f6dc96}
+body:not(.pusat) h2,body:not(.pusat) h3,body:not(.pusat) .k h3{color:#f6dc96}
+body:not(.pusat) .baris,body:not(.pusat) td,body:not(.pusat) .k table th,body:not(.pusat) .k table td{border-color:#ffffff17}
+body:not(.pusat) button:not(#aksi):not(.garisB):not(.merahB):not(#fab):not(nav button){background:#e0b65c;color:#14100a}
+body:not(.pusat) #fab{background:#e0b65c;color:#14100a}
+body:not(.pusat) .badge:not(.merah):not(.hijau),body:not(.pusat) .baris .ph{background:#ffffff14;color:#cbd5e1}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
