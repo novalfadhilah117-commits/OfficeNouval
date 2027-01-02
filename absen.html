@@ -146,15 +146,15 @@ body:not(.pusat) main>header{margin:0;padding:0}
 .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 }
 /* semua halaman gelap */
-body:not(.pusat){color-scheme:dark;color:#f1f5f9}
-body:not(.pusat) main>header{background:#0a1020}
-body:not(.pusat) .k,body:not(.pusat) .hariK,body:not(.pusat) input,body:not(.pusat) select,body:not(.pusat) textarea,body:not(.pusat) .garisB,body:not(.pusat) #fab,body:not(.pusat) .r,body:not(.pusat) #kTelat{background:#141d31;color:#f1f5f9;border-color:#ffffff1f}
-body:not(.pusat) .hariK h3,body:not(.pusat) th{background:#1c2842;color:#f6dc96}
-body:not(.pusat) h2,body:not(.pusat) h3,body:not(.pusat) .k h3{color:#f6dc96}
-body:not(.pusat) .baris,body:not(.pusat) td,body:not(.pusat) .k table th,body:not(.pusat) .k table td{border-color:#ffffff17}
-body:not(.pusat) button:not(#aksi):not(#bulan):not(.garisB):not(.merahB):not(#fab):not(nav button){background:#e0b65c;color:#14100a}
-body:not(.pusat) #fab{background:#e0b65c;color:#14100a}
-body:not(.pusat) .badge:not(.merah):not(.hijau),body:not(.pusat) .baris .ph{background:#ffffff14;color:#cbd5e1}
+body{color-scheme:dark;color:#f1f5f9}
+body main>header{background:#0a1020}
+body .k,body .hariK,body input,body select,body textarea,body .garisB,body #fab,body .r,body #kTelat{background:#141d31;color:#f1f5f9;border-color:#ffffff1f}
+body .hariK h3,body th{background:#1c2842;color:#f6dc96}
+body h2,body h3,body .k h3{color:#f6dc96}
+body .baris,body td,body .k table th,body .k table td{border-color:#ffffff17}
+body button:not(#aksi):not(#bulan):not(.garisB):not(.merahB):not(#fab):not(nav button){background:#e0b65c;color:#14100a}
+body #fab{background:#e0b65c;color:#14100a}
+body .badge:not(.merah):not(.hijau),body .baris .ph{background:#ffffff14;color:#cbd5e1}
 .pucuk{padding-bottom:14px}
 .cincin{color:#f8fafc}
 #mgList{display:grid;gap:10px}.mgN{display:flex;align-items:center;justify-content:space-between}.mgN button{width:auto}
@@ -164,7 +164,76 @@ body:not(.pusat) .badge:not(.merah):not(.hijau),body:not(.pusat) .baris .ph{back
 #mgKotak{width:min(92vw,400px);border:1px solid #8886;border-radius:20px;padding:18px;background:#fff;color:#111827}#mgKotak[open]{display:grid;gap:10px}#mgKotak::backdrop{background:#0009}
 #mgKotak button{background:#eef2ff!important;color:#1e1b4b!important;border:0!important;border-radius:10px!important;padding:11px!important}#mgCepat{display:grid;gap:6px}#mgCepat button{text-align:left}
 .mg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mgDua:not([hidden]){display:block}.mg3{display:flex;gap:8px}#mgKotak #mgOk{background:#4338ca!important;color:#fff!important}
-body:not(.pusat) #mgKotak{background:#141d31;color:#f1f5f9;color-scheme:dark}body:not(.pusat) #mgKotak button{background:#ffffff14!important;color:#f1f5f9!important}body:not(.pusat) #mgKotak #mgOk{background:#e0b65c!important;color:#14100a!important}
+body #mgKotak{background:#141d31;color:#f1f5f9;color-scheme:dark}body #mgKotak button{background:#ffffff14!important;color:#f1f5f9!important}body #mgKotak #mgOk{background:#e0b65c!important;color:#14100a!important}
+/* master */
+body.pusat{background:#0a1020}body.pusat main>header{background:#0a1020}
+body.pusat #navA{background:#0d1529;border-color:#ffffff14}
+body.pusat #navA button{background:none;color:#94a3b8}
+body.pusat #navA button.on{background:#e0b65c;color:#14100a}
+body.pusat .mgP,body.pusat .stat{background:#141d31}
+body #mgKotak{background:#141d31;color:#f1f5f9;color-scheme:dark}body #mgKotak button{background:#ffffff14!important;color:#f1f5f9!important}body #mgKotak #mgOk{background:#e0b65c!important;color:#14100a!important}
+#hKeluar{display:none}
+body.pusat:has(#navA:not([hidden])) #hKeluar{display:block;position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:20;width:auto;padding:9px 16px;border-radius:10px;border:1px solid #f87171;background:#141d31;color:#fca5a5}
+body.pusat:has(#navA:not([hidden])) main>header{padding-right:110px}
+/* master variasi A */
+body.pusat .angka .k{background:#141d31;border:1px solid #ffffff17;border-top:3px solid #e0b65c;border-radius:14px}
+body.pusat .angka small{color:#94a3b8}body.pusat .angka b{color:#f8fafc}
+body.pusat .angka .k:nth-child(1){border-top-color:#22c55e}
+body.pusat .angka .k:nth-child(2){border-top-color:#f59e0b}
+body.pusat .angka .k:nth-child(3){border-top-color:#ef4444}
+body.pusat .angka .k:nth-child(4){border-top-color:#38bdf8}
+body.pusat .angka .k:nth-child(5){border-top-color:#a78bfa}
+body.pusat .angka .k:nth-child(6){border-top-color:#94a3b8}
+body.pusat .k{border-radius:14px;border:1px solid #ffffff17}
+body.pusat table{width:100%;border-collapse:collapse}body.pusat th,body.pusat td{padding:10px 12px;border-bottom:1px solid #ffffff14}
+body.pusat tbody tr:hover td{background:#ffffff0a}
+@media(min-width:900px){
+body.pusat section{width:100%;margin-inline:auto}
+body.pusat #aRoster:not([hidden]){max-width:960px!important}
+body.pusat .angka{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body.pusat #mgList{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+}
+/* pilihan tampilan master */
+body.pusat[data-tema=B]{background:#f3f5f9;color:#0f172a;color-scheme:light}
+body.pusat[data-tema=B] main>header{background:#14284b}
+body.pusat[data-tema=B] .k,body.pusat[data-tema=B] .hariK,body.pusat[data-tema=B] .r,body.pusat[data-tema=B] .mgP,body.pusat[data-tema=B] .angka .k,body.pusat[data-tema=B] input,body.pusat[data-tema=B] select,body.pusat[data-tema=B] textarea,body.pusat[data-tema=B] .garisB,body.pusat[data-tema=B] #kTelat,body.pusat[data-tema=B] #mgKotak{background:#fff;color:#0f172a;border-color:#e2e8f0}
+body.pusat[data-tema=B] h2,body.pusat[data-tema=B] h3,body.pusat[data-tema=B] .k h3,body.pusat[data-tema=B] .angka b{color:#0f172a}
+body.pusat[data-tema=B] .angka small{color:#64748b}
+body.pusat[data-tema=B] th,body.pusat[data-tema=B] .hariK h3{background:#f3f5f9;color:#0f172a}
+body.pusat[data-tema=B] td,body.pusat[data-tema=B] th,body.pusat[data-tema=B] .baris{border-color:#e2e8f0}
+body.pusat[data-tema=B] section button:not(.merahB),body.pusat[data-tema=B] #mgKotak #mgOk{background:#2563eb!important;color:#fff!important}
+body.pusat[data-tema=B] #navA{background:#14284b}
+body.pusat[data-tema=B] #navA button{background:none;color:#cbd5e1}
+body.pusat[data-tema=B] #navA button.on{background:#2563eb;color:#fff}
+body.pusat[data-tema=B] .mgH button{background:#8881!important;color:#0f172a!important}
+body.pusat[data-tema=B] .mgH button.isi{background:#6366f133!important}
+body.pusat[data-tema=B] .mgH button.lbr{background:#ef444433!important}
+body.pusat[data-tema=B] #mgKotak button:not(#mgOk){background:#8882!important;color:#0f172a!important}
+body.pusat[data-tema=C]{background:#f7f5f0;color:#1c1917;color-scheme:light}
+body.pusat[data-tema=C] main>header{background:#1c1917}
+body.pusat[data-tema=C] .k,body.pusat[data-tema=C] .hariK,body.pusat[data-tema=C] .r,body.pusat[data-tema=C] .mgP,body.pusat[data-tema=C] .angka .k,body.pusat[data-tema=C] input,body.pusat[data-tema=C] select,body.pusat[data-tema=C] textarea,body.pusat[data-tema=C] .garisB,body.pusat[data-tema=C] #kTelat,body.pusat[data-tema=C] #mgKotak{background:#fff;color:#1c1917;border-color:#e7e2d6}
+body.pusat[data-tema=C] h2,body.pusat[data-tema=C] h3,body.pusat[data-tema=C] .k h3,body.pusat[data-tema=C] .angka b{color:#1c1917}
+body.pusat[data-tema=C] .angka small{color:#78716c}
+body.pusat[data-tema=C] th,body.pusat[data-tema=C] .hariK h3{background:#f7f5f0;color:#1c1917}
+body.pusat[data-tema=C] td,body.pusat[data-tema=C] th,body.pusat[data-tema=C] .baris{border-color:#e7e2d6}
+body.pusat[data-tema=C] section button:not(.merahB),body.pusat[data-tema=C] #mgKotak #mgOk{background:#b45309!important;color:#fff!important}
+body.pusat[data-tema=C] #navA{background:#1c1917}
+body.pusat[data-tema=C] #navA button{background:none;color:#cbd5e1}
+body.pusat[data-tema=C] #navA button.on{background:#b45309;color:#fff}
+body.pusat[data-tema=C] .mgH button{background:#8881!important;color:#1c1917!important}
+body.pusat[data-tema=C] .mgH button.isi{background:#6366f133!important}
+body.pusat[data-tema=C] .mgH button.lbr{background:#ef444433!important}
+body.pusat[data-tema=C] #mgKotak button:not(#mgOk){background:#8882!important;color:#1c1917!important}
+#hTema{display:none}
+body.pusat:has(#navA:not([hidden])) #hTema{display:block;position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:106px;z-index:20;width:auto;margin:0;padding:8px;border-radius:10px;font-size:13px}
+body.pusat:has(#navA:not([hidden])) main>header{padding-right:250px}
+@media(min-width:900px){
+body.pusat[data-tema=C]:has(#navA:not([hidden])){display:flex;flex-direction:column}
+body.pusat[data-tema=C] main{margin-left:0;padding-top:28px;width:100%;box-sizing:border-box}
+body.pusat[data-tema=C] main>header{margin:-28px -36px 0;padding-top:16px}
+body.pusat[data-tema=C] #navA:not([hidden]){position:static;width:auto;flex-direction:row;justify-content:center;flex-wrap:wrap;padding:10px;order:-1}
+body.pusat[data-tema=C] #navA button{padding:10px 16px}
+}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
@@ -200,6 +269,8 @@ body:not(.pusat) #mgKotak{background:#141d31;color:#f1f5f9;color-scheme:dark}bod
 <div id="pesan" role="status"></div></main>
 <dialog id="mgKotak"><b id="mgSiapa"></b><small id="mgTgl"></small><div id="mgCepat"></div><div class="mg2"><label>Jam masuk<input type="time" id="mgM0"></label><label>Jam pulang<input type="time" id="mgP0"></label></div><div id="mgDua" hidden><div class="mg2"><label>Jam masuk<input type="time" id="mgM1"></label><label>Jam pulang<input type="time" id="mgP1"></label></div></div><button type="button" id="mgTambah"></button><div class="mg3"><button type="button" id="mgKosong">Kosongkan</button><button type="button" id="mgBatal">Batal</button><button type="button" id="mgOk">Simpan</button></div></dialog>
 <nav hidden><button data-v="vAbsen" class="on"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>Absen</button><button data-v="vRiwayat"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Riwayat</button><button data-v="vTukar"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Pengajuan</button><button data-v="vAtur" hidden><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg>Atur</button><button data-v="vProfil"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c1-8 15-8 16 0"/></svg>Profil</button></nav>
+<select id="hTema" aria-label="Pilih tampilan"><option value="A">A · Gelap emas</option><option value="B">B · Terang navy</option><option value="C">C · Menu atas</option></select>
+<button type="button" id="hKeluar">Keluar</button>
 <nav id="navA" hidden><button data-a="aHari">Dashboard</button><button data-a="aTukar">Pengajuan</button><button data-a="aRekap">Rekap</button><button data-a="aPegawai">Pegawai</button><button data-a="aRoster">Roster</button><button data-a="aJadwal">Jam kerja</button></nav>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -335,6 +406,7 @@ onAuthStateChanged(auth,async user=>{
   }catch(e){gagal()}
 });
 $("masukAkun").onclick=async()=>{pesan("Memeriksa...");try{await signInWithEmailAndPassword(auth,($("u").value.includes("@")?$("u").value.trim():$("u").value.trim().toLowerCase()+"@akun.officenoval.app"),$("p").value);pesan("")}catch(e){pesan("Username atau password salah, atau internet mati.")}};
+$("hKeluar").onclick=()=>{if(confirm("Keluar dari akun master?"))signOut(auth)};
 $("keluar").onclick=$("aKeluar").onclick=$("tKeluar").onclick=()=>signOut(auth);
 function pegawaiSendiri(user){
   $("vAbsen").hidden=true;document.querySelector("nav").hidden=true;$("vTunggu").hidden=false;$("tunggu").textContent="Memeriksa akun...";
@@ -643,4 +715,5 @@ d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+D
 cek();setInterval(cek,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cek()})})();
 </script>
 <script>(function j(){document.getElementById("jamB").textContent=new Date().toTimeString().slice(0,5);setTimeout(j,5000)})()</script>
+<script>(function(){const s=document.getElementById("hTema"),pakai=v=>{document.body.dataset.tema=v;s.value=v};let v="A";try{v=localStorage.getItem("temaMaster")||"A"}catch(e){}pakai(v);s.onchange=()=>{pakai(s.value);try{localStorage.setItem("temaMaster",s.value)}catch(e){}}})()</script>
 </body></html>
