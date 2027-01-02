@@ -234,9 +234,106 @@ body.pusat[data-tema=C] main>header{margin:-28px -36px 0;padding-top:16px}
 body.pusat[data-tema=C] #navA:not([hidden]){position:static;width:auto;flex-direction:row;justify-content:center;flex-wrap:wrap;padding:10px;order:-1}
 body.pusat[data-tema=C] #navA button{padding:10px 16px}
 }
+/* dasbor master: isi penuh selebar layar */
+body.pusat main{max-width:none;align-content:start}
+body.pusat[data-tema=A] .k>b:first-child{color:#f6dc96}
+body.pusat section{max-width:none!important;width:100%;margin:0;min-width:0}
+body.pusat #aRekap,body.pusat #aTukar,body.pusat #aJadwal,body.pusat #aRoster:not([hidden]){max-width:none!important}
+@media(min-width:600px){
+body.pusat .angka{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body.pusat .kolom{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:stretch}
+body.pusat .kolom>.k{align-content:start}
+body.pusat #atList,body.pusat #kDaftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 12px;align-items:start}
+body.pusat #atList>small,body.pusat #kDaftar>small{grid-column:1/-1}
+body.pusat #rHari{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:24px}
+body.pusat #aRoster>label,body.pusat #rSimpan{max-width:420px}
+body.pusat #aJadwal:not([hidden]){grid-template-columns:minmax(0,2fr) minmax(240px,1fr);grid-template-rows:repeat(6,auto) 1fr;align-items:start;column-gap:24px}
+body.pusat #aJadwal>b{grid-column:1/-1}
+body.pusat #aJadwal>:not(b){grid-column:2}
+body.pusat #aJadwal>#jList{grid-column:1;grid-row:2/span 6}
+}
+.dAlat{display:flex;gap:10px;flex-wrap:wrap}.dAlat input{flex:1;min-width:200px}.dAlat button{width:auto}
+.dIsi,.dSisi{display:grid;gap:14px;align-content:start}
+#aHari .tab{border-color:#8883}
+body.pusat #aHari progress{width:100%;height:12px;accent-color:#22c55e}
+@media(min-width:900px){body.pusat #aHari .angka{grid-template-columns:repeat(6,minmax(0,1fr))}.dIsi{grid-template-columns:minmax(0,1fr) 320px;align-items:stretch}body.pusat #aHari .kolom{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-auto-rows:1fr}}
+/* rapikan: semua tema dan tampilan pegawai */
+body small,body #sapa,body .info,body #durasi,body #minggu{color:#b6c2d6}
+body .k,body .hariK,body #bulan,body .pucuk,body .kartu{border-radius:12px}
+body input,body select,body textarea,body button{border-radius:8px}
+body table{font-variant-numeric:tabular-nums}
+body.pusat[data-tema=B] small{color:#475569}body.pusat[data-tema=C] small{color:#57534e}
+body.pusat #aHari .kolom{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;align-items:start}
+body.pusat #aHari th{font-size:12px}body.pusat #aHari td{font-size:14px}
+.dNama{display:flex;align-items:center;gap:10px}.dNama img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+body .dCuriga{color:#ef4444!important}
+body.pusat #aHari #dAju{background:transparent!important;color:inherit!important;border:1px solid #8886!important}
+body.pusat[data-tema=B] .k>b:first-child{color:#0f172a}body.pusat[data-tema=C] .k>b:first-child{color:#1c1917}
+body.pusat[data-tema=B] main>header h2,body.pusat[data-tema=C] main>header h2{color:#fff}
+@media(min-width:900px){body.pusat[data-tema=C] #navA:not([hidden]){width:100%;max-width:none}body.pusat[data-tema=C] #navA button{width:auto}}
+/* aplikasi HP */
+body:not(.pusat) .k>b:first-child,body:not(.pusat) .hariK h3{color:#f6dc96}
+body:not(.pusat) .tab,body:not(.pusat) .hariR{border-color:#ffffff17}
+body:not(.pusat) .mgN button{background:#ffffff0f!important;color:#f6dc96!important;min-width:48px;font-size:22px}
+body:not(.pusat) .dua b,body:not(.pusat) .waktu b{font-size:32px!important;line-height:1.3}
+body:not(.pusat) .dua>div{align-content:start}
+body #aksi:disabled{opacity:1;background:#10291f;color:#86efac;border:1px solid #22c55e55}
+@media(max-width:599px){.hariR{grid-template-columns:1fr 1fr;padding:10px 0}.hariR>span{grid-column:1/-1;font-weight:600}}
+nav:not(#navA) button{font-size:11px!important;gap:4px!important;padding:10px 2px!important}
+body small{line-height:1.5}
+/* akun biasa di web */
+body:not(.pusat) .k>small:first-child b,body:not(.pusat) .k>b:first-child,body:not(.pusat) .k>small:first-child{color:#f6dc96}
+@media(min-width:900px){
+body:not(.pusat) #vAbsen>#minggu,body:not(.pusat) #vAbsen>#bulan{grid-column:1/-1}
+body:not(.pusat) #vRiwayat:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+body:not(.pusat) #vProfil:not([hidden]){grid-template-columns:320px minmax(0,1fr);align-items:start}
+body:not(.pusat) #vProfil>*{grid-column:2}
+body:not(.pusat) #vProfil>:first-child{grid-column:1;grid-row:1/span 6}
+body:not(.pusat) #vTukar #fab{position:static;order:-1;justify-self:start}
+body:not(.pusat) #tList,body:not(.pusat) #vAtur #rHari,body:not(.pusat) #vAtur #atList{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:14px;align-items:start}
+}
+/* akun biasa: menu samping penuh, isi tidak mengambang */
+@media(min-width:900px){
+body:not(.pusat) nav:not(#navA):not([hidden]){width:220px;justify-content:flex-start;gap:6px;padding:80px 12px 20px;background:#0d1529;border-right:1px solid #ffffff14}
+body:not(.pusat) nav:not(#navA) button{display:flex;align-items:center;justify-content:flex-start;gap:12px!important;font-size:15px!important;padding:13px 16px!important;border-radius:8px}
+body:not(.pusat) nav:not(#navA) button[hidden]{display:none}
+body:not(.pusat) nav:not(#navA) button.on{background:#e0b65c;color:#14100a}
+body:not(.pusat) main{max-width:none;margin:0 0 0 220px;padding:28px 32px 40px}
+body:not(.pusat) #vLogin,body:not(.pusat) #vTunggu{max-width:440px;width:100%;justify-self:center}
+body:not(.pusat):has(nav:not(#navA)[hidden]) main{margin-left:0}
+}
+/* poles dashboard */
+body.pusat main>header{border-bottom:1px solid #8883}body.pusat main>header h2{font-size:22px}
+body.pusat[data-tema=A] h2,body.pusat[data-tema=A] .k>b:first-child,body.pusat[data-tema=A] th{color:#f1f5f9!important}
+body.pusat .angka .k{padding:14px 16px}
+body.pusat #aHari .k{padding:16px;border-radius:10px}
+body.pusat #aHari tbody tr:hover td{background:#8881}
+body.pusat #aHari .dFoto{width:44px;height:44px;padding:0;overflow:hidden;background:none!important;border:1px solid #8886!important}
+.dFoto img{width:100%;height:100%;object-fit:cover;display:block}
+.dBesar{background:#141d31;color:#fff}.dBesar img{width:100%;border-radius:8px;margin-bottom:12px}
+/* absen web */
+@media(min-width:900px){
+body:not(.pusat) #vAbsen .hero{gap:16px;align-items:stretch}
+body:not(.pusat) #vAbsen .pucuk,body:not(.pusat) #vAbsen .kartu{display:grid;align-content:space-between;padding-bottom:18px}
+body:not(.pusat) #jamB{font-size:72px}
+body:not(.pusat) #minggu{gap:12px;padding:16px;font-size:14px}
+body:not(.pusat) #minggu span{padding:14px 0}
+body:not(.pusat) #bulan{padding:18px 20px}
+}
+/* login bermerek */
+.merek{display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;padding:12px 0 18px}
+.merek svg{width:88px;height:88px}.merek strong{font-size:30px;color:#f8fafc}.merek strong span{color:#eaa33f}
+.merek p{margin:0;color:#b6c2d6}.merek::after{content:"";width:48px;height:4px;background:#eaa33f}
+body:has(#vLogin:not([hidden])) main>header{display:none}
+@media(min-width:900px){
+body:not(.pusat) main:has(>#vLogin:not([hidden])){margin:0;min-height:100vh;align-content:center;justify-items:center}
+body:not(.pusat) #vLogin:not([hidden]){max-width:860px;grid-template-columns:1fr 1fr;column-gap:32px;padding:32px;align-content:center}
+body:not(.pusat) #vLogin>*{grid-column:2}
+body:not(.pusat) #vLogin>.merek{grid-column:1;grid-row:1/span 20;border-right:1px solid #ffffff1a;padding-right:32px}
+}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
-<section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
+<section id="vLogin" class="k" hidden><div class="merek"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><strong>Office<span>Noval</span></strong><p>Hadir tepat, kerja hebat.</p></div><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
 <section id="vAbsen" class="g" hidden>
 <div class="hero"><div class="pucuk"><div class="atas"><span id="av" class="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
@@ -299,7 +396,8 @@ function kunci(){if(saya)return saya.uid;const nm=$("nama").value,p=pegawai.find
 const entri=d=>{const k=tgl(d);return((R[k.slice(0,7)]||{})[kunci()]||{})[k.slice(8)]||{}};
 function pantauRoster(baru){[tgl(new Date()).slice(0,7),bulanLalu(new Date())].forEach(b=>stop.push(onSnapshot(doc(db,"kasir_meta","roster_"+b),s=>{R[b]=(s.exists()&&s.data())||{};if(baru)Object.values(R[b][kunci()]||{}).forEach(e=>{if(typeof e.px==="string")baru(e.px)});gambar()},()=>{})))}
 const judulAju=t=>!t.jenis||t.jenis==="Tukar shift"?"Tukar shift dengan "+esc(t.dengan):t.jenis==="Tukar libur"?"Tukar libur dengan "+esc(t.dengan):esc(t.jenis);
-const rentang=t=>esc(t.tgl)+(t.sampai&&t.sampai!==t.tgl?(t.jenis==="Tukar libur"?" ⇄ ":" s.d. ")+esc(t.sampai):"");
+const tglId=v=>{const d=new Date(v+"T00:00");return isNaN(d)?esc(v):d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})};
+const rentang=t=>tglId(t.tgl)+(t.sampai&&t.sampai!==t.tgl?(t.jenis==="Tukar libur"?" ⇄ ":" s.d. ")+tglId(t.sampai):"");
 let semuaAju=[],lokasiK={},rosterKini={};
 const segarSpv=()=>{if(saya&&saya.spv){listRoster();listAju()}};
 function listAju(){
@@ -418,7 +516,7 @@ function pegawaiSendiri(user){
     if(!ok){$("vRiwayat").hidden=$("vTukar").hidden=$("vProfil").hidden=true;$("tunggu").textContent=d.status==="ditolak"?"Akunmu tidak disetujui. Hubungi pusat.":"Pendaftaran terkirim. Tunggu persetujuan pusat.";return}
     px=d.px;toko=d.toko||null;const pxs=[...new Set([d.px,...(d.lama||[])])];
     if(mulai&&(saya.px!==d.px||saya.nama!==d.nama||saya.spv!==(d.spv===true)))return location.reload();
-    saya={uid:user.uid,nama:d.nama,px:d.px,jadwal:d.jadwal,libur:d.libur,spv:d.spv===true};$("siapa").textContent=d.nama+" ("+d.email+")";
+    saya={uid:user.uid,nama:d.nama,px:d.px,jadwal:d.jadwal,libur:d.libur,spv:d.spv===true};$("siapa").textContent=d.email;
     $("nama").innerHTML=`<option>${esc(d.nama)}</option>`;
     if(mulai)return gambar();mulai=true;document.querySelector("[data-v=vAbsen]").click();
     stop.push(onSnapshot(doc(db,"kasir_meta","jadwal_absen"),j=>{if(j.exists()&&j.data().jadwal)jadwal=j.data().jadwal;isiJadwal();segarSpv()},gagal));isiJadwal();
@@ -449,8 +547,17 @@ function hari(){
     const izin=tukar.find(x=>x.status==="disetujui"&&["Izin","Sakit","Cuti"].includes(x.jenis)&&(x.uid===p.uid||(x.px===p.px&&x.nama===p.nama))&&x.tgl<=t&&t<=x.sampai);
     if(izin)libur.push([p,izin.jenis]);else if(e.j==="LIBUR"||(!e.j&&p.libur===namaHari(kini)))libur.push([p,"Libur"]);else belum.push([p,namaJ(e.j)||p.jadwal||""])});
   const angka=[["Total pegawai",pegawai.length],["Hadir",semua.length],["Telat",semua.filter(a=>a.telat).length],["Belum absen",belum.length],["Libur / izin",libur.length],["Pengajuan menunggu",tukar.filter(x=>x.status==="menunggu").length]];
-  const orang=(judul,l)=>`<div class="k"><b>${judul}</b><div>${l.map(([p,k])=>`<div class="tab"><span>${esc(p.nama)}<br><small>${esc(namaC(p.px))}</small></span><b>${esc(k)}</b></div>`).join("")||"<small>Tidak ada.</small>"}</div></div>`;
-  $("aHari").innerHTML=`<div class="angka">${angka.map(([k,v])=>`<div class="k"><small>${k}</small><b>${v}</b></div>`).join("")}</div><div class="kolom">`+orang("Belum absen",belum)+orang("Libur / izin hari ini",libur)+per.map(({c,l})=>`<div class="k"><b>${esc(c.nama)}</b><div>${l.map(a=>`<div class="r">${a.foto?`<img src="${esc(a.foto)}" alt="">`:""}<div><b>${esc(a.kasir)}</b> ${a.telat?`<span class="badge merah">Telat ${+a.telat} menit</span>`:""}<br><small>${esc(a.jadwal||a.shift)} · masuk ${hm(a.masuk)}, pulang ${hm(a.pulang)}${a.ket?"<br>"+esc(a.ket):""}</small>${a.curiga?'<br><b style="color:#b42318">Jam HP beda dengan jam server, cek lagi</b>':""}</div></div>`).join("")||"<small>Belum ada absen.</small>"}</div></div>`).join("")+"</div>";
+  const tunggu=tukar.filter(x=>x.status==="menunggu"),wajib=semua.length+belum.length,persen=wajib?Math.round(semua.length/wajib*100):0;
+  const kosong=t=>`<small>${t}</small>`;
+  const orang=(judul,l)=>`<div class="k"><b>${judul} (${l.length})</b><div>${l.map(([p,k])=>`<div class="tab cari"><span>${esc(p.nama)}<br><small>${esc(namaC(p.px))}</small></span><b>${esc(k)}</b></div>`).join("")||kosong("Tidak ada.")}</div></div>`;
+  const konter=per.map(({c,l})=>`<div class="k"><b>${esc(c.nama)} (${l.length} hadir)</b>${l.length?`<div class="gulir"><table><thead><tr><th>Nama</th><th>Shift</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Bukti</th></tr></thead><tbody>${l.map(a=>`<tr class="cari"><td><div class="dNama"><b>${esc(a.kasir)}</b></div></td><td>${esc(a.jadwal||a.shift)}</td><td>${hm(a.masuk)}</td><td>${hm(a.pulang)}</td><td>${a.telat?`<span class="badge merah">Telat ${+a.telat} menit</span>`:'<span class="badge hijau">Tepat waktu</span>'}${a.ket?`<br><small>${esc(a.ket)}</small>`:""}${a.curiga?'<br><small class="dCuriga">Jam HP beda dengan jam server, cek lagi</small>':""}</td><td>${a.foto?`<button type="button" class="dFoto" aria-label="Lihat foto absen ${esc(a.kasir)}"><img src="${esc(a.foto)}" alt=""></button>`:"<small>Tanpa foto</small>"}</td></tr>`).join("")}</tbody></table></div>`:kosong("Belum ada absen.")}</div>`).join("");
+  const lama=$("dCari"),cari=lama?lama.value:"",fokus=lama&&document.activeElement===lama;
+  $("aHari").innerHTML=`<div class="dAlat"><input id="dCari" type="search" placeholder="Cari nama pegawai" aria-label="Cari nama pegawai"><button type="button" id="dSalin">Salin laporan hari ini</button></div><div class="angka">${angka.map(([k,v])=>`<div class="k"><small>${k}</small><b>${v}</b></div>`).join("")}</div><div class="k"><b>Kehadiran hari ini: ${persen}% (${semua.length} dari ${wajib})</b><progress max="100" value="${persen}"></progress></div><div class="dIsi"><div class="kolom">${konter}</div><div class="dSisi"><div class="k"><b>Pengajuan menunggu (${tunggu.length})</b><div>${tunggu.slice(0,5).map(x=>`<div class="tab"><span>${esc(x.nama)}<br><small>${esc(namaC(x.px))}</small></span><b>${esc(x.jenis||"Tukar shift")}</b></div>`).join("")||kosong("Tidak ada.")}</div><button type="button" id="dAju">Buka pengajuan</button></div>${orang("Belum absen",belum)}${orang("Libur / izin",libur)}</div></div>`;
+  const q=$("dCari"),saring=()=>{const k=q.value.trim().toLowerCase();$("aHari").querySelectorAll(".cari").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(k))};
+  q.value=cari;q.oninput=saring;saring();if(fokus)q.focus();
+  $("aHari").querySelectorAll(".dFoto").forEach(x=>x.onclick=()=>{const d=document.createElement("dialog");d.className="dBesar";d.innerHTML='<img alt="Foto bukti absen"><form method="dialog"><button>Tutup</button></form>';d.querySelector("img").src=x.querySelector("img").src;d.onclose=()=>d.remove();document.body.append(d);d.showModal()});
+  $("dAju").onclick=()=>document.querySelector("[data-a=aTukar]").click();
+  $("dSalin").onclick=async()=>{const teks=[`Laporan absen ${kini.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}`,`Hadir ${semua.length} dari ${wajib} (${persen}%)`,...per.flatMap(({c,l})=>["",c.nama,...(l.length?l.map(a=>`- ${a.kasir}: masuk ${hm(a.masuk)}${a.telat?`, telat ${+a.telat} menit`:""}`):["- belum ada absen"])]),"",`Belum absen: ${belum.map(x=>x[0].nama).join(", ")||"-"}`,`Libur / izin: ${libur.map(x=>`${x[0].nama} (${x[1]})`).join(", ")||"-"}`].join("\n");try{await navigator.clipboard.writeText(teks);pesan("Laporan disalin. Tempel di WhatsApp.")}catch(e){pesan("Gagal menyalin laporan.")}};
 }
 const HARI=["","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
 const opsi=(arr,pilih)=>arr.map(([v,t])=>`<option value="${esc(v)}"${v===pilih?" selected":""}>${esc(t)}</option>`).join("");
