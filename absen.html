@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%2314284b%22/%3E%3Cpath%20d%3D%22M10%2010h6l13%2020h-6z%20M10%2010h5v20h-5z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M25%2010h5v20h-5z%22%20fill%3D%22%23eaa33f%22/%3E%3C/svg%3E">
-<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#1d4ed8">
+<title>Absen Office Noval</title><link rel="manifest" href="manifest-absen.json"><meta name="theme-color" content="#0a1020">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -110,30 +110,52 @@ th{background:#e0e7ff}
 .angka .k:nth-child(2){background:#059669}.angka .k:nth-child(3){background:#dc2626}.angka .k:nth-child(4){background:#c2410c}.angka .k:nth-child(5){background:#7c3aed}.angka .k:nth-child(6){background:#0e7490}
 nav button{background:none;color:#64748b}nav button.on{color:#4338ca;border-top-color:#4338ca;background:#eef2ff}
 @media(min-width:900px){main>header{margin:-28px -36px 0;padding:16px 36px}#navA{background:#1e1b4b}#navA button{color:#c7d2fe}#navA button.on{background:#fbbf24;color:#1e1b4b}}
-/* dasbor indigo */
-main>header{background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#4338ca)}
-.hero{background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 24px #1e1b4b1f}
-#sapa,.dua>div,.dua>div:first-child,.dua>div+div{background:none;color:#6b7280}
-.dua>div+div{border-left:1px solid #e5e7eb}
-.dua b,.dua b.kosong{color:#111827}
-.info{color:#6b7280;border-color:#e5e7eb}
-.av{background-color:#e0e7ff;color:#3730a3}
-#aksi{background:#4338ca;color:#fff;border-radius:12px;margin-top:6px}
-#bulan{background:#fff;border-color:#e5e7eb;color:#111827}
-#minggu{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;color:#6b7280;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:10px}
+/* bar bawah ikon saja */
+nav:not(#navA) button{font-size:0;gap:0;padding:16px 4px;border-top:0;background:none;color:#64748b}
+nav:not(#navA) button.on{background:none;color:#e0b65c}
+nav:not(#navA) button svg{width:26px;height:26px}
+/* gelap emas */
+body:not(.pusat):has(#vAbsen:not([hidden])){background:#0a1020}
+body:not(.pusat):has(#vAbsen:not([hidden])) main>header{background:#0a1020}
+.pucuk,.kartu,#minggu,#bulan{background:linear-gradient(160deg,#182238,#111a2d);border:1px solid #ffffff17;border-radius:16px;color:#f8fafc}
+.hero{background:none;border:0;box-shadow:none;overflow:visible;display:grid;gap:12px}
+.pucuk{background:radial-gradient(circle at 100% 0,#e0b65c40,transparent 55%),#152038}
+#sapa,.info{color:#94a3b8}#sapa{color:#e0b65c}.info{border:0;padding-top:0}
+.av{background-color:#ffffff14;color:#e0b65c}
+#jamB{font-size:52px;line-height:1.2;padding:0 22px;font-variant-numeric:tabular-nums}
+.dua>div,.dua>div:first-child,.dua>div+div{background:none;color:#94a3b8;border:0}
+.dua b,.dua b.kosong{color:#f8fafc}
+#durasi{text-align:center;color:#94a3b8;font-size:13px;margin:0 18px 12px}
+#aksi{background:linear-gradient(135deg,#f6dc96,#c99a3f);color:#14100a;border-radius:12px}
+#minggu{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px;text-align:center;font-size:12px;color:#94a3b8}
 #minggu span{padding:7px 0;border-radius:10px}
-#minggu .ada{background:#d1fae5;color:#065f46}
-#minggu .ini{background:#4338ca;color:#fff}
-@media(max-width:899px){body:has(#vAbsen:not([hidden])) main>header{padding-bottom:64px}#vAbsen{margin-top:-62px;position:relative}}
+#minggu .ada{background:#e0b65c26;color:#f6dc96}
+#minggu .ini{background:#e0b65c;color:#14100a}
+#bulan{display:flex;align-items:center;gap:12px}
+.cincin{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:radial-gradient(#131c30 60%,transparent 62%),conic-gradient(#e0b65c var(--p),#ffffff1f 0)}
+#bulan>span{flex:1}
+body:not(.pusat) nav:not(#navA){background:#0a1020;border-color:#ffffff14}
+@media(min-width:900px){
+body:not(.pusat) nav:not(#navA):not([hidden]){position:fixed;inset:0 auto 0 0;width:80px;max-width:none;margin:0;transform:none;display:flex;flex-direction:column;justify-content:center;gap:10px;border:0}
+body:not(.pusat) nav:not(#navA) button{flex:none}
+body:not(.pusat):has(#vAbsen:not([hidden])) main{max-width:1060px;padding:28px 36px 40px 116px;align-content:start}
+body:not(.pusat):has(#vAbsen:not([hidden])) main>header{margin:0;padding:0}
+#vAbsen:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#vAbsen>*{grid-column:1/-1}
+#vAbsen>#minggu,#vAbsen>#bulan{grid-column:auto}
+.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
 </style></head><body><main>
 <header><h2 id="judul">Absen</h2><span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14284b"/><path d="M10 10h6l13 20h-6z M10 10h5v20h-5z" fill="#fff"/><path d="M25 10h5v20h-5z" fill="#eaa33f"/></svg><span>Office<b>Noval</b></span></span></header>
 <section id="vLogin" class="k" hidden><input id="u" placeholder="Username cabang atau email pusat" autocapitalize="none"><input id="p" type="password" placeholder="Password"><button id="masukAkun">Masuk</button><hr style="width:100%"><b>Belum punya akun?</b><input id="dNama" placeholder="Nama lengkap"><input id="dEmail" type="email" placeholder="Gmail"><input id="dHp" type="tel" placeholder="No. HP"><input id="dPass" type="password" placeholder="Buat password (minimal 6)"><button id="daftarAkun">Daftar</button></section>
 <section id="vTunggu" class="k" hidden><b id="tunggu"></b><button id="tKeluar">Keluar</button></section>
 <section id="vAbsen" class="g" hidden>
-<div class="hero"><div class="atas"><span id="av" class="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
-<div class="info"><span id="hTgl"></span><span id="hCabang"></span><span id="jam" hidden></span></div>
+<div class="hero"><div class="pucuk"><div class="atas"><span id="av" class="av">?</span><div><span id="sapa">Halo</span><b id="hNama">-</b></div></div>
+<div class="info"><span id="hTgl"></span><span id="hCabang"></span><span id="jam" hidden></span></div><div id="jamB"></div></div>
+<div class="kartu">
 <div class="dua"><div>Masuk<span class="waktu"><b id="hMasuk"></b><span id="telat"></span></span></div><div>Pulang<b id="hPulang"></b></div></div>
-<button id="aksi"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><span id="aksiT">Absen Masuk</span></button></div>
+<div id="durasi" hidden></div>
+<button id="aksi"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><span id="aksiT">Absen Masuk</span></button></div></div>
 <div id="minggu" aria-label="Kehadiran minggu ini"></div>
 <div class="k" id="kNama"><select id="nama" aria-label="Nama pegawai"></select></div><select id="jadwal" hidden></select><small id="status" hidden></small>
 <div class="k" id="kTelat" hidden><label>Keterangan telat (opsional)<input id="ket" maxlength="200" placeholder="Kenapa telat? (boleh dikosongkan)"></label><button id="simpanKet" style="width:auto;justify-self:end">Simpan</button></div>
@@ -223,12 +245,14 @@ function gambar(){
   $("hNama").textContent=$("pfNama").textContent=nm||"Pilih namamu";
   $("kNama").hidden=!!saya;
   for(const[id,v]of[["hMasuk",x&&x.masuk],["hPulang",x&&x.pulang]]){$(id).textContent=v?hm(v):"Belum";$(id).className=v?"":"kosong"}
+  const mnt=x&&x.masuk&&x.pulang?Math.round((new Date(x.pulang)-new Date(x.masuk))/60000):0;
+  $("durasi").hidden=mnt<=0;$("durasi").textContent="Durasi "+(mnt>=60?Math.floor(mnt/60)+" jam ":"")+mnt%60+" menit";
   $("telat").innerHTML=x&&x.telat?'<span class="badge merah">Telat</span>':"";
   $("kTelat").hidden=!(x&&x.telat);if(document.activeElement!==$("ket"))$("ket").value=(x&&x.ket)||"";
   $("sapa").textContent="Selamat "+(jm<11?"pagi":jm<15?"siang":jm<19?"sore":"malam");
   foto($("av"),nm);foto($("av2"),nm);
   const n=new Set(milik.filter(y=>y.tgl.startsWith(tgl(skr).slice(0,7))).map(y=>y.tgl)).size;
-  $("bulan").innerHTML=`<span>Sudah absen <b>${n} hari</b> bulan ini</span><b>›</b>`;
+  $("bulan").innerHTML=`<i class="cincin" style="--p:${n/new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()*360}deg">${n}</i><span>Sudah absen <b>${n} hari</b> bulan ini</span><b>›</b>`;
   const ada=new Set(milik.map(y=>y.tgl));
   $("minggu").innerHTML=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map((h,i)=>{const d=new Date(skr);d.setDate(d.getDate()-(skr.getDay()+6)%7+i);const k=tgl(d);return`<span class="${k===tgl(skr)?"ini":ada.has(k)?"ada":""}">${h}<br>${d.getDate()}</span>`}).join("");
   $("hTgl").textContent=hariPanjang(skr);$("hCabang").textContent=namaCab;
@@ -553,4 +577,5 @@ d.innerHTML='<b style="flex:1">Ada pembaruan</b><button style="width:auto;backgr
 d.querySelector("button").onclick=()=>location.replace(location.pathname+"?v="+Date.now());document.body.appendChild(d)}
 cek();setInterval(cek,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cek()})})();
 </script>
+<script>(function j(){document.getElementById("jamB").textContent=new Date().toTimeString().slice(0,5);setTimeout(j,5000)})()</script>
 </body></html>
