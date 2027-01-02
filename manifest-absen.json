@@ -4,8 +4,8 @@
   "id": "./absen.html",
   "start_url": "./absen.html",
   "display": "standalone",
-  "background_color": "#f2f6ff",
-  "theme_color": "#0b1b33",
+    "background_color": "#0a1020",
+  "theme_color": "#0a1020",
   "icons": [
     {
       "src": "icon-192.png",
